@@ -1,51 +1,55 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useLang } from '@/lib/LanguageContext';
 
-// Overfull wardrobe — too many clothes, real closet, decision fatigue visual
-const CLOSET_IMG = 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=90&fit=crop&crop=center';
+const stats = [
+  {
+    number: '15 min',
+    label: 'Average time wasted every morning deciding what to wear.',
+  },
+  {
+    number: '80%',
+    label: 'Of your closet goes unworn. You wear the same 20% on repeat.',
+  },
+  {
+    number: '1 in 3',
+    label: 'Trips are overpacked. Packing is always a stressful guessing game.',
+  },
+];
 
 export default function ProblemSection() {
-  const { lang } = useLang();
-
   return (
-    <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-[#0E0D0B]">
-      <motion.img
-        src={CLOSET_IMG}
-        alt="Standing in front of closet"
-        className="absolute inset-0 w-full h-full object-cover object-center"
-        initial={{ scale: 1.06 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 2.6, ease: 'easeOut' }}
-        style={{ opacity: 0.45 }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-8 sm:px-14 py-24">
-        <motion.p
-          className="text-[9px] tracking-[0.45em] uppercase text-[#A8874A]/60 mb-10"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-        >
-          {lang === 'en' ? 'The reality' : 'La realidad'}
-        </motion.p>
-        <motion.p
-          className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-xl"
-          initial={{ opacity: 0, y: 36 }}
+    <section className="py-24 sm:py-36 bg-[#FAF8F5]" aria-label="The Problem">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1 }}
+          className="mb-14"
         >
-          {lang === 'en' ? (
-            <>You don't need<br />more options.<br /><span className="text-[#A8874A]">You need clarity.</span></>
-          ) : (
-            <>No necesitas<br />más opciones.<br /><span className="text-[#A8874A]">Necesitas claridad.</span></>
-          )}
-        </motion.p>
+          <p className="text-[10px] tracking-[0.5em] uppercase text-[#C4A882] mb-5">The Problem</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#2C2420] leading-tight max-w-xl">
+            Decision fatigue is real.<br />
+            <span className="italic text-[#8B6F5E]">And it starts at your closet door.</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          {stats.map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: i * 0.15 }}
+              className="bg-[#F5F0E8] border border-[#E8E0D4] p-8 sm:p-10"
+              style={{ borderRadius: '4px' }}
+            >
+              <p className="font-serif text-4xl sm:text-5xl text-[#2C2420] mb-4">{s.number}</p>
+              <p className="text-[#8B6F5E] text-sm leading-relaxed">{s.label}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

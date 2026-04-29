@@ -1,59 +1,74 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import SectionLabel from './SectionLabel';
 
 const steps = [
   {
-    number: '01',
+    num: '01',
     title: 'Scan Your Closet',
-    description: 'Take photos of your clothes. Our AI instantly identifies, tags, and organizes every piece you own.'
+    desc: 'Take photos. AI identifies and catalogs everything by color, occasion, season, and brand.',
+    img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=88&fit=crop&crop=center',
+    alt: 'Organized wardrobe rail with neutral toned clothing hanging neatly',
   },
   {
-    number: '02',
+    num: '02',
     title: 'Tell It Your Life',
-    description: 'Connect your calendar, set your preferences, and let AgentTefi understand how you live and dress.'
+    desc: 'Connect your calendar. Set your style. It learns fast.',
+    img: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=800&q=88&fit=crop&crop=center',
+    alt: 'Close-up of clothing items in a well-organized wardrobe',
   },
   {
-    number: '03',
+    num: '03',
     title: 'Get Dressed with Confidence',
-    description: 'Every morning, get a perfectly curated outfit picked from your own wardrobe. No guessing, no stress.'
-  }
+    desc: 'Every morning, AgentTefi tells you what to wear. Date night, board meeting, weekend brunch — it knows the difference.',
+    img: 'https://images.unsplash.com/photo-1483181957632-8bda974cbc91?w=800&q=88&fit=crop&crop=top',
+    alt: 'Person leaving home in a clean, simple outfit with natural confidence',
+  },
 ];
 
 export default function HowItWorksSection() {
   return (
-    <section className="py-20 sm:py-32 bg-[#FAF8F5]" id="how-it-works">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <SectionLabel>How It Works</SectionLabel>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground">
-            From chaos to clarity{' '}
-            <span className="italic text-primary">in 3 steps.</span>
+    <section className="py-24 sm:py-40 bg-[#FAF8F5]" aria-label="How It Works">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="mb-16"
+        >
+          <p className="text-[10px] tracking-[0.5em] uppercase text-[#C4A882] mb-5">How It Works</p>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#2C2420] leading-tight">
+            From chaos to clarity<br />
+            <span className="italic text-[#8B6F5E]">in 3 steps.</span>
           </h2>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-          {steps.map((step, i) => (
+        <div className="space-y-16 sm:space-y-24">
+          {steps.map((s, i) => (
             <motion.div
-              key={step.number}
-              className="relative text-center"
-              initial={{ opacity: 0, y: 30 }}
+              key={i}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-foreground text-background font-serif text-lg font-medium mb-6">
-                {step.number}
+              <div className={i % 2 === 1 ? 'lg:col-start-2' : ''}>
+                <p className="font-serif text-6xl sm:text-7xl text-[#E8E0D4] leading-none mb-4">{s.num}</p>
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#2C2420] mb-4">{s.title}</h3>
+                <p className="text-[#8B6F5E] text-base leading-relaxed">{s.desc}</p>
               </div>
-              {i < steps.length - 1 && (
-                <div className="hidden md:block absolute top-8 left-[60%] w-[calc(100%-20%)] h-[1px] bg-border" />
-              )}
-              <h3 className="font-serif text-xl font-medium text-foreground mb-3">
-                {step.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground max-w-xs mx-auto">
-                {step.description}
-              </p>
+              <div className={`overflow-hidden ${i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`} style={{ borderRadius: '4px' }}>
+                <motion.img
+                  src={s.img}
+                  alt={s.alt}
+                  className="w-full aspect-[4/3] object-cover"
+                  initial={{ scale: 1.05 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.6, ease: 'easeOut' }}
+                />
+              </div>
             </motion.div>
           ))}
         </div>
