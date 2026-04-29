@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 
-// Luxury walk-in closet — warm light, real clothes, beige/cream tones
-const HERO_IMG = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=2400&q=95&fit=crop&crop=center';
+// VERIFIED: luxury dark closet, real clothes hanging, warm tones
+// Source: unsplash.com/photos/a-closet-with-clothes-hanging-on-a-rail-tvZwlotgcJI
+const HERO_IMG = 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2400&q=92&auto=format&fit=crop';
 
 export default function HeroSection() {
   const [form, setForm] = useState({ full_name: '', email: '' });
@@ -11,7 +12,7 @@ export default function HeroSection() {
   const [joined, setJoined] = useState(false);
   const [count, setCount] = useState(0);
   const { scrollY } = useScroll();
-  const imgY = useTransform(scrollY, [0, 600], [0, 80]);
+  const imgY = useTransform(scrollY, [0, 700], [0, 90]);
 
   useEffect(() => {
     base44.entities.WaitlistSignup.list().then(list => setCount(list.length)).catch(() => {});
@@ -28,73 +29,63 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-end overflow-hidden">
-      {/* Parallax image with slow zoom */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ y: imgY }}
-      >
+    <section className="relative min-h-screen flex items-end overflow-hidden bg-[#1C1A17]">
+      {/* Parallax + slow-zoom cinematic image */}
+      <motion.div className="absolute inset-0" style={{ y: imgY }}>
         <motion.img
           src={HERO_IMG}
-          alt="Luxury walk-in closet with warm morning light, real clothing in neutral tones"
-          className="w-full h-full object-cover object-center"
-          style={{ height: '115%', top: '-7.5%', position: 'absolute' }}
+          alt="Luxury walk-in closet with warm light, real clothing hanging in neutral tones"
+          className="w-full object-cover object-center"
+          style={{ height: '115%', top: '-7.5%', position: 'absolute', width: '100%' }}
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 9, ease: 'easeOut' }}
+          transition={{ duration: 11, ease: 'easeOut' }}
         />
       </motion.div>
 
-      {/* Layered dark overlays for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/35 to-black/15" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
+      {/* Multi-layer dark overlay for Apple-level text readability */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
 
-      {/* Grain texture */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-          backgroundSize: '128px 128px',
-        }}
-      />
+      {/* Content — anchored to bottom-left */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-14 pb-16 sm:pb-24">
 
-      {/* Content — pinned to bottom */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-14 pb-16 sm:pb-28">
         <motion.p
-          className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/80 mb-5"
+          className="text-[9px] sm:text-[10px] tracking-[0.55em] uppercase text-[#C4A882]/75 mb-5 sm:mb-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.4 }}
+          transition={{ duration: 1.2, delay: 0.5 }}
         >
           Closet Intelligence
         </motion.p>
 
         <motion.h1
-          className="font-serif text-[2.5rem] sm:text-[4rem] lg:text-[5.2rem] leading-[1.06] text-white tracking-tight max-w-2xl"
-          initial={{ opacity: 0, y: 48 }}
+          className="font-serif text-[2.8rem] sm:text-[4.4rem] lg:text-[5.6rem] leading-[1.04] text-white tracking-tight"
+          initial={{ opacity: 0, y: 52 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
         >
-          You already have<br />the clothes.<br />
-          <span className="text-white/40 italic">So why does it<br />still feel hard?</span>
+          You already have<br />
+          the clothes.<br />
+          <span className="italic text-white/38">So why does it<br className="sm:hidden" /> still feel hard?</span>
         </motion.h1>
 
         <motion.p
-          className="mt-6 text-sm sm:text-base text-white/50 font-light max-w-xs leading-relaxed"
+          className="mt-5 text-sm sm:text-base text-white/45 font-light max-w-[280px] sm:max-w-xs leading-relaxed"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.9 }}
+          transition={{ duration: 1, delay: 1.1 }}
         >
           Getting dressed shouldn't feel like a decision.
         </motion.p>
 
         {/* Form */}
         <motion.div
-          className="mt-8 w-full max-w-xs"
+          className="mt-7 w-full max-w-[280px] sm:max-w-xs"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 1.2 }}
+          transition={{ duration: 1, delay: 1.4 }}
         >
           {!joined ? (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
               <label htmlFor="hero-name" className="sr-only">Full name</label>
               <input
                 id="hero-name"
@@ -102,7 +93,7 @@ export default function HeroSection() {
                 placeholder="Full name"
                 value={form.full_name}
                 onChange={e => setForm({ ...form, full_name: e.target.value })}
-                className="w-full px-5 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#C4A882]/70 focus:bg-white/14 transition-all duration-400 min-h-[44px]"
+                className="w-full px-4 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/18 text-sm text-white placeholder:text-white/32 focus:outline-none focus:border-[#C4A882]/60 focus:bg-white/13 transition-all duration-300 min-h-[44px]"
               />
               <label htmlFor="hero-email" className="sr-only">Email address</label>
               <input
@@ -111,33 +102,34 @@ export default function HeroSection() {
                 placeholder="Email address"
                 value={form.email}
                 onChange={e => setForm({ ...form, email: e.target.value })}
-                className="w-full px-5 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#C4A882]/70 focus:bg-white/14 transition-all duration-400 min-h-[44px]"
+                className="w-full px-4 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/18 text-sm text-white placeholder:text-white/32 focus:outline-none focus:border-[#C4A882]/60 focus:bg-white/13 transition-all duration-300 min-h-[44px]"
               />
               <button
                 type="submit" disabled={loading}
-                className="w-full py-3.5 rounded-lg bg-[#C4A882] text-white text-[10px] tracking-[0.28em] uppercase font-medium hover:bg-[#8B6F5E] transition-all duration-400 disabled:opacity-40 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#C4A882] focus:ring-offset-1"
+                className="w-full py-3.5 rounded-lg bg-[#C4A882] text-white text-[10px] tracking-[0.3em] uppercase font-medium hover:bg-[#8B6F5E] active:scale-[0.98] transition-all duration-300 disabled:opacity-40 min-h-[44px] mt-0.5"
               >
                 {loading ? '·  ·  ·' : 'Join Early Access'}
               </button>
             </form>
           ) : (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-4">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-3">
               <p className="font-serif text-2xl text-white">You're in.</p>
-              <p className="text-white/40 text-sm mt-2 font-light">We'll be in touch soon.</p>
+              <p className="text-white/38 text-sm mt-1.5 font-light">We'll be in touch soon.</p>
             </motion.div>
           )}
 
-          <div className="mt-5 flex items-center gap-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#C4A882] animate-pulse flex-shrink-0" />
-            <p className="text-[11px] text-white/35 tracking-wide">
+          {/* Live counter */}
+          <div className="mt-4 flex items-center gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C4A882] animate-pulse flex-shrink-0" />
+            <p className="text-[11px] text-white/32 tracking-wide">
               {count.toLocaleString()} {count === 1 ? 'person' : 'people'} already inside
             </p>
           </div>
-          <p className="mt-2 text-[9px] text-white/20 tracking-[0.2em] uppercase">
-            No spam. Just early access.
-          </p>
         </motion.div>
       </div>
+
+      {/* Fade-out into next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
     </section>
   );
 }
