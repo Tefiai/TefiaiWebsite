@@ -6,50 +6,47 @@ export default function VisionSection() {
   const { lang } = useLang();
 
   return (
-    <section className="py-40 sm:py-56 bg-[#1C1A17]">
-      <div className="max-w-4xl mx-auto px-8 sm:px-12 text-center">
+    <section className="py-40 sm:py-60 bg-[#F5F2EC]">
+      <div className="max-w-3xl mx-auto px-8 sm:px-12">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
         >
           {lang === 'en' ? (
             <>
-              <p className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#F5F2EC] leading-tight">
-                We're not building an app.
+              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#8C7B6B] leading-snug">
+                We're not building a styling app.
               </p>
-              <p className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#A8874A] leading-tight mt-4">
-                We're building the intelligence layer<br />
-                for how people live.
+              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1A17] leading-snug mt-4">
+                We're building the intelligence layer<br />for daily life.
               </p>
             </>
           ) : (
             <>
-              <p className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#F5F2EC] leading-tight">
-                No estamos construyendo una app.
+              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#8C7B6B] leading-snug">
+                No estamos construyendo una app de estilo.
               </p>
-              <p className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#A8874A] leading-tight mt-4">
-                Estamos construyendo la capa de inteligencia<br />
-                para cómo viven las personas.
+              <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1A17] leading-snug mt-4">
+                Estamos construyendo la capa de inteligencia<br />para la vida diaria.
               </p>
             </>
           )}
         </motion.div>
 
         <motion.div
-          className="mt-20 sm:mt-28"
+          className="mt-20"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, delay: 0.4 }}
+          transition={{ duration: 1.4, delay: 0.5 }}
         >
-          <div className="w-12 h-[1px] bg-[#A8874A]/40 mx-auto mb-8" />
-          <p className="font-serif text-xl sm:text-2xl text-[#F5F2EC]/60 italic">
+          <div className="w-8 h-[1px] bg-[#A8874A]/40 mb-10" />
+          <p className="font-serif text-xl sm:text-2xl text-[#8C7B6B] italic">
             {lang === 'en'
-              ? 'This is where life meets intelligence.'
-              : 'Aquí es donde la vida se encuentra con la inteligencia.'
-            }
+              ? 'This is where decisions become effortless.'
+              : 'Aquí es donde decidir deja de ser esfuerzo.'}
           </p>
         </motion.div>
       </div>

@@ -4,24 +4,24 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    en: { moment: 'Morning', line: 'No time. It knows.' },
-    es: { moment: 'La mañana', line: 'Sin tiempo. Ya lo sabe.' },
+    en: { label: 'Morning rush', line: 'Some days you have 5 minutes.' },
+    es: { label: 'Las mañanas', line: 'Algunos días tienes 5 minutos.' },
   },
   {
-    en: { moment: 'Travel', line: 'Where you\'re going. What you need.' },
-    es: { moment: 'El viaje', line: 'A dónde vas. Lo que necesitas.' },
+    en: { label: 'Travel', line: 'A new city. The same you.' },
+    es: { label: 'El viaje', line: 'Una ciudad nueva. El mismo tú.' },
   },
   {
-    en: { moment: 'Work day', line: 'What you have to do. Who you need to be.' },
-    es: { moment: 'El trabajo', line: 'Lo que debes hacer. Quién debes ser.' },
+    en: { label: 'Work presentation', line: 'You need to show up fully.' },
+    es: { label: 'La presentación', line: 'Necesitas estar completamente presente.' },
   },
   {
-    en: { moment: 'Low energy', line: 'It adjusts. So you don\'t have to.' },
-    es: { moment: 'Sin energía', line: 'Se ajusta. Para que tú no tengas que hacerlo.' },
+    en: { label: 'Weekend', line: 'No agenda. Just ease.' },
+    es: { label: 'El fin de semana', line: 'Sin agenda. Solo calma.' },
   },
   {
-    en: { moment: 'High performance', line: 'It shows up before you do.' },
-    es: { moment: 'Máximo rendimiento', line: 'Aparece antes que tú.' },
+    en: { label: 'Low energy days', line: 'It still has you covered.' },
+    es: { label: 'Días sin energía', line: 'Aun así, te tiene cubierto.' },
   },
 ];
 
@@ -29,28 +29,38 @@ export default function MomentsSection() {
   const { lang } = useLang();
 
   return (
-    <section className="py-32 sm:py-48 bg-[#EDE8DF]">
-      <div className="max-w-5xl mx-auto px-8 sm:px-12">
-        <p className="text-[10px] tracking-[0.35em] uppercase text-[#8C7B6B] mb-16">
-          {lang === 'en' ? 'Life, not features' : 'La vida, no funciones'}
-        </p>
-        <div className="space-y-0 divide-y divide-[#1C1A17]/10">
+    <section className="py-40 sm:py-56 bg-[#1C1A17]">
+      <div className="max-w-4xl mx-auto px-8 sm:px-12">
+        <motion.p
+          className="text-[9px] tracking-[0.4em] uppercase text-[#A8874A]/60 mb-20"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+        >
+          {lang === 'en' ? 'Life moments' : 'Momentos de la vida'}
+        </motion.p>
+
+        <div className="divide-y divide-[#F5F2EC]/8">
           {moments.map((m, i) => {
-            const { moment, line } = lang === 'en' ? m.en : m.es;
+            const d = lang === 'en' ? m.en : m.es;
             return (
               <motion.div
-                key={moment}
-                className="group flex flex-col sm:flex-row sm:items-center sm:justify-between py-8 sm:py-10 gap-3"
-                initial={{ opacity: 0, y: 20 }}
+                key={i}
+                className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-8 sm:py-10 gap-3"
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.9, delay: i * 0.08 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 1, delay: i * 0.07 }}
               >
-                <span className="font-serif text-2xl sm:text-3xl text-[#1C1A17] group-hover:text-[#A8874A] transition-colors duration-500">
-                  {moment}
+                <span className="font-serif text-xl sm:text-2xl text-[#F5F2EC]/50">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="text-sm sm:text-base text-[#8C7B6B] font-light sm:text-right max-w-xs">
-                  {line}
+                <span className="font-serif text-2xl sm:text-3xl text-[#F5F2EC] flex-1 sm:px-12">
+                  {d.label}
+                </span>
+                <span className="text-sm text-[#A8874A]/70 font-light italic sm:text-right max-w-[200px]">
+                  {d.line}
                 </span>
               </motion.div>
             );

@@ -6,26 +6,25 @@ export default function SocialProofSection() {
   const { lang } = useLang();
 
   return (
-    <section className="py-24 sm:py-36 bg-[#EDE8DF]">
-      <div className="max-w-5xl mx-auto px-8 sm:px-12">
+    <section className="py-32 sm:py-48 bg-[#F5F2EC]">
+      <div className="max-w-3xl mx-auto px-8 sm:px-12">
         <motion.div
-          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 1.2 }}
         >
-          <p className="font-serif text-4xl sm:text-6xl lg:text-7xl text-[#1C1A17]">
+          <p className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#1C1A17] leading-none mb-8">
             4,200+
           </p>
-          <div className="max-w-xs">
-            <p className="font-serif text-xl sm:text-2xl text-[#8C7B6B] italic">
-              {lang === 'en' ? '"Thousands already inside."' : '"Miles ya dentro."'}
-            </p>
-            <p className="text-xs tracking-[0.2em] uppercase text-[#8C7B6B] mt-3">
-              {lang === 'en' ? 'Organic. No marketing.' : 'Orgánico. Sin marketing.'}
-            </p>
-          </div>
+          <p className="font-serif text-xl sm:text-2xl text-[#8C7B6B] italic">
+            {lang === 'en'
+              ? 'Thousands are already inside.'
+              : 'Miles ya están dentro.'}
+          </p>
+          <p className="mt-4 text-[10px] tracking-[0.3em] uppercase text-[#8C7B6B]/60">
+            {lang === 'en' ? 'No ads. No campaigns.' : 'Sin anuncios. Sin campañas.'}
+          </p>
         </motion.div>
       </div>
     </section>
