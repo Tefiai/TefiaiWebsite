@@ -2,10 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const features = [
-  { icon: '📸', title: 'Instant Wardrobe Scan', desc: 'Snap a photo. AI catalogs every item in seconds.' },
-  { icon: '🌤', title: 'Daily Outfit Intelligence', desc: 'Weather + calendar + mood = perfect outfit, every morning.' },
-  { icon: '🎨', title: 'Color Analysis', desc: 'AI finds the exact shades that make you glow.' },
-  { icon: '🧳', title: 'Smart Packing', desc: "Tell it where you're going. Get a perfect packing list instantly." },
+  { icon: '01', title: 'Instant Wardrobe Scan', desc: 'Snap a photo. AI catalogs every item in seconds.' },
+  { icon: '02', title: 'Daily Outfit Intelligence', desc: 'Weather + calendar + mood = perfect outfit, every morning.' },
+  { icon: '03', title: 'Color Analysis', desc: 'AI finds the exact shades that make you glow.' },
+  { icon: '04', title: 'Smart Packing', desc: "Tell it where you're going. Get a perfect packing list instantly." },
 ];
 
 export default function SolutionSection() {
@@ -37,7 +37,7 @@ export default function SolutionSection() {
                   transition={{ duration: 0.8, delay: i * 0.12 }}
                   className="flex items-start gap-4"
                 >
-                  <span className="text-2xl mt-0.5 flex-shrink-0">{f.icon}</span>
+                  <span className="font-serif text-[#C4A882]/60 text-sm w-6 flex-shrink-0 mt-0.5">{f.icon}</span>
                   <div>
                     <p className="text-white text-sm font-medium mb-0.5">{f.title}</p>
                     <p className="text-white/40 text-sm leading-relaxed">{f.desc}</p>

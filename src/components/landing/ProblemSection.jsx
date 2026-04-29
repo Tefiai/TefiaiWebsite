@@ -1,9 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// VERIFIED FREE: man standing in front of a closet filled with clothes
-// source: unsplash.com/photos/a-man-standing-in-front-of-a-closet-filled-with-clothes-a1FXkphxuq8
-const CLOSET_IMG = 'https://images.unsplash.com/photo-1731505274678-9e2d2f381495?w=1400&q=82&auto=format&fit=crop';
+// VERIFIED FREE — luxury closet, clothes on rail, golden hour
+const CLOSET_IMG = 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=1200&q=88&auto=format&fit=crop&crop=entropy';
 
 const stats = [
   { number: '15 min', label: 'Average time wasted every morning deciding what to wear.' },
@@ -41,7 +40,8 @@ export default function ProblemSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.9, delay: i * 0.14 }}
-                  className="bg-[#F5F0E8] border border-[#E8E0D4] px-7 py-6 rounded-sm"
+                  className="bg-[#F5F0E8] border border-[#E8E0D4] px-7 py-6"
+                  style={{ borderRadius: '2px' }}
                 >
                   <p className="font-serif text-4xl text-[#2C2420] mb-2">{s.number}</p>
                   <p className="text-[#8B6F5E] text-sm leading-relaxed">{s.label}</p>
@@ -56,18 +56,19 @@ export default function ProblemSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-sm"
+            className="relative overflow-hidden"
+            style={{ borderRadius: '2px' }}
           >
             <motion.img
               src={CLOSET_IMG}
-              alt="Person standing in front of a closet overwhelmed with too many clothing choices"
+              alt="Warm closet interior with clothes hanging on rail — the decision moment"
               className="w-full aspect-[3/4] object-cover object-center"
               initial={{ scale: 1.06 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.8, ease: 'easeOut' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
           </motion.div>
 
         </div>

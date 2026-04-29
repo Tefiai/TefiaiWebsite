@@ -3,17 +3,17 @@ import { motion } from 'framer-motion';
 
 const pillars = [
   {
-    icon: '🎨',
+    icon: 'I',
     title: '12-Season Color Analysis',
     desc: 'Personalized palettes based on your skin undertone, eyes, and hair.',
   },
   {
-    icon: '👁',
+    icon: 'II',
     title: 'Enclothed Cognition',
     desc: 'Science-backed styling that changes how you look AND how you think.',
   },
   {
-    icon: '💎',
+    icon: 'III',
     title: 'Capsule Wardrobe Intelligence',
     desc: 'The 60-30-10 rule applied to your actual closet.',
   },
@@ -51,7 +51,7 @@ export default function ScienceSection() {
               className="bg-white/5 border border-white/8 p-7"
               style={{ borderRadius: '4px' }}
             >
-              <span className="text-3xl block mb-5" role="img" aria-hidden="true">{p.icon}</span>
+              <span className="font-serif text-[#C4A882]/50 text-2xl block mb-5">{p.icon}</span>
               <h3 className="text-white font-serif text-lg mb-3">{p.title}</h3>
               <p className="text-white/40 text-sm leading-relaxed">{p.desc}</p>
             </motion.div>
