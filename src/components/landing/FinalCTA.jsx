@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/LanguageContext';
 
-// Person leaving home — simple outfit, natural light, relaxed confidence (NOT editorial)
-const FINAL_IMG = 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=2000&q=92&fit=crop&crop=top';
+// Person leaving home — clean simple outfit, the ONE scene outside closet space
+const FINAL_IMG = 'https://images.unsplash.com/photo-1483181957632-8bda974cbc91?w=2000&q=92&fit=crop&crop=top';
 
 export default function FinalCTA() {
   const [form, setForm] = useState({ full_name: '', email: '' });

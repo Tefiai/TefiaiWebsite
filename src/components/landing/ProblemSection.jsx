@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Real bedroom closet — slightly messy, clothes hanging, natural morning light
-const CLOSET_IMG = 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1600&q=90&fit=crop&crop=center';
+// Overfull wardrobe — too many clothes, real closet, decision fatigue visual
+const CLOSET_IMG = 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=90&fit=crop&crop=center';
 
 export default function ProblemSection() {
   const { lang } = useLang();

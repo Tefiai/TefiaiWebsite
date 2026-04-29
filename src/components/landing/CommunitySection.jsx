@@ -2,46 +2,46 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Real people — diverse, natural expressions, real environments, not posed
+// People WITH their clothes/closet context — not just portraits
 const people = [
   {
-    // Working mom — natural, warm, relatable
-    img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=88&fit=crop&crop=faces',
+    // Woman browsing clothes on rail — choosing outfit from wardrobe
+    img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&q=88&fit=crop&crop=center',
     role_en: 'Working mom', role_es: 'Mamá trabajadora',
     quote_en: '"I don\'t have time to think every morning."',
     quote_es: '"No tengo tiempo de pensar cada mañana."',
   },
   {
-    // Style-conscious man — candid, natural light
-    img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=700&q=88&fit=crop&crop=faces',
+    // Man organizing clothes — closet context, real home
+    img: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=700&q=88&fit=crop&crop=center',
     role_en: 'Style-conscious man', role_es: 'Hombre consciente del estilo',
     quote_en: '"I want to look sharp without the effort."',
     quote_es: '"Quiero verme impecable sin tanto esfuerzo."',
   },
   {
-    // Entrepreneur — real, unposed, natural setting
-    img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&q=88&fit=crop&crop=faces',
+    // Woman with hangers — holding up clothes, deciding
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=88&fit=crop&crop=center',
     role_en: 'Entrepreneur', role_es: 'Emprendedora',
     quote_en: '"I want to look put together without thinking."',
     quote_es: '"Quiero verme bien sin tener que pensarlo."',
   },
   {
-    // Young professional — candid, genuine smile
-    img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=700&q=88&fit=crop&crop=faces',
+    // Clothes laid on bed — outfit selection, real bedroom
+    img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=700&q=88&fit=crop&crop=center',
     role_en: 'Young professional', role_es: 'Profesional joven',
     quote_en: '"I just want to feel confident again."',
     quote_es: '"Solo quiero volver a sentirme seguro."',
   },
   {
-    // Traveler — real moment, natural
-    img: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700&q=88&fit=crop&crop=faces',
+    // Suitcase packing with wardrobe clothes — travel context
+    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=700&q=88&fit=crop&crop=center',
     role_en: 'Traveler', role_es: 'Viajera',
     quote_en: '"I overpack every single time."',
     quote_es: '"Siempre llevo demasiado equipaje."',
   },
   {
-    // Executive — composed, real, natural light
-    img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=700&q=88&fit=crop&crop=faces',
+    // Closet rail close-up — curated wardrobe, warm tones
+    img: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=700&q=88&fit=crop&crop=center',
     role_en: 'Executive', role_es: 'Ejecutiva',
     quote_en: '"Some days I just need it handled."',
     quote_es: '"Algunos días solo necesito que esté resuelto."',

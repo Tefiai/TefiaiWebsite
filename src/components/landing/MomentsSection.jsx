@@ -2,31 +2,31 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Real life scenes — candid, imperfect, relatable moments
+// ALL closet/wardrobe world — clothes always visible
 const moments = [
   {
-    // Busy morning — clothes on bed/chair, real home, time pressure feeling
-    img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=2000&q=90&fit=crop&crop=center',
+    // Clothes laid out on bed — choosing the day's outfit, warm bedroom
+    img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you have 5 minutes.',
     es: 'Algunas mañanas tienes 5 minutos.',
     pos: 'object-center',
   },
   {
-    // Open suitcase on bed — clothes being selected for travel
-    img: 'https://images.unsplash.com/photo-1553322579-d5d5e3e52b28?w=2000&q=90&fit=crop&crop=center',
+    // Person looking at clothes on hangers — closet decision moment
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you need certainty.',
     es: 'Algunos días necesitas certeza.',
     pos: 'object-center',
   },
   {
-    // Getting dressed — mirror moment, natural light, real home bathroom
-    img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=2000&q=90&fit=crop&crop=center',
+    // Suitcase open on bed with wardrobe clothes — travel packing, closet context
+    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you want to feel right.',
     es: 'Algunos días quieres sentirte bien.',
     pos: 'object-center',
   },
   {
-    // Leaving home — simple confident outfit, natural light at door
+    // Person leaving — clean simple outfit, the result of a good decision
     img: 'https://images.unsplash.com/photo-1483181957632-8bda974cbc91?w=2000&q=90&fit=crop&crop=top',
     en: 'Every day, you deserve clarity.',
     es: 'Cada día mereces claridad.',
