@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,77 +6,33 @@
 
 @layer base {
   :root {
-    --font-playfair: 'Playfair Display', Georgia, serif;
-    --font-dm: 'DM Sans', system-ui, sans-serif;
-
-    --background: 38 33% 96%;
-    --foreground: 18 16% 15%;
-    --card: 38 33% 96%;
-    --card-foreground: 18 16% 15%;
-    --popover: 38 33% 96%;
-    --popover-foreground: 18 16% 15%;
-    --primary: 25 22% 46%;
-    --primary-foreground: 40 33% 97%;
-    --secondary: 35 20% 90%;
-    --secondary-foreground: 18 16% 15%;
-    --muted: 35 20% 90%;
-    --muted-foreground: 18 10% 40%;
-    --accent: 33 30% 64%;
-    --accent-foreground: 18 16% 15%;
+    --background: 40 30% 96%;
+    --foreground: 25 15% 12%;
+    --card: 40 30% 96%;
+    --card-foreground: 25 15% 12%;
+    --popover: 40 30% 96%;
+    --popover-foreground: 25 15% 12%;
+    --primary: 35 40% 42%;
+    --primary-foreground: 40 30% 96%;
+    --secondary: 38 25% 91%;
+    --secondary-foreground: 25 15% 12%;
+    --muted: 38 20% 88%;
+    --muted-foreground: 25 10% 45%;
+    --accent: 38 55% 52%;
+    --accent-foreground: 25 15% 12%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 33 18% 82%;
-    --input: 33 18% 82%;
-    --ring: 25 22% 46%;
-    --chart-1: 25 22% 46%;
-    --chart-2: 33 30% 64%;
-    --chart-3: 18 16% 15%;
-    --chart-4: 35 20% 90%;
-    --chart-5: 38 33% 96%;
-    --radius: 0.5rem;
-    --sidebar-background: 38 33% 96%;
-    --sidebar-foreground: 18 16% 15%;
-    --sidebar-primary: 25 22% 46%;
-    --sidebar-primary-foreground: 40 33% 97%;
-    --sidebar-accent: 35 20% 90%;
-    --sidebar-accent-foreground: 18 16% 15%;
-    --sidebar-border: 33 18% 82%;
-    --sidebar-ring: 25 22% 46%;
-  }
+    --border: 35 18% 84%;
+    --input: 35 18% 84%;
+    --ring: 35 40% 42%;
+    --radius: 0.25rem;
 
-  .dark {
-    --background: 18 16% 10%;
-    --foreground: 38 33% 96%;
-    --card: 18 16% 12%;
-    --card-foreground: 38 33% 96%;
-    --popover: 18 16% 12%;
-    --popover-foreground: 38 33% 96%;
-    --primary: 33 30% 64%;
-    --primary-foreground: 18 16% 10%;
-    --secondary: 18 12% 18%;
-    --secondary-foreground: 38 33% 96%;
-    --muted: 18 12% 18%;
-    --muted-foreground: 33 15% 55%;
-    --accent: 25 22% 46%;
-    --accent-foreground: 38 33% 96%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 18 12% 22%;
-    --input: 18 12% 22%;
-    --ring: 33 30% 64%;
-    --chart-1: 33 30% 64%;
-    --chart-2: 25 22% 46%;
-    --chart-3: 38 33% 96%;
-    --chart-4: 18 12% 18%;
-    --chart-5: 18 16% 10%;
-    --sidebar-background: 18 16% 10%;
-    --sidebar-foreground: 38 33% 96%;
-    --sidebar-primary: 33 30% 64%;
-    --sidebar-primary-foreground: 18 16% 10%;
-    --sidebar-accent: 18 12% 18%;
-    --sidebar-accent-foreground: 38 33% 96%;
-    --sidebar-border: 18 12% 22%;
-    --sidebar-ring: 33 30% 64%;
+    /* Brand colors */
+    --ivory: #F5F2EC;
+    --cream: #EDE8DF;
+    --charcoal: #1C1A17;
+    --gold: #A8874A;
+    --warm-mid: #8C7B6B;
   }
 }
 
@@ -84,9 +40,11 @@
   * {
     @apply border-border outline-ring/50;
   }
-
   body {
     @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #F5F2EC;
   }
 }
 
@@ -95,13 +53,35 @@ html {
 }
 
 .font-serif {
-  font-family: var(--font-playfair);
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
-.font-sans {
-  font-family: var(--font-dm);
+/* Cinematic fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-body {
-  font-family: var(--font-dm);
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+
+.animate-fade-up {
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Language toggle */
+.lang-en .es-text { display: none; }
+.lang-en .en-text { display: block; }
+.lang-es .en-text { display: none; }
+.lang-es .es-text { display: block; }
+
+.lang-en .es-inline { display: none; }
+.lang-en .en-inline { display: inline; }
+.lang-es .en-inline { display: none; }
+.lang-es .es-inline { display: inline; }

@@ -1,32 +1,37 @@
 import React from 'react';
+import { LanguageProvider } from '@/lib/LanguageContext';
 import Navbar from '../components/landing/Navbar';
 import HeroSection from '../components/landing/HeroSection';
-import ProblemSection from '../components/landing/ProblemSection';
-import SolutionSection from '../components/landing/SolutionSection';
-import HowItWorksSection from '../components/landing/HowItWorksSection';
-import PersonaSection from '../components/landing/PersonaSection';
-import IntelligenceSection from '../components/landing/IntelligenceSection';
+import FeelingSection from '../components/landing/FeelingSection';
+import ShiftSection from '../components/landing/ShiftSection';
+import IdeaSection from '../components/landing/IdeaSection';
+import MysteryUISection from '../components/landing/MysteryUISection';
+import MomentsSection from '../components/landing/MomentsSection';
+import VisionSection from '../components/landing/VisionSection';
+import AboutSection from '../components/landing/AboutSection';
 import SocialProofSection from '../components/landing/SocialProofSection';
-import VideoSection from '../components/landing/VideoSection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background font-sans">
-      <Navbar />
-      <main>
-        <HeroSection />
-        <ProblemSection />
-        <SolutionSection />
-        <HowItWorksSection />
-        <PersonaSection />
-        <IntelligenceSection />
-        <SocialProofSection />
-        <VideoSection />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen font-sans" style={{ backgroundColor: '#F5F2EC' }}>
+        <Navbar />
+        <main>
+          <HeroSection />
+          <FeelingSection />
+          <ShiftSection />
+          <IdeaSection />
+          <MysteryUISection />
+          <MomentsSection />
+          <VisionSection />
+          <AboutSection />
+          <SocialProofSection />
+          <FinalCTA />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
