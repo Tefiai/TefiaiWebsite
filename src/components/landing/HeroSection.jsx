@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/LanguageContext';
 
-// Luxury walk-in closet, woman, soft morning light
-const HERO_IMG = 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=2400&q=95&fit=crop&crop=center';
+// Real bedroom morning — person looking at clothes, slightly overwhelmed, natural light
+const HERO_IMG = 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=2400&q=95&fit=crop&crop=center';
 
 export default function HeroSection() {
   const [form, setForm] = useState({ full_name: '', email: '' });

@@ -8,6 +8,7 @@ import MysteryUISection from '../components/landing/MysteryUISection';
 import MomentsSection from '../components/landing/MomentsSection';
 import FeaturesSection from '../components/landing/FeaturesSection';
 import VisionSection from '../components/landing/VisionSection';
+import HumanProblemSection from '../components/landing/HumanProblemSection';
 import AboutSection from '../components/landing/AboutSection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
@@ -20,6 +21,7 @@ export default function Home() {
         <main>
           <HeroSection />
           <ProblemSection />
+          <HumanProblemSection />
           <CommunitySection />
           <MysteryUISection />
           <MomentsSection />

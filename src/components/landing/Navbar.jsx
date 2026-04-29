@@ -22,13 +22,8 @@ export default function Navbar() {
       transition={{ duration: 1.4, delay: 0.3 }}
     >
       <div className="max-w-7xl mx-auto px-8 sm:px-14 flex items-center justify-between h-16 sm:h-20">
-        <a href="#">
-          <img
-            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4f72cc94c_agenttefi_logo_4.png"
-            alt="AgentTefi"
-            className="h-8 w-auto"
-            style={{ filter: 'brightness(0) invert(1)', opacity: 0.9 }}
-          />
+        <a href="#" className="font-serif text-white/90 text-lg tracking-wide hover:text-white transition-colors duration-300">
+          AgentTefi
         </a>
         <div className="flex items-center gap-8">
           <button
