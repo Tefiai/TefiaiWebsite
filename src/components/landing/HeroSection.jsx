@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/LanguageContext';
 
-// Original premium closet image — real clothing, warm light, relatable
-const HERO_IMG = 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=2400&q=95&fit=crop&crop=center';
+// Real walk-in closet — organized but lived-in, neutral tones, morning light, no person
+const HERO_IMG = 'https://images.unsplash.com/photo-1592781957373-5d7d0e25b6a8?w=2400&q=95&fit=crop&crop=center';
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
 

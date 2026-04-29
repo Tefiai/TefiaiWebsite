@@ -2,32 +2,32 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Real life scenes — candid, imperfect, relatable
+// Real life scenes — candid, imperfect, relatable moments
 const moments = [
   {
-    // Busy morning — woman getting ready, clothes on bed, time pressure
-    img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=2000&q=90&fit=crop&crop=top',
+    // Busy morning — clothes on bed/chair, real home, time pressure feeling
+    img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you have 5 minutes.',
     es: 'Algunas mañanas tienes 5 minutos.',
-    pos: 'object-top',
+    pos: 'object-center',
   },
   {
-    // Travel packing — suitcase open, clothes scattered, deciding
-    img: 'https://images.unsplash.com/photo-1488229297570-58520851e868?w=2000&q=90&fit=crop&crop=center',
+    // Open suitcase on bed — clothes being selected for travel
+    img: 'https://images.unsplash.com/photo-1553322579-d5d5e3e52b28?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you need certainty.',
     es: 'Algunos días necesitas certeza.',
     pos: 'object-center',
   },
   {
-    // Daily life — person checking outfit in mirror, casual home
-    img: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=2000&q=90&fit=crop&crop=top',
+    // Getting dressed — mirror moment, natural light, real home bathroom
+    img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=2000&q=90&fit=crop&crop=center',
     en: 'Some days, you want to feel right.',
     es: 'Algunos días quieres sentirte bien.',
-    pos: 'object-top',
+    pos: 'object-center',
   },
   {
-    // Confidence moment — person leaving, simple outfit, relaxed
-    img: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=2000&q=90&fit=crop&crop=top',
+    // Leaving home — simple confident outfit, natural light at door
+    img: 'https://images.unsplash.com/photo-1483181957632-8bda974cbc91?w=2000&q=90&fit=crop&crop=top',
     en: 'Every day, you deserve clarity.',
     es: 'Cada día mereces claridad.',
     pos: 'object-top',

@@ -2,20 +2,23 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Editorial fashion — warm tones, luxury wardrobe, styled outfits
+// Real closet / real life — not editorial, not fashion
 const features = [
   {
-    img: 'https://images.unsplash.com/photo-1558171813-a95e81990f7b?w=1000&q=88&fit=crop&crop=center',
+    // Real closet rail — clothes hanging, neutral tones, natural light
+    img: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=1000&q=88&fit=crop&crop=center',
     en: { label: 'Wardrobe Scan', body: 'See everything you own — instantly.' },
     es: { label: 'Escaneo de clóset', body: 'Ve todo lo que tienes — al instante.' },
   },
   {
-    img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&q=88&fit=crop&crop=center',
+    // Morning routine — person getting ready, real home, natural light
+    img: 'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=1000&q=88&fit=crop&crop=center',
     en: { label: 'Daily Outfit', body: 'Know exactly what to wear.' },
     es: { label: 'Outfit diario', body: 'Sabe exactamente qué ponerte.' },
   },
   {
-    img: 'https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=1000&q=88&fit=crop&crop=center',
+    // Suitcase open on bed — packing real clothes, warm bedroom tones
+    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=1000&q=88&fit=crop&crop=center',
     en: { label: 'Smart Packing', body: 'Pack without guessing.' },
     es: { label: 'Empaque inteligente', body: 'Empaca sin adivinar.' },
   },
