@@ -15,26 +15,26 @@ export default function Navbar() {
   return (
     <motion.nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-        scrolled ? 'bg-[#F5F2EC]/90 backdrop-blur-sm border-b border-[#1C1A17]/6' : 'bg-transparent'
+        scrolled ? 'bg-black/70 backdrop-blur-md border-b border-white/6' : 'bg-transparent'
       }`}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1.4, delay: 0.3 }}
     >
       <div className="max-w-7xl mx-auto px-8 sm:px-14 flex items-center justify-between h-16 sm:h-20">
-        <a href="#" className="font-serif text-base sm:text-lg tracking-tight text-[#1C1A17]">
+        <a href="#" className="font-serif text-base sm:text-lg tracking-tight text-white">
           AgentTefi
         </a>
         <div className="flex items-center gap-8">
           <button
             onClick={toggle}
-            className="text-[10px] tracking-[0.25em] uppercase text-[#8C7B6B] hover:text-[#1C1A17] transition-colors duration-300"
+            className="text-[10px] tracking-[0.25em] uppercase text-white/50 hover:text-white transition-colors duration-300"
           >
             {lang === 'en' ? 'ES' : 'EN'}
           </button>
           <a
             href="#waitlist"
-            className="hidden sm:block text-[10px] tracking-[0.25em] uppercase text-[#1C1A17] border-b border-[#1C1A17]/30 pb-0.5 hover:border-[#1C1A17] transition-all duration-300"
+            className="hidden sm:block text-[10px] tracking-[0.25em] uppercase text-white/70 border-b border-white/30 pb-0.5 hover:text-white hover:border-white transition-all duration-300"
           >
             {lang === 'en' ? 'Early Access' : 'Acceso anticipado'}
           </a>

@@ -4,30 +4,28 @@ import Navbar from '../components/landing/Navbar';
 import HeroSection from '../components/landing/HeroSection';
 import ProblemSection from '../components/landing/ProblemSection';
 import CommunitySection from '../components/landing/CommunitySection';
-import SolutionSection from '../components/landing/SolutionSection';
 import MysteryUISection from '../components/landing/MysteryUISection';
 import MomentsSection from '../components/landing/MomentsSection';
+import FeaturesSection from '../components/landing/FeaturesSection';
 import VisionSection from '../components/landing/VisionSection';
 import AboutSection from '../components/landing/AboutSection';
-import SocialProofSection from '../components/landing/SocialProofSection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
 
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen font-sans" style={{ backgroundColor: '#1C1A17' }}>
+      <div className="min-h-screen font-sans bg-[#0E0D0B]">
         <Navbar />
         <main>
           <HeroSection />
           <ProblemSection />
           <CommunitySection />
-          <SolutionSection />
           <MysteryUISection />
           <MomentsSection />
+          <FeaturesSection />
           <VisionSection />
           <AboutSection />
-          <SocialProofSection />
           <FinalCTA />
         </main>
         <Footer />
