@@ -4,24 +4,19 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    en: { label: 'Morning rush', line: 'Some days you have 5 minutes.' },
-    es: { label: 'Las mañanas', line: 'Algunos días tienes 5 minutos.' },
+    img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=1600&q=85&fit=crop',
+    en: 'Some mornings, you have 5 minutes.',
+    es: 'Algunas mañanas tienes 5 minutos.',
   },
   {
-    en: { label: 'Travel', line: 'A new city. The same you.' },
-    es: { label: 'El viaje', line: 'Una ciudad nueva. El mismo tú.' },
+    img: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1600&q=85&fit=crop',
+    en: 'Some days, you need to feel unstoppable.',
+    es: 'Algunos días necesitas sentirte imparable.',
   },
   {
-    en: { label: 'Work presentation', line: 'You need to show up fully.' },
-    es: { label: 'La presentación', line: 'Necesitas estar completamente presente.' },
-  },
-  {
-    en: { label: 'Weekend', line: 'No agenda. Just ease.' },
-    es: { label: 'El fin de semana', line: 'Sin agenda. Solo calma.' },
-  },
-  {
-    en: { label: 'Low energy days', line: 'It still has you covered.' },
-    es: { label: 'Días sin energía', line: 'Aun así, te tiene cubierto.' },
+    img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=85&fit=crop',
+    en: 'Some days, you just want it to be easy.',
+    es: 'Algunos días solo quieres que sea fácil.',
   },
 ];
 
@@ -29,44 +24,35 @@ export default function MomentsSection() {
   const { lang } = useLang();
 
   return (
-    <section className="py-40 sm:py-56 bg-[#1C1A17]">
-      <div className="max-w-4xl mx-auto px-8 sm:px-12">
-        <motion.p
-          className="text-[9px] tracking-[0.4em] uppercase text-[#A8874A]/60 mb-20"
+    <section className="bg-[#1C1A17]">
+      {moments.map((m, i) => (
+        <motion.div
+          key={i}
+          className="relative h-[60vh] sm:h-[70vh] overflow-hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 1.2 }}
         >
-          {lang === 'en' ? 'Life moments' : 'Momentos de la vida'}
-        </motion.p>
-
-        <div className="divide-y divide-[#F5F2EC]/8">
-          {moments.map((m, i) => {
-            const d = lang === 'en' ? m.en : m.es;
-            return (
-              <motion.div
-                key={i}
-                className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-8 sm:py-10 gap-3"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 1, delay: i * 0.07 }}
-              >
-                <span className="font-serif text-xl sm:text-2xl text-[#F5F2EC]/50">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="font-serif text-2xl sm:text-3xl text-[#F5F2EC] flex-1 sm:px-12">
-                  {d.label}
-                </span>
-                <span className="text-sm text-[#A8874A]/70 font-light italic sm:text-right max-w-[200px]">
-                  {d.line}
-                </span>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+          <img
+            src={m.img}
+            alt={m.en}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+          <div className="absolute bottom-10 sm:bottom-14 left-8 sm:left-14 right-8 sm:right-14">
+            <motion.p
+              className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white max-w-xl"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.2 }}
+            >
+              {lang === 'en' ? m.en : m.es}
+            </motion.p>
+          </div>
+        </motion.div>
+      ))}
     </section>
   );
 }
