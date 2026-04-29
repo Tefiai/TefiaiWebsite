@@ -26,8 +26,8 @@ export default function Navbar() {
           <img
             src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4f72cc94c_agenttefi_logo_4.png"
             alt="AgentTefi"
-            className="h-9 sm:h-11 w-auto object-contain"
-            style={{ filter: 'brightness(0) invert(1)' }}
+            className="h-8 w-auto"
+            style={{ filter: 'brightness(0) invert(1)', opacity: 0.9 }}
           />
         </a>
         <div className="flex items-center gap-8">

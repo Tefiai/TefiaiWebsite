@@ -52,15 +52,6 @@ export default function HeroSection() {
         backgroundSize: '128px 128px',
       }} />
 
-      {/* Watermark logo — very subtle */}
-      <div className="absolute bottom-8 right-8 sm:bottom-12 sm:right-14 opacity-[0.06] pointer-events-none">
-        <img
-          src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4f72cc94c_agenttefi_logo_4.png"
-          alt=""
-          className="w-28 sm:w-36 object-contain"
-          style={{ filter: 'brightness(0) invert(1)' }}
-        />
-      </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-8 sm:px-14 pb-20 sm:pb-28">
         <motion.p

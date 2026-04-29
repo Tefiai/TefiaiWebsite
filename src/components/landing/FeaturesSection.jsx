@@ -26,14 +26,6 @@ export default function FeaturesSection() {
 
   return (
     <section className="py-24 sm:py-40 bg-[#F5F2EC] relative overflow-hidden">
-      {/* Subtle logo watermark */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.025] pointer-events-none">
-        <img
-          src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4f72cc94c_agenttefi_logo_4.png"
-          alt=""
-          className="w-96 object-contain"
-        />
-      </div>
 
       <div className="max-w-7xl mx-auto px-8 sm:px-12 relative z-10">
         <motion.div
