@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-const PHONE_BG = 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900&q=85&fit=crop';
+const PHONE_BG = 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85&fit=crop&crop=center';
 
 const glowCards = [
   { label: 'Mon · 7:14 AM', detail: 'Low energy · Meeting at 9', top: '8%', left: '5%', blur: 3, op: 0.4 },

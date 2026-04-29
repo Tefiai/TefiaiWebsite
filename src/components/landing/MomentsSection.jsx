@@ -4,17 +4,17 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=1800&q=90&fit=crop',
+    img: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1800&q=90&fit=crop&crop=center',
     en: 'Some days, you have 5 minutes.',
     es: 'Algunas mañanas tienes 5 minutos.',
   },
   {
-    img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1800&q=90&fit=crop',
+    img: 'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=1800&q=90&fit=crop&crop=center',
     en: 'Some days, you need certainty.',
     es: 'Algunos días necesitas certeza.',
   },
   {
-    img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1800&q=90&fit=crop',
+    img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1800&q=90&fit=crop&crop=center',
     en: 'Some days, you want to feel your best.',
     es: 'Algunos días quieres sentirte en tu mejor momento.',
   },

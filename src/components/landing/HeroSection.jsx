@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/LanguageContext';
 
-const HERO_IMG = 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1920&q=90&fit=crop';
+const HERO_IMG = 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1920&q=90&fit=crop&crop=center';
 
 export default function HeroSection() {
   const [form, setForm] = useState({ full_name: '', email: '' });
@@ -30,7 +30,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-end overflow-hidden">
-      <img src={HERO_IMG} alt="Morning closet moment" className="absolute inset-0 w-full h-full object-cover object-center" />
+      <img src={HERO_IMG} alt="Morning closet moment" className="absolute inset-0 w-full h-full object-cover object-top" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/5" />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-8 sm:px-14 pb-16 sm:pb-24">

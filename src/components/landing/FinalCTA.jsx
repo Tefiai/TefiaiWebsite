@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useLang } from '@/lib/LanguageContext';
 
-const FINAL_IMG = 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1800&q=90&fit=crop';
+const FINAL_IMG = 'https://images.unsplash.com/photo-1550614000-4895a10e1bfd?w=1800&q=90&fit=crop&crop=center';
 
 export default function FinalCTA() {
   const [form, setForm] = useState({ full_name: '', email: '' });

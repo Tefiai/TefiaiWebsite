@@ -4,31 +4,31 @@ import { useLang } from '@/lib/LanguageContext';
 
 const people = [
   {
-    img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&fit=crop&crop=faces',
+    img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=85&fit=crop&crop=top',
     role_en: 'Working mom', role_es: 'Mamá trabajadora',
     quote_en: '"I don\'t have time to think every morning."',
     quote_es: '"No tengo tiempo de pensar cada mañana."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces',
+    img: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&q=85&fit=crop&crop=top',
     role_en: 'Young professional', role_es: 'Profesional joven',
     quote_en: '"I just want to feel confident again."',
     quote_es: '"Solo quiero volver a sentirme seguro."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80&fit=crop&crop=faces',
+    img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=85&fit=crop&crop=top',
     role_en: 'Entrepreneur', role_es: 'Emprendedora',
     quote_en: '"I want to look put together without thinking."',
     quote_es: '"Quiero verme bien sin tener que pensarlo."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&fit=crop&crop=faces',
-    role_en: 'Frequent traveler', role_es: 'Viajero frecuente',
+    img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85&fit=crop&crop=top',
+    role_en: 'Creative director', role_es: 'Directora creativa',
     quote_en: '"I overpack every single time."',
     quote_es: '"Siempre llevo demasiado equipaje."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1548142813-c348350df52b?w=600&q=80&fit=crop&crop=faces',
+    img: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=85&fit=crop&crop=top',
     role_en: 'Executive', role_es: 'Ejecutiva',
     quote_en: '"Some days I just need it handled."',
     quote_es: '"Algunos días solo necesito que esté resuelto."',

@@ -4,17 +4,17 @@ import { useLang } from '@/lib/LanguageContext';
 
 const features = [
   {
-    img: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800&q=80&fit=crop',
+    img: 'https://images.unsplash.com/photo-1558171813-a95e81990f7b?w=800&q=80&fit=crop&crop=center',
     en: { label: 'Wardrobe Scan', body: 'See everything you own — instantly.' },
     es: { label: 'Escaneo de clóset', body: 'Ve todo lo que tienes — al instante.' },
   },
   {
-    img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80&fit=crop',
+    img: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=800&q=80&fit=crop&crop=center',
     en: { label: 'Daily Outfit', body: 'Know exactly what to wear.' },
     es: { label: 'Outfit diario', body: 'Sabe exactamente qué ponerte.' },
   },
   {
-    img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80&fit=crop',
+    img: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&q=80&fit=crop&crop=center',
     en: { label: 'Smart Packing', body: 'Pack without guessing.' },
     es: { label: 'Empaque inteligente', body: 'Empaca sin adivinar.' },
   },

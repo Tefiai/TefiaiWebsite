@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-const LEFT_IMG = 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=900&q=85&fit=crop';
-const RIGHT_IMG = 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85&fit=crop';
+const LEFT_IMG = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=85&fit=crop&crop=center';
+const RIGHT_IMG = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85&fit=crop&crop=center';
 
 export default function ProblemSection() {
   const { lang } = useLang();
