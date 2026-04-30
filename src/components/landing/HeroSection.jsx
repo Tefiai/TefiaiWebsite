@@ -50,6 +50,24 @@ export default function HeroSection() {
         <div className="absolute inset-0" style={{
           background: 'linear-gradient(to right, rgba(10,8,5,0.45) 0%, transparent 60%)'
         }} />
+
+        {/* Cinematic light sweep */}
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'linear-gradient(115deg, transparent 20%, rgba(196,168,130,0.06) 45%, rgba(196,168,130,0.12) 50%, rgba(196,168,130,0.06) 55%, transparent 80%)',
+          }}
+          animate={{ x: ['-100%', '200%'] }}
+          transition={{ duration: 8, ease: 'easeInOut', repeat: Infinity, repeatDelay: 6 }}
+        />
+
+        {/* Subtle vignette breathe */}
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10,8,5,0.35) 100%)' }}
+          animate={{ opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 7, ease: 'easeInOut', repeat: Infinity }}
+        />
       </div>
 
       {/* ── CONTENT ── */}
