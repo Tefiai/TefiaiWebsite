@@ -2,17 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 
-// VERIFIED: luxury dark closet with real hanging clothes
-// source: unsplash.com/photos/a-closet-with-clothes-hanging-on-a-rail-tvZwlotgcJI
 const FINAL_IMG = 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2400&q=90&auto=format&fit=crop';
 
-const challenges = [
-  'Decision fatigue',
-  'Packing stress',
-  "Don't know my style",
-  "Clothes don't fit right",
-  'Other',
-];
+const challenges = ['Decision fatigue', 'Packing stress', "Don't know my style", "Clothes don't fit right", 'Other'];
 
 export default function FinalCTA() {
   const [form, setForm] = useState({ first_name: '', email: '', wardrobe_challenge: '' });
@@ -35,89 +27,75 @@ export default function FinalCTA() {
   };
 
   return (
-    <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-[#1C1A17]" id="waitlist">
+    <section id="waitlist" className="relative min-h-[90vh] flex items-center overflow-hidden bg-[#1C1A17]">
       <motion.img
         src={FINAL_IMG}
-        alt="Luxury walk-in closet with warm ambient lighting — the result of AgentTefi clarity"
+        alt="Luxury walk-in closet — the result of closet clarity"
         className="absolute inset-0 w-full h-full object-cover object-center"
         initial={{ scale: 1.05 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 2.6, ease: 'easeOut' }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/94 via-black/68 to-black/28" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+      <div className="absolute inset-0" style={{
+        background: 'linear-gradient(to right, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.65) 50%, rgba(10,8,5,0.2) 100%)'
+      }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-14 py-20 w-full">
+      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-14 py-24 w-full">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/65 mb-7">Your Spot Is Waiting</p>
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white leading-tight max-w-xl mb-4">
+          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-7">Your Spot Is Waiting</p>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06] max-w-xl mb-4">
             The closet that thinks<br />
-            <span className="italic text-white/42">for you is almost here.</span>
+            <span className="italic text-white/38">for you is almost here.</span>
           </h2>
-          <p className="text-white/40 text-sm sm:text-base leading-relaxed max-w-md mb-10">
-            Join thousands of people who are done with decision fatigue. Be first when we launch.
+          <p className="text-white/38 text-sm sm:text-base leading-relaxed max-w-md mb-10">
+            Join the people who are done with decision fatigue. Be first when we launch.
           </p>
 
-          <div className="w-full max-w-[300px] sm:max-w-sm">
+          <div className="w-full max-w-xs">
             {!joined ? (
               <form onSubmit={handleSubmit} className="flex flex-col gap-2.5">
-                <div>
-                  <label htmlFor="cta-name" className="block text-white/42 text-[10px] tracking-wide mb-1.5">First Name</label>
-                  <input
-                    id="cta-name"
-                    type="text" required
-                    placeholder="Your first name"
-                    value={form.first_name}
-                    onChange={e => setForm({ ...form, first_name: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/18 text-sm text-white placeholder:text-white/28 focus:outline-none focus:border-[#C4A882]/65 transition-all duration-300 min-h-[44px]"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cta-email" className="block text-white/42 text-[10px] tracking-wide mb-1.5">Email Address</label>
-                  <input
-                    id="cta-email"
-                    type="email" required
-                    placeholder="Your email address"
-                    value={form.email}
-                    onChange={e => setForm({ ...form, email: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/18 text-sm text-white placeholder:text-white/28 focus:outline-none focus:border-[#C4A882]/65 transition-all duration-300 min-h-[44px]"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cta-challenge" className="block text-white/42 text-[10px] tracking-wide mb-1.5">
-                    Biggest wardrobe challenge? <span className="text-white/22">(optional)</span>
-                  </label>
-                  <select
-                    id="cta-challenge"
-                    value={form.wardrobe_challenge}
-                    onChange={e => setForm({ ...form, wardrobe_challenge: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-lg bg-white/10 backdrop-blur-sm border border-white/18 text-sm text-white focus:outline-none focus:border-[#C4A882]/65 transition-all duration-300 min-h-[44px]"
-                  >
-                    <option value="" className="bg-[#2C2420]">Select one...</option>
-                    {challenges.map(c => (
-                      <option key={c} value={c} className="bg-[#2C2420]">{c}</option>
-                    ))}
-                  </select>
-                </div>
+                <input
+                  type="text" required
+                  placeholder="First name"
+                  value={form.first_name}
+                  onChange={e => setForm({ ...form, first_name: e.target.value })}
+                  className="w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border border-white/14 text-sm text-white placeholder:text-white/28 focus:outline-none focus:border-[#C4A882]/55 transition-all duration-300 min-h-[48px]"
+                />
+                <input
+                  type="email" required
+                  placeholder="Email address"
+                  value={form.email}
+                  onChange={e => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border border-white/14 text-sm text-white placeholder:text-white/28 focus:outline-none focus:border-[#C4A882]/55 transition-all duration-300 min-h-[48px]"
+                />
+                <select
+                  value={form.wardrobe_challenge}
+                  onChange={e => setForm({ ...form, wardrobe_challenge: e.target.value })}
+                  className="w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border border-white/14 text-sm text-white/70 focus:outline-none focus:border-[#C4A882]/55 transition-all duration-300 min-h-[48px]"
+                >
+                  <option value="" className="bg-[#2C2420]">Biggest challenge? (optional)</option>
+                  {challenges.map(c => <option key={c} value={c} className="bg-[#2C2420]">{c}</option>)}
+                </select>
                 <button
                   type="submit" disabled={loading}
-                  className="w-full py-3.5 rounded-lg bg-[#C4A882] text-white text-[10px] tracking-[0.3em] uppercase font-medium hover:bg-[#8B6F5E] active:scale-[0.98] transition-all duration-300 disabled:opacity-40 mt-1 min-h-[44px]"
-                  style={{ boxShadow: '0 0 32px rgba(196,168,130,0.18)' }}
+                  className="w-full py-3.5 rounded-xl text-[10px] tracking-[0.28em] uppercase font-semibold text-white transition-all duration-300 disabled:opacity-40 active:scale-[0.98] min-h-[48px] mt-1"
+                  style={{ background: 'linear-gradient(135deg, #B8934A 0%, #7A5030 100%)' }}
                 >
-                  {loading ? '·  ·  ·' : 'Secure My Spot'}
+                  {loading ? '· · ·' : 'Secure My Spot'}
                 </button>
               </form>
             ) : (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-5">
                 <p className="font-serif text-3xl text-white mb-2">You're in.</p>
-                <p className="text-white/38 text-sm font-light leading-relaxed">
-                  Welcome to the future of your closet. We'll be in touch soon.
+                <p className="text-white/35 text-sm font-light leading-relaxed">
+                  Welcome to the future of your closet. We'll be in touch.
                 </p>
               </motion.div>
             )}
@@ -125,10 +103,10 @@ export default function FinalCTA() {
             <div className="mt-4 flex items-center gap-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4A882] animate-pulse flex-shrink-0" />
               <p className="text-[10px] text-white/28 tracking-wide">
-                {count.toLocaleString()} {count === 1 ? 'person' : 'people'} already inside
+                {count === 0 ? 'Be the first inside' : `${count.toLocaleString()} ${count === 1 ? 'person' : 'people'} already inside`}
               </p>
             </div>
-            <div className="mt-3 flex flex-wrap gap-4 text-[10px] text-white/22">
+            <div className="mt-3 flex flex-wrap gap-4 text-[10px] text-white/20">
               <span>✓ Free for early members</span>
               <span>✓ No spam</span>
               <span>✓ Cancel anytime</span>

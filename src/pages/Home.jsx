@@ -1,6 +1,7 @@
 import React from 'react';
 import HeroSection from '../components/landing/HeroSection';
 import ProblemSection from '../components/landing/ProblemSection';
+import DecisionSection from '../components/landing/DecisionSection';
 import SolutionSection from '../components/landing/SolutionSection';
 import HowItWorksSection from '../components/landing/HowItWorksSection';
 import PersonaSection from '../components/landing/PersonaSection';
@@ -18,6 +19,7 @@ export default function Home() {
       <main id="main-content">
         <HeroSection />
         <ProblemSection />
+        <DecisionSection />
         <SolutionSection />
         <HowItWorksSection />
         <PersonaSection />
