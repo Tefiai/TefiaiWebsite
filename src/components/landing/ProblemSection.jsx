@@ -1,98 +1,65 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLang } from '@/lib/LanguageContext';
 
-// verified free closet images
-const IMG_A = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/3672ccad8_b3_05_morning_floor_clothes.jpg';
-const IMG_B = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ecac58e15_b4_02_wrong_colors_wearing.jpg';
+const IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/3672ccad8_b3_05_morning_floor_clothes.jpg';
+
+const copy = {
+  en: { label: 'The Problem', line1: 'You have options.', line2: 'But nothing feels right.' },
+  es: { label: 'El Problema', line1: 'Tienes opciones.', line2: 'Pero nada se siente bien.' },
+  pt: { label: 'O Problema', line1: 'Você tem opções.', line2: 'Mas nada parece certo.' },
+};
 
 export default function ProblemSection() {
+  const { lang } = useLang();
+  const t = copy[lang] ?? copy.en;
+
   return (
-    <section className="bg-[#FAF8F5] py-28 sm:py-44 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 sm:px-12">
+    <section className="relative overflow-hidden bg-[#1C1A17]" style={{ minHeight: '70vh' }}>
+      <motion.img
+        src={IMG}
+        alt="Closet with too many clothes — decision fatigue"
+        className="absolute inset-0 w-full h-full object-cover object-center"
+        loading="eager"
+        decoding="async"
+        initial={{ scale: 1.06 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 2.6, ease: 'easeOut' }}
+      />
+      <div className="absolute inset-0" style={{
+        background: 'linear-gradient(to top, rgba(10,8,5,0.9) 0%, rgba(10,8,5,0.45) 50%, rgba(10,8,5,0.1) 100%)'
+      }} />
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2 }}
-          className="mb-20 sm:mb-28"
-        >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-6">The Problem</p>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.05] max-w-xl">
-            You don't need<br />more clothes.<br />
-            <span className="italic text-[#8B6F5E]">You need clarity.</span>
-          </h2>
-        </motion.div>
-
-        {/* Two-image layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mb-16 sm:mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
+      <div className="relative z-10 flex items-end min-h-[70vh] pb-16 sm:pb-24 px-8 sm:px-16">
+        <div>
+          <motion.p
+            className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+          >
+            {t.label}
+          </motion.p>
+          <motion.p
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.08] mb-2"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-3 relative overflow-hidden"
-            style={{ borderRadius: '3px' }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           >
-            <motion.img
-              src={IMG_A}
-              alt="Warm closet rail — the overwhelming morning moment"
-              className="w-full aspect-[4/3] lg:aspect-[16/10] object-cover"
-              initial={{ scale: 1.06 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 2, ease: 'easeOut' }}
-            />
-            <div className="absolute bottom-6 left-6">
-              <p className="font-serif text-white text-xl sm:text-2xl italic" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.5)' }}>
-                "I know it's in there<br />somewhere."
-              </p>
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 48 }}
+            {t.line1}
+          </motion.p>
+          <motion.p
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white/40 italic leading-[1.08]"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.3, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-2 flex flex-col gap-5"
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
           >
-            <div className="relative overflow-hidden flex-1" style={{ borderRadius: '3px' }}>
-              <motion.img
-                src={IMG_B}
-                alt="Luxury closet — decision fatigue moment"
-                className="w-full h-full object-cover min-h-[220px]"
-                initial={{ scale: 1.06 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 2, ease: 'easeOut' }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-1 gap-3">
-              {[
-                { num: '15 min', label: 'wasted every morning on outfit decisions.' },
-                { num: '80%', label: 'of your closet goes unworn. Same 20% on repeat.' },
-              ].map((s, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.2 + i * 0.1 }}
-                  className="bg-[#F5F0E8] border border-[#E8E0D4] px-6 py-5"
-                  style={{ borderRadius: '3px' }}
-                >
-                  <p className="font-serif text-3xl text-[#1C1A17] mb-1">{s.num}</p>
-                  <p className="text-[#8B6F5E] text-xs leading-relaxed">{s.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+            {t.line2}
+          </motion.p>
         </div>
       </div>
     </section>

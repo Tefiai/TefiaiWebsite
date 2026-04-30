@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Lock } from 'lucide-react';
+import { useLang } from '@/lib/LanguageContext';
 
-const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
+const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fb6e1f46e_generated_image.png';
 
-const challenges = ['Decision fatigue', 'Packing stress', "Don't know my style", "Clothes don't fit right", 'Other'];
+const challenges = ['Decision fatigue', 'Packing for trips', "Don't know my style", "Clothes don't fit right", 'Other'];
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -27,8 +28,55 @@ function AnimatedCounter({ value }) {
   return <span>{display.toLocaleString()}</span>;
 }
 
+const copy = {
+  en: {
+    label: 'Your Spot Is Waiting',
+    line1: "You don't need more clothes.",
+    line2: 'You need clarity.',
+    sub: 'Join the people who are done with decision fatigue.',
+    name: 'Full name',
+    email: 'Email address',
+    challenge: 'Biggest challenge? (optional)',
+    cta: 'Secure My Spot',
+    s1: "You're in.", s2: 'Welcome to the future of your closet.',
+    first: 'Be the first inside',
+    p1: 'person already inside', pN: 'people already inside',
+    errName: 'Please enter your name', errEmail: 'Please enter a valid email',
+  },
+  es: {
+    label: 'Tu Lugar Te Espera',
+    line1: 'No necesitas más ropa.',
+    line2: 'Necesitas claridad.',
+    sub: 'Únete a quienes ya no sufren de fatiga de decisión.',
+    name: 'Nombre completo',
+    email: 'Correo electrónico',
+    challenge: '¿Tu mayor reto? (opcional)',
+    cta: 'Asegurar Mi Lugar',
+    s1: 'Ya estás dentro.', s2: 'Bienvenido al futuro de tu clóset.',
+    first: 'Sé el primero en entrar',
+    p1: 'persona ya está dentro', pN: 'personas ya están dentro',
+    errName: 'Por favor ingresa tu nombre', errEmail: 'Por favor ingresa un email válido',
+  },
+  pt: {
+    label: 'Sua Vaga Está Esperando',
+    line1: 'Você não precisa de mais roupas.',
+    line2: 'Você precisa de clareza.',
+    sub: 'Junte-se a quem parou de sofrer com a fadiga de decisão.',
+    name: 'Nome completo',
+    email: 'Endereço de email',
+    challenge: 'Maior desafio? (opcional)',
+    cta: 'Garantir Meu Lugar',
+    s1: 'Você está dentro.', s2: 'Bem-vindo ao futuro do seu guarda-roupa.',
+    first: 'Seja o primeiro',
+    p1: 'pessoa já está dentro', pN: 'pessoas já estão dentro',
+    errName: 'Por favor insira seu nome', errEmail: 'Por favor insira um email válido',
+  },
+};
+
 export default function FinalCTA() {
-  const [form, setForm] = useState({ first_name: '', email: '', wardrobe_challenge: '' });
+  const { lang } = useLang();
+  const t = copy[lang] ?? copy.en;
+  const [form, setForm] = useState({ full_name: '', email: '', wardrobe_challenge: '' });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [joined, setJoined] = useState(false);
@@ -40,8 +88,8 @@ export default function FinalCTA() {
 
   const validate = () => {
     const e = {};
-    if (!form.first_name.trim()) e.first_name = 'Please enter your name';
-    if (!isValidEmail(form.email)) e.email = 'Please enter a valid email';
+    if (!form.full_name.trim()) e.full_name = t.errName;
+    if (!isValidEmail(form.email)) e.email = t.errEmail;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -62,36 +110,36 @@ export default function FinalCTA() {
   };
 
   return (
-    <section id="waitlist" className="relative min-h-[90vh] flex items-center overflow-hidden bg-[#1C1A17]">
+    <section id="waitlist-final" className="relative min-h-[90vh] flex items-center overflow-hidden bg-[#1C1A17]">
       <motion.img
         src={FINAL_IMG}
-        alt="Luxury walk-in closet — the result of closet clarity"
+        alt="Confident person — closet clarity"
         className="absolute inset-0 w-full h-full object-cover object-center"
+        loading="eager"
+        decoding="async"
         initial={{ scale: 1.05 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 2.6, ease: 'easeOut' }}
       />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(10,8,5,0.95) 0%, rgba(10,8,5,0.65) 50%, rgba(10,8,5,0.2) 100%)'
+        background: 'linear-gradient(to right, rgba(10,8,5,0.96) 0%, rgba(10,8,5,0.65) 55%, rgba(10,8,5,0.15) 100%)'
       }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-14 py-24 w-full">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-7">Your Spot Is Waiting</p>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06] max-w-xl mb-4">
-            The closet that thinks<br />
-            <span className="italic text-white/38">for you is almost here.</span>
+          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-7">{t.label}</p>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06] mb-4">
+            {t.line1}<br />
+            <span className="italic text-white/35">{t.line2}</span>
           </h2>
-          <p className="text-white/38 text-sm sm:text-base leading-relaxed max-w-md mb-10">
-            Join the people who are done with decision fatigue. Be first when we launch.
-          </p>
+          <p className="text-white/35 text-sm leading-relaxed max-w-sm mb-10">{t.sub}</p>
 
           <div className="w-full max-w-xs">
             <AnimatePresence mode="wait">
@@ -107,23 +155,23 @@ export default function FinalCTA() {
                   <div className="flex flex-col gap-1">
                     <input
                       type="text"
-                      placeholder="First name"
-                      value={form.first_name}
-                      onChange={e => handleChange('first_name', e.target.value)}
+                      placeholder={t.name}
+                      value={form.full_name}
+                      onChange={e => handleChange('full_name', e.target.value)}
                       className={`w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border text-sm text-white placeholder:text-white/28 focus:outline-none transition-all duration-300 min-h-[48px] ${
-                        errors.first_name ? 'border-red-400/60' : 'border-white/14 focus:border-[#C4A882]/55'
+                        errors.full_name ? 'border-red-400/60' : 'border-white/14 focus:border-[#C4A882]/55'
                       }`}
                     />
-                    {errors.first_name && (
+                    {errors.full_name && (
                       <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-                        className="text-red-400/80 text-[10px] px-1">{errors.first_name}</motion.p>
+                        className="text-red-400/80 text-[10px] px-1">{errors.full_name}</motion.p>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1">
                     <input
                       type="email"
-                      placeholder="Email address"
+                      placeholder={t.email}
                       value={form.email}
                       onChange={e => handleChange('email', e.target.value)}
                       className={`w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border text-sm text-white placeholder:text-white/28 focus:outline-none transition-all duration-300 min-h-[48px] ${
@@ -139,10 +187,10 @@ export default function FinalCTA() {
                   <select
                     value={form.wardrobe_challenge}
                     onChange={e => handleChange('wardrobe_challenge', e.target.value)}
-                    className="w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border border-white/14 text-sm text-white/70 focus:outline-none focus:border-[#C4A882]/55 transition-all duration-300 min-h-[48px]"
+                    className="w-full px-5 py-3.5 rounded-xl bg-white/8 backdrop-blur-sm border border-white/14 text-sm text-white/60 focus:outline-none focus:border-[#C4A882]/55 transition-all duration-300 min-h-[48px]"
                   >
-                    <option value="" className="bg-[#2C2420]">Biggest challenge? (optional)</option>
-                    {challenges.map(c => <option key={c} value={c} className="bg-[#2C2420]">{c}</option>)}
+                    <option value="" className="bg-[#1C1A17]">{t.challenge}</option>
+                    {challenges.map(c => <option key={c} value={c} className="bg-[#1C1A17]">{c}</option>)}
                   </select>
 
                   <motion.button
@@ -155,7 +203,7 @@ export default function FinalCTA() {
                   >
                     {loading ? (
                       <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>· · ·</motion.span>
-                    ) : 'Secure My Spot'}
+                    ) : t.cta}
                   </motion.button>
                 </motion.form>
               ) : (
@@ -168,25 +216,21 @@ export default function FinalCTA() {
                 >
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-6 h-6 text-[#C4A882]" />
-                    <p className="font-serif text-3xl text-white">You're in.</p>
+                    <p className="font-serif text-2xl text-white">{t.s1}</p>
                   </div>
-                  <p className="text-white/35 text-sm font-light leading-relaxed">
-                    Welcome to the future of your closet. We'll be in touch.
-                  </p>
+                  <p className="text-white/35 text-sm font-light leading-relaxed">{t.s2}</p>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            <div className="mt-4 flex items-center gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C4A882] animate-pulse flex-shrink-0" />
+            <div className="mt-4 flex items-center gap-2">
+              <Lock className="w-3 h-3 text-white/30 flex-shrink-0" />
               <p className="text-[10px] text-white/28 tracking-wide">
-                {count === 0 ? 'Be the first inside' : <><AnimatedCounter value={count} /> {count === 1 ? 'person' : 'people'} already inside</>}
+                {count === 0
+                  ? t.first
+                  : <><AnimatedCounter value={count} /> {count === 1 ? t.p1 : t.pN}</>
+                }
               </p>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-4 text-[10px] text-white/20">
-              <span>✓ Free for early members</span>
-              <span>✓ No spam</span>
-              <span>✓ Cancel anytime</span>
             </div>
           </div>
         </motion.div>

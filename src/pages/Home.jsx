@@ -1,15 +1,14 @@
 import React from 'react';
 import Navbar from '../components/landing/Navbar';
 import HeroSection from '../components/landing/HeroSection';
+import ProblemSection from '../components/landing/ProblemSection';
 import MomentsSection from '../components/landing/MomentsSection';
-import WhatThisReallyIs from '../components/landing/WhatThisReallyIs';
-import WhatWeDo from '../components/landing/WhatWeDo';
-import IntelligenceSection from '../components/landing/IntelligenceSection';
-import MysterySection from '../components/landing/MysterySection';
+import ShiftSection from '../components/landing/ShiftSection';
+import ProductGlimpse from '../components/landing/ProductGlimpse';
+import FeaturesSection from '../components/landing/FeaturesSection';
 import MarketplaceSection from '../components/landing/MarketplaceSection';
-import ScienceSection from '../components/landing/ScienceSection';
 import CommunitySection from '../components/landing/CommunitySection';
-import IdentitySection from '../components/landing/IdentitySection';
+import VisionSection from '../components/landing/VisionSection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
 
@@ -21,16 +20,25 @@ export default function Home() {
       </a>
       <Navbar />
       <main id="main-content">
+        {/* 0 — Hero */}
         <HeroSection />
-        <WhatThisReallyIs />
+        {/* 1 — Problem */}
+        <ProblemSection />
+        {/* 2 — Real Life: 3 moments */}
         <MomentsSection />
-        <WhatWeDo />
-        <IntelligenceSection />
-        <MysterySection />
+        {/* 3 — Shift: text-only bridge */}
+        <ShiftSection />
+        {/* 4 — Product Glimpse */}
+        <ProductGlimpse />
+        {/* 5 — Features: 3 blocks */}
+        <FeaturesSection />
+        {/* 6 — Marketplace */}
         <MarketplaceSection />
-        <ScienceSection />
+        {/* 7 — Community: 6 people */}
         <CommunitySection />
-        <IdentitySection />
+        {/* 8 — Vision */}
+        <VisionSection />
+        {/* 9 — Final CTA */}
         <FinalCTA />
       </main>
       <Footer />
