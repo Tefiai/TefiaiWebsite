@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 const steps = [
   {
     num: '01',
-    img: 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=1200&q=88&auto=format&fit=crop&crop=left',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8d3868fdf_b3_09_capsule_wardrobe_reveal.jpg',
     en_title: 'Scan Your Closet',
     es_title: 'Escanea tu clóset',
     en_desc: 'Photograph your wardrobe. AgentTefi catalogs every piece — by color, fabric, occasion, and season. You\'ll see your entire closet, organized, for the first time.',
@@ -18,7 +18,7 @@ const steps = [
   },
   {
     num: '02',
-    img: 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=1200&q=88&auto=format&fit=crop&crop=right',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/7b326c9ef_img4_daily_life.jpg',
     en_title: 'Tell It Your Life',
     es_title: 'Cuéntale tu vida',
     en_desc: 'Connect your calendar. Set your style preferences. Share your goals. AgentTefi learns what every occasion means for you — and how you want to feel showing up to it.',
@@ -28,7 +28,7 @@ const steps = [
   },
   {
     num: '03',
-    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=1200&q=88&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/47d1eb003_img2_travel_packing.jpg',
     en_title: 'It Decides For You',
     es_title: 'Decide por ti',
     en_desc: 'Every morning, AgentTefi tells you exactly what to wear. Board meeting, date night, weekend getaway — it knows the difference. You just open the app and get dressed.',

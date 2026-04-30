@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 
 const chapters = [
   {
-    img: 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=2200&q=90&auto=format&fit=crop&crop=entropy',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
     num: '01',
     en_label: 'The Morning',
     es_label: 'La Mañana',
@@ -18,7 +18,7 @@ const chapters = [
     side: 'left',
   },
   {
-    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=2200&q=90&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/47d1eb003_img2_travel_packing.jpg',
     num: '02',
     en_label: 'The Trip',
     es_label: 'El Viaje',
@@ -29,7 +29,7 @@ const chapters = [
     side: 'right',
   },
   {
-    img: 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2200&q=90&auto=format&fit=crop&crop=right',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/af46c2513_b2_01_virtual_tryon_v3.jpg',
     num: '03',
     en_label: 'The Clarity',
     es_label: 'La Claridad',
@@ -51,7 +51,7 @@ export default function Experience() {
       {/* Hero */}
       <section className="relative h-[65vh] sm:h-[75vh] overflow-hidden bg-[#1C1A17] flex items-end">
         <motion.img
-          src="https://images.unsplash.com/photo-1732992132965-9435621795e8?w=2400&q=90&auto=format&fit=crop"
+          src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/781378af3_b5_05_closet_full_nothing_wear.jpg"
           alt="Luxury closet experience"
           className="absolute inset-0 w-full h-full object-cover"
           initial={{ scale: 1.06 }}

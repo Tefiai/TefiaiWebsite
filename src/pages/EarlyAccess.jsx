@@ -14,7 +14,7 @@ const challenges = [
   { en: 'Other', es: 'Otro', val: 'Other' },
 ];
 
-const IMG = 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2400&q=90&auto=format&fit=crop';
+const IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
 
 export default function EarlyAccess() {
   const { lang } = useLang();

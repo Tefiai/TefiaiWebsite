@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 // verified free closet images
-const IMG_A = 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=1400&q=88&auto=format&fit=crop&crop=left';
-const IMG_B = 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=1400&q=88&auto=format&fit=crop&crop=right';
+const IMG_A = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/3672ccad8_b3_05_morning_floor_clothes.jpg';
+const IMG_B = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ecac58e15_b4_02_wrong_colors_wearing.jpg';
 
 export default function ProblemSection() {
   return (

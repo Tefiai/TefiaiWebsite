@@ -4,34 +4,34 @@ import { useLang } from '@/lib/LanguageContext';
 
 const people = [
   {
-    img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=700&q=88&auto=format&fit=crop&crop=center',
-    role_en: 'Working Mom', role_es: 'Mamá trabajadora',
-    quote_en: '"I just want it to be easy."',
-    quote_es: '"Solo quiero que sea fácil."',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
+    role_en: 'The Executive', role_es: 'El Ejecutivo',
+    quote_en: '"Every morning I stand there and nothing clicks."',
+    quote_es: '"Cada mañana me quedo parado y nada encaja."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=700&q=88&auto=format&fit=crop&crop=center',
-    role_en: 'Traveler', role_es: 'Viajera',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/073f798dc_b2_07_girls_trip_packing.jpg',
+    role_en: 'The Traveler', role_es: 'La Viajera',
     quote_en: '"I overpack every single time."',
     quote_es: '"Siempre llevo demasiado equipaje."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=700&q=88&auto=format&fit=crop&crop=left',
-    role_en: 'Entrepreneur', role_es: 'Emprendedora',
-    quote_en: '"I don\'t have time every morning."',
-    quote_es: '"No tengo tiempo cada mañana."',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/74d88ed9d_img6d_community_woman_morning.jpg',
+    role_en: 'The Working Mom', role_es: 'La Mamá Trabajadora',
+    quote_en: '"I just want mornings to be simple."',
+    quote_es: '"Solo quiero que las mañanas sean simples."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=700&q=88&auto=format&fit=crop&crop=right',
-    role_en: 'Young Professional', role_es: 'Profesional joven',
-    quote_en: '"I want to feel confident again."',
-    quote_es: '"Quiero volver a sentirme segura."',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a4e75ca46_b5_08_couple_styling.jpg',
+    role_en: 'The Couple', role_es: 'La Pareja',
+    quote_en: '"We want to look effortlessly put-together."',
+    quote_es: '"Queremos vernos impecables sin esfuerzo."',
   },
   {
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=88&auto=format&fit=crop&crop=center',
-    role_en: 'Executive', role_es: 'Ejecutiva',
-    quote_en: '"Some days I just need it handled."',
-    quote_es: '"Algunos días solo necesito que esté resuelto."',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/781378af3_b5_05_closet_full_nothing_wear.jpg',
+    role_en: 'The Frustrated One', role_es: 'La Frustrada',
+    quote_en: '"Full closet. Empty confidence."',
+    quote_es: '"Clóset lleno. Confianza vacía."',
   },
 ];
 
@@ -53,9 +53,9 @@ export default function CommunitySection() {
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.05]">
             {lang === 'en' ? (
-              <>Real people.<br /><span className="italic text-[#8B6F5E]">Real problems.</span></>
+              <>Real people.<br /><span className="italic text-[#8B6F5E]">Real closets.</span></>
             ) : (
-              <>Personas reales.<br /><span className="italic text-[#8B6F5E]">Problemas reales.</span></>
+              <>Personas reales.<br /><span className="italic text-[#8B6F5E]">Clósets reales.</span></>
             )}
           </h2>
         </motion.div>

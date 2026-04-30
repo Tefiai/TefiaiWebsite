@@ -4,40 +4,44 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    img: 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=2200&q=90&auto=format&fit=crop&crop=entropy',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
     en_line1: 'You have options.',
     en_line2: 'But nothing feels right.',
     es_line1: 'Tienes opciones.',
     es_line2: 'Pero nada se siente correcto.',
     label_en: 'Closet Confusion',
     label_es: 'La confusión',
+    pos: 'object-center',
   },
   {
-    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=2200&q=90&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/073f798dc_b2_07_girls_trip_packing.jpg',
     en_line1: 'You pack everything.',
     en_line2: 'Or forget what matters.',
     es_line1: 'Empacas todo.',
     es_line2: 'O olvidas lo importante.',
     label_en: 'Travel Packing',
     label_es: 'El equipaje',
+    pos: 'object-center',
   },
   {
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=2200&q=90&auto=format&fit=crop&crop=center',
-    en_line1: 'You want to feel your best.',
-    en_line2: "But don't know what that is.",
-    es_line1: 'Quieres sentirte increíble.',
-    es_line2: 'Pero no sabes cómo.',
-    label_en: 'The Mirror Moment',
-    label_es: 'El momento frente al espejo',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/b0e760bfe_b2_06_date_night_panic.jpg',
+    en_line1: 'The night is yours.',
+    en_line2: "You just don't know what to wear.",
+    es_line1: 'La noche es tuya.',
+    es_line2: 'Solo no sabes qué ponerte.',
+    label_en: 'Date Night Panic',
+    label_es: 'El pánico nocturno',
+    pos: 'object-top',
   },
   {
-    img: 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2200&q=90&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/7b326c9ef_img4_daily_life.jpg',
     en_line1: "You don't have time",
     en_line2: 'to figure it out.',
     es_line1: 'No tienes tiempo',
     es_line2: 'para pensarlo.',
-    label_en: 'Daily Life',
-    label_es: 'La vida diaria',
+    label_en: 'The Morning Rush',
+    label_es: 'La prisa matutina',
+    pos: 'object-center',
   },
 ];
 
@@ -51,7 +55,7 @@ export default function MomentsSection() {
           <motion.img
             src={m.img}
             alt={m.en_line1}
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className={`absolute inset-0 w-full h-full object-cover ${m.pos}`}
             initial={{ scale: 1.06 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}

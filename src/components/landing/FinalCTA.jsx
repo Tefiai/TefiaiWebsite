@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 
-const FINAL_IMG = 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=2400&q=90&auto=format&fit=crop';
+const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
 
 const challenges = ['Decision fatigue', 'Packing stress', "Don't know my style", "Clothes don't fit right", 'Other'];
 

@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 
 const stories = [
   {
-    img: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=900&q=88&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/74d88ed9d_img6d_community_woman_morning.jpg',
     role_en: 'The Working Mom',
     role_es: 'La Mamá Trabajadora',
     en_story: '"Every morning I open my closet and panic. I have beautiful clothes — but I always end up in the same three outfits. I need something that just tells me what to wear."',
@@ -16,7 +16,7 @@ const stories = [
     tag_es: 'Fatiga de decisiones',
   },
   {
-    img: 'https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=900&q=88&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/47d1eb003_img2_travel_packing.jpg',
     role_en: 'The Frequent Traveler',
     role_es: 'La Viajera Frecuente',
     en_story: '"I travel three weeks out of every month. My suitcase is always either overpacked or missing something critical. I need someone — or something — that packs for me."',
@@ -25,7 +25,7 @@ const stories = [
     tag_es: 'Empaque de viaje',
   },
   {
-    img: 'https://images.unsplash.com/photo-1732992132965-9435621795e8?w=900&q=88&auto=format&fit=crop&crop=right',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
     role_en: 'The Entrepreneur',
     role_es: 'La Emprendedora',
     en_story: '"I want to show up to every meeting looking intentional. I know my style — I just don\'t have the time or system to execute it consistently. That\'s what I need AgentTefi for."',
@@ -34,7 +34,7 @@ const stories = [
     tag_es: 'Consistencia de estilo',
   },
   {
-    img: 'https://images.unsplash.com/photo-1714386450251-54d9276d10dd?w=900&q=88&auto=format&fit=crop&crop=left',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a4e75ca46_b5_08_couple_styling.jpg',
     role_en: 'The Young Professional',
     role_es: 'La Profesional Joven',
     en_story: '"I graduated, got a real job, and realized I have no idea what my style is. I need help starting from scratch — with what I already own."',
@@ -43,7 +43,7 @@ const stories = [
     tag_es: 'Descubrimiento de estilo',
   },
   {
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=88&auto=format&fit=crop&crop=center',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/b0e760bfe_b2_06_date_night_panic.jpg',
     role_en: 'The Executive',
     role_es: 'La Ejecutiva',
     en_story: '"I invest in good clothes. But my closet feels chaotic and I never feel like I look as good as I should. There\'s a gap between what I own and how I look."',
