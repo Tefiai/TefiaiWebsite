@@ -115,42 +115,41 @@ export default function ScienceSection() {
 
       {/* Trend Intelligence panel */}
       <motion.div
-        className="mx-6 sm:mx-12 mb-4 grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/6"
+        className="mx-6 sm:mx-12 mb-4 bg-[#1C1A17] flex flex-col lg:flex-row items-center px-10 sm:px-20 py-16 gap-14"
         style={{ borderRadius: '3px' }}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2 }}
       >
-        <div className="relative overflow-hidden min-h-[50vh]">
+        <div className="flex-1">
+          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6">
+            {lang === 'en' ? 'Trend Intelligence' : lang === 'es' ? 'Inteligencia de Tendencias' : 'Inteligência de Tendências'}
+          </p>
+          <h3 className="font-serif text-3xl sm:text-4xl text-white leading-[1.08] mb-5">
+            {lang === 'en' ? (
+              <>What is now.<br /><span className="italic text-white/35">Filtered for you.</span></>
+            ) : lang === 'es' ? (
+              <>Lo que está ahora.<br /><span className="italic text-white/35">Filtrado para ti.</span></>
+            ) : (
+              <>O que é agora.<br /><span className="italic text-white/35">Filtrado para você.</span></>
+            )}
+          </h3>
+          <p className="text-white/38 text-sm leading-relaxed max-w-md">
+            {lang === 'en'
+              ? 'AgentTefi tracks what is relevant in fashion — and tells you only what works for your body, your colors, and your life.'
+              : lang === 'es'
+              ? 'AgentTefi rastrea lo que es relevante en moda — y te dice solo lo que funciona para tu cuerpo, tus colores y tu vida.'
+              : 'O AgentTefi acompanha o que é relevante na moda — e te diz apenas o que funciona para seu corpo, suas cores e sua vida.'}
+          </p>
+        </div>
+        <div className="flex-1 flex justify-center">
           <img
             src={TRENDS_IMG}
             alt="AgentTefi Trend Intelligence — What Is Now"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="w-full max-w-sm rounded-sm object-cover"
+            style={{ maxHeight: '420px' }}
           />
-        </div>
-        <div className="bg-[#1C1A17] flex items-center px-10 sm:px-14 py-14">
-          <div>
-            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6">
-              {lang === 'en' ? 'Trend Intelligence' : lang === 'es' ? 'Inteligencia de Tendencias' : 'Inteligência de Tendências'}
-            </p>
-            <h3 className="font-serif text-3xl sm:text-4xl text-white leading-[1.08] mb-5">
-              {lang === 'en' ? (
-                <>What is now.<br /><span className="italic text-white/35">Filtered for you.</span></>
-              ) : lang === 'es' ? (
-                <>Lo que está ahora.<br /><span className="italic text-white/35">Filtrado para ti.</span></>
-              ) : (
-                <>O que é agora.<br /><span className="italic text-white/35">Filtrado para você.</span></>
-              )}
-            </h3>
-            <p className="text-white/38 text-sm leading-relaxed">
-              {lang === 'en'
-                ? 'AgentTefi tracks what is relevant in fashion — and tells you only what works for your body, your colors, and your life.'
-                : lang === 'es'
-                ? 'AgentTefi rastrea lo que es relevante en moda — y te dice solo lo que funciona para tu cuerpo, tus colores y tu vida.'
-                : 'O AgentTefi acompanha o que é relevante na moda — e te diz apenas o que funciona para seu corpo, suas cores e sua vida.'}
-            </p>
-          </div>
         </div>
       </motion.div>
 
