@@ -7,6 +7,7 @@ const DRAPING_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b321
 const CAPSULE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8d3868fdf_b3_09_capsule_wardrobe_reveal.jpg';
 const POWER_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
 const PALETTE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4c2e11010_b2_02_color_palette_winter.jpg';
+const TRENDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/c7b09e012_trends_02_six_trends_board.jpg';
 
 const pillars = [
   {
@@ -108,6 +109,47 @@ export default function ScienceSection() {
                   : 'Análisis de 12 temporadas. No solo cálido o frío — tu sub-temporada precisa, paleta de drapeado y colores de poder.'}
               </p>
             </motion.div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Trend Intelligence panel */}
+      <motion.div
+        className="mx-6 sm:mx-12 mb-4 grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/6"
+        style={{ borderRadius: '3px' }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2 }}
+      >
+        <div className="relative overflow-hidden min-h-[50vh]">
+          <img
+            src={TRENDS_IMG}
+            alt="AgentTefi Trend Intelligence — What Is Now"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="bg-[#1C1A17] flex items-center px-10 sm:px-14 py-14">
+          <div>
+            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6">
+              {lang === 'en' ? 'Trend Intelligence' : lang === 'es' ? 'Inteligencia de Tendencias' : 'Inteligência de Tendências'}
+            </p>
+            <h3 className="font-serif text-3xl sm:text-4xl text-white leading-[1.08] mb-5">
+              {lang === 'en' ? (
+                <>What is now.<br /><span className="italic text-white/35">Filtered for you.</span></>
+              ) : lang === 'es' ? (
+                <>Lo que está ahora.<br /><span className="italic text-white/35">Filtrado para ti.</span></>
+              ) : (
+                <>O que é agora.<br /><span className="italic text-white/35">Filtrado para você.</span></>
+              )}
+            </h3>
+            <p className="text-white/38 text-sm leading-relaxed">
+              {lang === 'en'
+                ? 'AgentTefi tracks what is relevant in fashion — and tells you only what works for your body, your colors, and your life.'
+                : lang === 'es'
+                ? 'AgentTefi rastrea lo que es relevante en moda — y te dice solo lo que funciona para tu cuerpo, tus colores y tu vida.'
+                : 'O AgentTefi acompanha o que é relevante na moda — e te diz apenas o que funciona para seu corpo, suas cores e sua vida.'}
+            </p>
           </div>
         </div>
       </motion.div>

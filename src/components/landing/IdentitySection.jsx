@@ -20,7 +20,7 @@ const copy = {
   },
 };
 
-const BG_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/b0e760bfe_b2_06_date_night_panic.jpg';
+const BG_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/77176fbdf_b6_01_laughing_getting_dressed.jpg';
 
 export default function IdentitySection() {
   const { lang } = useLang();

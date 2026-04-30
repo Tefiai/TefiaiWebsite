@@ -41,7 +41,7 @@ const copy = {
   },
 };
 
-const BRANDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8d3868fdf_b3_09_capsule_wardrobe_reveal.jpg';
+const BRANDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/26e8d18a9_trends_01_quiet_luxury.jpg';
 
 export default function MarketplaceSection() {
   const { lang } = useLang();
