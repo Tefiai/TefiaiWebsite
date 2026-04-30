@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { Lock } from 'lucide-react';
 
-const HERO_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/7cd072366_b6_03_coffee_closet_morning.jpg';
+const HERO_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fb6e1f46e_generated_image.png';
 
 export default function HeroSection() {
   const [form, setForm] = useState({ full_name: '', email: '' });
