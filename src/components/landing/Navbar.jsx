@@ -1,8 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
+import { useLang } from '@/lib/LanguageContext';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, toggle } = useLang();
+  const location = useLocation();
+
+  const isDark = location.pathname === '/' && !scrolled;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -10,29 +18,109 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+
+  const navLinks = [
+    { href: '/experience', en: 'Experience', es: 'Experiencia' },
+    { href: '/how-it-works', en: 'How It Works', es: 'Cómo Funciona' },
+    { href: '/community', en: 'Community', es: 'Comunidad' },
+  ];
+
+  const textColor = isDark ? 'text-white/70 hover:text-white' : 'text-[#2C2420]/60 hover:text-[#2C2420]';
+  const logoColor = isDark ? 'text-white' : 'text-[#2C2420]';
+  const bgClass = scrolled ? 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm' : 'bg-transparent';
+
   return (
-    <motion.nav
-      role="navigation"
-      aria-label="Main navigation"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-[#FAF8F5]/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'
-      }`}
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between h-16 sm:h-20">
-        <a href="#" aria-label="AgentTefi home" className={`font-serif text-xl tracking-wide transition-colors duration-300 ${scrolled ? 'text-[#2C2420]' : 'text-white'}`}>
-          Agent<span className="text-[#C4A882]">Tefi</span>
-        </a>
-        <a
-          href="#waitlist"
-          className="text-[11px] tracking-[0.2em] uppercase font-medium px-5 py-2.5 bg-[#C4A882] text-white hover:bg-[#8B6F5E] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#C4A882] focus:ring-offset-2 min-h-[44px] flex items-center"
-          style={{ borderRadius: '2px' }}
-        >
-          Join Waitlist
-        </a>
-      </div>
-    </motion.nav>
+    <>
+      <motion.nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${bgClass}`}
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between h-16 sm:h-20">
+
+          {/* Logo */}
+          <Link to="/" className={`font-serif text-[1.15rem] tracking-wide transition-colors duration-300 ${logoColor}`}>
+            Agent<span className="text-[#C4A882]">Tefi</span>
+          </Link>
+
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map(link => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className={`text-[10px] tracking-[0.15em] uppercase font-medium transition-colors duration-300 ${textColor} ${location.pathname === link.href ? 'opacity-100' : 'opacity-70'}`}
+              >
+                {lang === 'en' ? link.en : link.es}
+              </Link>
+            ))}
+          </div>
+
+          {/* Right controls */}
+          <div className="flex items-center gap-4">
+            {/* Language toggle */}
+            <button
+              onClick={toggle}
+              className={`text-[10px] tracking-[0.15em] font-medium transition-colors duration-300 ${textColor} flex items-center gap-1.5`}
+              aria-label="Toggle language"
+            >
+              <span className={lang === 'en' ? 'opacity-100' : 'opacity-35'}>EN</span>
+              <span className="opacity-25">|</span>
+              <span className={lang === 'es' ? 'opacity-100' : 'opacity-35'}>ES</span>
+            </button>
+
+            {/* Join waitlist */}
+            <Link
+              to="/early-access"
+              className={`hidden sm:flex items-center text-[10px] tracking-[0.18em] uppercase font-medium px-5 py-2.5 transition-all duration-300 min-h-[40px] ${
+                isDark
+                  ? 'border border-white/30 text-white hover:bg-white hover:text-[#2C2420]'
+                  : 'border border-[#C4A882] text-[#C4A882] hover:bg-[#C4A882] hover:text-white'
+              }`}
+              style={{ borderRadius: '2px' }}
+            >
+              {lang === 'en' ? 'Join Waitlist' : 'Lista de Espera'}
+            </Link>
+
+            {/* Mobile menu toggle */}
+            <button
+              onClick={() => setMenuOpen(m => !m)}
+              className={`md:hidden transition-colors ${textColor}`}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="md:hidden bg-[#FAF8F5] border-t border-[#E8E0D4] px-6 py-6 flex flex-col gap-5"
+          >
+            {navLinks.map(link => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="text-[10px] tracking-[0.2em] uppercase text-[#2C2420]/60 font-medium"
+              >
+                {lang === 'en' ? link.en : link.es}
+              </Link>
+            ))}
+            <Link
+              to="/early-access"
+              className="text-[10px] tracking-[0.2em] uppercase text-[#C4A882] font-medium border border-[#C4A882] px-4 py-3 text-center"
+              style={{ borderRadius: '2px' }}
+            >
+              {lang === 'en' ? 'Join Waitlist' : 'Lista de Espera'}
+            </Link>
+          </motion.div>
+        )}
+      </motion.nav>
+    </>
   );
 }

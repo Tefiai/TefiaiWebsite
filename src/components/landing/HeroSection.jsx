@@ -32,25 +32,6 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col overflow-hidden bg-[#1C1A17]">
 
-      {/* ── NAV ── */}
-      <nav className="relative z-30 flex items-center justify-between px-6 sm:px-12 py-6">
-        <div className="flex items-center gap-2.5">
-          <svg width="18" height="16" viewBox="0 0 20 18" fill="none">
-            <path d="M10 4.5V3C10 1.9 10.9 1 12 1s2 .9 2 2" stroke="#C4A882" strokeWidth="1.4" strokeLinecap="round"/>
-            <path d="M10 4.5L1.5 13.5A1.5 1.5 0 002.7 16h14.6a1.5 1.5 0 001.2-2.4L10 4.5z" stroke="#C4A882" strokeWidth="1.4" strokeLinejoin="round"/>
-          </svg>
-          <span className="font-serif text-[1.15rem] text-white tracking-wide">
-            Agent<span className="text-[#C4A882]">Tefi</span>
-          </span>
-        </div>
-        <a
-          href="#waitlist"
-          className="text-[10px] tracking-[0.18em] uppercase font-medium px-5 py-2.5 rounded-full border border-white/25 text-white/80 hover:bg-white hover:text-[#2C1A0E] transition-all duration-400"
-        >
-          Join Waitlist
-        </a>
-      </nav>
-
       {/* ── HERO IMAGE with parallax ── */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.img
@@ -72,7 +53,7 @@ export default function HeroSection() {
       </div>
 
       {/* ── CONTENT ── */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl">
+      <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-24">
 
         <motion.p
           className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70 mb-5"
