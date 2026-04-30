@@ -76,10 +76,16 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Join waitlist */}
-            <Link
-              to="/early-access"
-              className={`hidden sm:flex items-center text-[10px] tracking-[0.18em] uppercase font-medium px-5 py-2.5 transition-all duration-300 min-h-[40px] ${
+            {/* Join waitlist — smooth scroll to form on home, navigate otherwise */}
+            <button
+              onClick={() => {
+                if (location.pathname === '/') {
+                  document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                  window.location.href = '/early-access';
+                }
+              }}
+              className={`hidden sm:flex items-center text-[10px] tracking-[0.18em] uppercase font-medium px-5 py-2.5 transition-all duration-200 min-h-[40px] hover:-translate-y-0.5 active:scale-95 ${
                 isDark
                   ? 'border border-white/30 text-white hover:bg-white hover:text-[#2C2420]'
                   : 'border border-[#C4A882] text-[#C4A882] hover:bg-[#C4A882] hover:text-white'
@@ -87,7 +93,7 @@ export default function Navbar() {
               style={{ borderRadius: '2px' }}
             >
               {lang === 'en' ? 'Join Waitlist' : lang === 'es' ? 'Lista de Espera' : 'Lista de Espera'}
-            </Link>
+            </button>
 
             {/* Mobile menu toggle */}
             <button
