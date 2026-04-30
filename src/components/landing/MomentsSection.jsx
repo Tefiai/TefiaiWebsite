@@ -56,6 +56,8 @@ export default function MomentsSection() {
             src={m.img}
             alt={m.en_line1}
             className={`absolute inset-0 w-full h-full object-cover ${m.pos}`}
+            loading="eager"
+            decoding="async"
             initial={{ scale: 1.06 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}

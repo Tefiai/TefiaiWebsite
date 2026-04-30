@@ -1,11 +1,61 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { Lock, CheckCircle2 } from 'lucide-react';
+import { useLang } from '@/lib/LanguageContext';
 
 const HERO_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fb6e1f46e_generated_image.png';
 
-const headlineWords = ['You', 'already', 'have', 'the', 'clothes.'];
+const copy = {
+  en: {
+    label: 'Closet Intelligence',
+    line1: ['You', 'already', 'have', 'the', 'clothes.'],
+    line2: 'So why does it still feel hard?',
+    sub: "Getting dressed shouldn't feel like a decision.",
+    name: 'Full name',
+    email: 'Email address',
+    cta: 'Join Early Access',
+    success1: "You're in.",
+    success2: 'Welcome to the future of your closet.',
+    first: 'Be the first inside',
+    people1: 'person already inside',
+    peopleN: 'people already inside',
+    errName: 'Please enter your name',
+    errEmail: 'Please enter a valid email',
+  },
+  es: {
+    label: 'Inteligencia de Clóset',
+    line1: ['Ya', 'tienes', 'la', 'ropa.'],
+    line2: '¿Por qué sigue siendo tan difícil?',
+    sub: 'Vestirte no debería sentirse como una decisión.',
+    name: 'Nombre completo',
+    email: 'Correo electrónico',
+    cta: 'Acceso Anticipado',
+    success1: 'Ya estás dentro.',
+    success2: 'Bienvenido al futuro de tu clóset.',
+    first: 'Sé el primero en entrar',
+    people1: 'persona ya está dentro',
+    peopleN: 'personas ya están dentro',
+    errName: 'Por favor ingresa tu nombre',
+    errEmail: 'Por favor ingresa un email válido',
+  },
+  pt: {
+    label: 'Inteligência de Guarda-Roupa',
+    line1: ['Você', 'já', 'tem', 'as', 'roupas.'],
+    line2: 'Então por que ainda parece difícil?',
+    sub: 'Se vestir não deveria parecer uma decisão.',
+    name: 'Nome completo',
+    email: 'Endereço de email',
+    cta: 'Acesso Antecipado',
+    success1: 'Você está dentro.',
+    success2: 'Bem-vindo ao futuro do seu guarda-roupa.',
+    first: 'Seja o primeiro',
+    people1: 'pessoa já está dentro',
+    peopleN: 'pessoas já estão dentro',
+    errName: 'Por favor insira seu nome',
+    errEmail: 'Por favor insira um email válido',
+  },
+};
 
 function AnimatedCounter({ value }) {
   const [display, setDisplay] = useState(0);
@@ -28,6 +78,8 @@ function isValidEmail(email) {
 }
 
 export default function HeroSection() {
+  const { lang } = useLang();
+  const t = copy[lang] || copy.en;
   const [form, setForm] = useState({ full_name: '', email: '' });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -35,7 +87,6 @@ export default function HeroSection() {
   const [count, setCount] = useState(0);
   const { scrollY } = useScroll();
 
-  // Disable parallax on mobile
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const imgY = useTransform(scrollY, [0, 600], [0, isMobile ? 0 : 50]);
 
@@ -47,8 +98,8 @@ export default function HeroSection() {
 
   const validate = () => {
     const e = {};
-    if (!form.full_name.trim()) e.full_name = 'Please enter your name';
-    if (!isValidEmail(form.email)) e.email = 'Please enter a valid email';
+    if (!form.full_name.trim()) e.full_name = t.errName;
+    if (!isValidEmail(form.email)) e.email = t.errEmail;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -77,7 +128,9 @@ export default function HeroSection() {
           src={HERO_IMG}
           alt="Luxury walk-in closet"
           className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ y: imgY }}
+          style={{ y: imgY, imageRendering: 'auto' }}
+          loading="eager"
+          decoding="async"
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 14, ease: 'easeOut' }}
@@ -119,15 +172,15 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
         >
-          Closet Intelligence
+          {t.label}
         </motion.p>
 
-        {/* Staggered headline */}
+        {/* Staggered headline — re-keyed on lang so words re-animate on language switch */}
         <h1 className="font-serif text-[2.6rem] sm:text-[4rem] lg:text-[5rem] leading-[1.06] text-white mb-3">
           <span className="block overflow-hidden">
-            {headlineWords.map((word, i) => (
+            {t.line1.map((word, i) => (
               <motion.span
-                key={i}
+                key={`${lang}-${i}`}
                 className="inline-block mr-[0.25em]"
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -138,12 +191,13 @@ export default function HeroSection() {
             ))}
           </span>
           <motion.span
+            key={`${lang}-line2`}
             className="block italic text-white/40 mt-1"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.85 }}
           >
-            So why does it still feel hard?
+            {t.line2}
           </motion.span>
         </h1>
 
@@ -153,7 +207,7 @@ export default function HeroSection() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.1 }}
         >
-          Getting dressed shouldn't feel like a decision.
+          {t.sub}
         </motion.p>
 
         {/* ── FORM ── */}
@@ -178,13 +232,12 @@ export default function HeroSection() {
                 <div className="flex flex-col gap-1">
                   <input
                     type="text"
-                    placeholder="Full name"
+                    placeholder={t.name}
                     value={form.full_name}
                     onChange={e => handleChange('full_name', e.target.value)}
                     className={`w-full px-5 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm border text-sm text-white placeholder:text-white/30 focus:outline-none focus:bg-white/14 transition-all duration-300 min-h-[48px] ${
                       errors.full_name ? 'border-red-400/60 focus:border-red-400' : 'border-white/16 focus:border-[#C4A882]/60'
                     }`}
-                    style={{ boxShadow: errors.full_name ? 'none' : undefined }}
                   />
                   {errors.full_name && (
                     <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
@@ -196,7 +249,7 @@ export default function HeroSection() {
                 <div className="flex flex-col gap-1">
                   <input
                     type="email"
-                    placeholder="Email address"
+                    placeholder={t.email}
                     value={form.email}
                     onChange={e => handleChange('email', e.target.value)}
                     className={`w-full px-5 py-3.5 rounded-xl bg-white/10 backdrop-blur-sm border text-sm text-white placeholder:text-white/30 focus:outline-none focus:bg-white/14 transition-all duration-300 min-h-[48px] ${
@@ -222,7 +275,7 @@ export default function HeroSection() {
                     <span className="flex items-center justify-center gap-2">
                       <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>· · ·</motion.span>
                     </span>
-                  ) : 'Join Early Access'}
+                  ) : t.cta}
                 </motion.button>
               </motion.form>
             ) : (
@@ -235,9 +288,9 @@ export default function HeroSection() {
               >
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-6 h-6 text-[#C4A882]" />
-                  <p className="font-serif text-2xl text-white">You're in.</p>
+                  <p className="font-serif text-2xl text-white">{t.success1}</p>
                 </div>
-                <p className="text-white/40 text-sm font-light">Welcome to the future of your closet.</p>
+                <p className="text-white/40 text-sm font-light">{t.success2}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -247,8 +300,8 @@ export default function HeroSection() {
             <Lock className="w-3 h-3 text-white/30 flex-shrink-0" />
             <p className="text-[10px] text-white/30 tracking-wide">
               {count === 0
-                ? 'Be the first inside'
-                : <><AnimatedCounter value={count} /> {count === 1 ? 'person' : 'people'} already inside</>
+                ? t.first
+                : <><AnimatedCounter value={count} /> {count === 1 ? t.people1 : t.peopleN}</>
               }
             </p>
           </div>

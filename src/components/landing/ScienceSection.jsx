@@ -81,6 +81,8 @@ export default function ScienceSection() {
           src={PALETTE_IMG}
           alt="AgentTefi 12-Season Color Analysis — Winter palette"
           className="w-full h-[55vh] sm:h-[70vh] object-cover object-center"
+          loading="eager"
+          decoding="async"
         />
         <div className="absolute inset-0" style={{
           background: 'linear-gradient(to right, rgba(10,8,5,0.7) 0%, rgba(10,8,5,0.1) 60%, transparent 100%)'
@@ -149,6 +151,8 @@ export default function ScienceSection() {
             alt="AgentTefi Trend Intelligence — What Is Now"
             className="w-full max-w-sm rounded-sm object-cover"
             style={{ maxHeight: '420px' }}
+            loading="eager"
+            decoding="async"
           />
         </div>
       </motion.div>
