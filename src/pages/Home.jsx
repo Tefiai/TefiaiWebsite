@@ -1,5 +1,4 @@
 import React from 'react';
-import Navbar from '../components/landing/Navbar';
 import HeroSection from '../components/landing/HeroSection';
 import ProblemSection from '../components/landing/ProblemSection';
 import SolutionSection from '../components/landing/SolutionSection';
@@ -16,7 +15,6 @@ export default function Home() {
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:rounded">
         Skip to content
       </a>
-      <Navbar />
       <main id="main-content">
         <HeroSection />
         <ProblemSection />
