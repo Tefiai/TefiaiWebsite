@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { lang, toggle } = useLang();
+  const { lang, setLang } = useLang();
   const location = useLocation();
 
   const isDark = location.pathname === '/' && !scrolled;
@@ -53,7 +53,7 @@ export default function Navbar() {
                 to={link.href}
                 className={`text-[10px] tracking-[0.15em] uppercase font-medium transition-colors duration-300 ${textColor} ${location.pathname === link.href ? 'opacity-100' : 'opacity-70'}`}
               >
-                {lang === 'en' ? link.en : link.es}
+                {lang === 'es' ? link.es : lang === 'pt' ? (link.pt ?? link.en) : link.en}
               </Link>
             ))}
           </div>
@@ -61,15 +61,20 @@ export default function Navbar() {
           {/* Right controls */}
           <div className="flex items-center gap-4">
             {/* Language toggle */}
-            <button
-              onClick={toggle}
-              className={`text-[10px] tracking-[0.15em] font-medium transition-colors duration-300 ${textColor} flex items-center gap-1.5`}
-              aria-label="Toggle language"
-            >
-              <span className={lang === 'en' ? 'opacity-100' : 'opacity-35'}>EN</span>
-              <span className="opacity-25">|</span>
-              <span className={lang === 'es' ? 'opacity-100' : 'opacity-35'}>ES</span>
-            </button>
+            <div className={`flex items-center gap-1 text-[10px] tracking-[0.12em] font-medium ${textColor}`}>
+              {['en', 'es', 'pt'].map((l, i) => (
+                <React.Fragment key={l}>
+                  {i > 0 && <span className="opacity-20">|</span>}
+                  <button
+                    onClick={() => setLang(l)}
+                    className={`transition-opacity duration-200 uppercase ${lang === l ? 'opacity-100' : 'opacity-30 hover:opacity-60'}`}
+                    aria-label={`Switch to ${l.toUpperCase()}`}
+                  >
+                    {l.toUpperCase()}
+                  </button>
+                </React.Fragment>
+              ))}
+            </div>
 
             {/* Join waitlist */}
             <Link
@@ -81,7 +86,7 @@ export default function Navbar() {
               }`}
               style={{ borderRadius: '2px' }}
             >
-              {lang === 'en' ? 'Join Waitlist' : 'Lista de Espera'}
+              {lang === 'en' ? 'Join Waitlist' : lang === 'es' ? 'Lista de Espera' : 'Lista de Espera'}
             </Link>
 
             {/* Mobile menu toggle */}
@@ -108,7 +113,7 @@ export default function Navbar() {
                 to={link.href}
                 className="text-[10px] tracking-[0.2em] uppercase text-[#2C2420]/60 font-medium"
               >
-                {lang === 'en' ? link.en : link.es}
+                {lang === 'es' ? link.es : lang === 'pt' ? (link.pt ?? link.en) : link.en}
               </Link>
             ))}
             <Link
@@ -116,7 +121,7 @@ export default function Navbar() {
               className="text-[10px] tracking-[0.2em] uppercase text-[#C4A882] font-medium border border-[#C4A882] px-4 py-3 text-center"
               style={{ borderRadius: '2px' }}
             >
-              {lang === 'en' ? 'Join Waitlist' : 'Lista de Espera'}
+              {lang === 'en' ? 'Join Waitlist' : lang === 'es' ? 'Lista de Espera' : 'Lista de Espera'}
             </Link>
           </motion.div>
         )}

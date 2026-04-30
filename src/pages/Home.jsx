@@ -2,9 +2,14 @@ import React from 'react';
 import Navbar from '../components/landing/Navbar';
 import HeroSection from '../components/landing/HeroSection';
 import MomentsSection from '../components/landing/MomentsSection';
+import WhatThisReallyIs from '../components/landing/WhatThisReallyIs';
+import WhatWeDo from '../components/landing/WhatWeDo';
+import IntelligenceSection from '../components/landing/IntelligenceSection';
 import MysterySection from '../components/landing/MysterySection';
-import CommunitySection from '../components/landing/CommunitySection';
+import MarketplaceSection from '../components/landing/MarketplaceSection';
 import ScienceSection from '../components/landing/ScienceSection';
+import CommunitySection from '../components/landing/CommunitySection';
+import IdentitySection from '../components/landing/IdentitySection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
 
@@ -17,10 +22,15 @@ export default function Home() {
       <Navbar />
       <main id="main-content">
         <HeroSection />
+        <WhatThisReallyIs />
         <MomentsSection />
+        <WhatWeDo />
+        <IntelligenceSection />
         <MysterySection />
-        <CommunitySection />
+        <MarketplaceSection />
         <ScienceSection />
+        <CommunitySection />
+        <IdentitySection />
         <FinalCTA />
       </main>
       <Footer />
