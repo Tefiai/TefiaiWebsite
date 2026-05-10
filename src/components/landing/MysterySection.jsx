@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
 // Real AgentTefi AI imagery
-const APP_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/af46c2513_b2_01_virtual_tryon_v3.jpg';
-const CLOSET_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/781378af3_b5_05_closet_full_nothing_wear.jpg';
+const APP_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fa5c64d31_image_04_suitcase_packing.png';
+const CLOSET_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/74d88ed9d_img6d_community_woman_morning.jpg';
 
 export default function MysterySection() {
   const { lang } = useLang();

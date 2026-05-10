@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
 // Uploaded brand imagery for each pillar
-const DRAPING_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/296d0f32c_b4_01_color_draping.jpg';
-const CAPSULE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8d3868fdf_b3_09_capsule_wardrobe_reveal.jpg';
-const POWER_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
-const PALETTE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4c2e11010_b2_02_color_palette_winter.jpg';
-const TRENDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/c7b09e012_trends_02_six_trends_board.jpg';
+const DRAPING_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ecac58e15_b4_02_wrong_colors_wearing.jpg';
+const CAPSULE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a4e75ca46_b5_08_couple_styling.jpg';
+const POWER_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/e943a6fdc_b6_09_sitting_floor_overwhelmed.jpg';
+const PALETTE_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/248020411_a60c3bcb-9f4a-456a-89bc-7cd329b1460f.png';
+const TRENDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ba2192bf3_image_08_clothes_flatlay.png';
 
 const pillars = [
   {

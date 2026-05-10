@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Lock, CheckCircle2 } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
 
-// Multiple hero backgrounds — cinematic rotation
+// 9 unique hero backgrounds — cinematic rotation (none repeat anywhere else on the page)
 const HERO_IMGS = [
   {
     src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8a642aa40_image_01_closet_woman.png',
@@ -15,12 +15,32 @@ const HERO_IMGS = [
     pos: 'object-center',
   },
   {
-    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/d118586d7_image_07_street_fashion.png',
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/296d0f32c_b4_01_color_draping.jpg',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/4c2e11010_b2_02_color_palette_winter.jpg',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg',
     pos: 'object-top',
   },
   {
-    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ba2192bf3_image_08_clothes_flatlay.png',
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8d3868fdf_b3_09_capsule_wardrobe_reveal.jpg',
     pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/c7b09e012_trends_02_six_trends_board.jpg',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/af46c2513_b2_01_virtual_tryon_v3.jpg',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/26e8d18a9_trends_01_quiet_luxury.jpg',
+    pos: 'object-top',
   },
 ];
 
@@ -112,11 +132,11 @@ export default function HeroSection() {
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const imgY = useTransform(scrollY, [0, 600], [0, isMobile ? 0 : 50]);
 
-  // Rotate background image every 5s
+  // Rotate background image every 4.5s
   useEffect(() => {
     const interval = setInterval(() => {
       setImgIndex(i => (i + 1) % HERO_IMGS.length);
-    }, 5000);
+    }, 4500);
     return () => clearInterval(interval);
   }, []);
 

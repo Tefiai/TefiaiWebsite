@@ -33,7 +33,7 @@ const copy = {
   },
 };
 
-const AI_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/af46c2513_b2_01_virtual_tryon_v3.jpg';
+const AI_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fe6e6f517_image_new_02_coffee_outfit.png';
 
 export default function IntelligenceSection() {
   const { lang } = useLang();
