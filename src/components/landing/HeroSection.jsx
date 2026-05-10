@@ -7,6 +7,10 @@ import { useLang } from '@/lib/LanguageContext';
 // 9 unique hero backgrounds — cinematic rotation (none repeat anywhere else on the page)
 const HERO_IMGS = [
   {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/94f95d36e_49ad9554-a54e-4bcc-b703-4e7490b96d14.png',
+    pos: 'object-center',
+  },
+  {
     src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8a642aa40_image_01_closet_woman.png',
     pos: 'object-center',
   },
