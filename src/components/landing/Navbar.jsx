@@ -10,7 +10,7 @@ export default function Navbar() {
   const { lang, setLang } = useLang();
   const location = useLocation();
 
-  const darkHeroPages = ['/', '/experience', '/how-it-works', '/community'];
+  const darkHeroPages = ['/', '/experience', '/how-it-works', '/community', '/vision'];
   const isDarkPage = darkHeroPages.includes(location.pathname);
   const isDark = isDarkPage; // always white text on dark pages, regardless of scroll
 
