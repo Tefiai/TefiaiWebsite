@@ -1,10 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { Lock, CheckCircle2 } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
 
-const HERO_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fb6e1f46e_generated_image.png';
+// Multiple hero backgrounds — cinematic rotation
+const HERO_IMGS = [
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/8a642aa40_image_01_closet_woman.png',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/aabcb4983_image_new_01_mirror.png',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/d118586d7_image_07_street_fashion.png',
+    pos: 'object-top',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ba2192bf3_image_08_clothes_flatlay.png',
+    pos: 'object-center',
+  },
+];
 
 const copy = {
   en: {
@@ -88,10 +106,19 @@ export default function HeroSection() {
   const [loading, setLoading] = useState(false);
   const [joined, setJoined] = useState(false);
   const [count, setCount] = useState(0);
+  const [imgIndex, setImgIndex] = useState(0);
   const { scrollY } = useScroll();
 
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const imgY = useTransform(scrollY, [0, 600], [0, isMobile ? 0 : 50]);
+
+  // Rotate background image every 5s
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setImgIndex(i => (i + 1) % HERO_IMGS.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     base44.entities.WaitlistSignup.list()
@@ -125,26 +152,30 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col overflow-hidden bg-[#1C1A17]">
 
-      {/* ── HERO IMAGE ── */}
+      {/* ── HERO IMAGE CAROUSEL ── */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.img
-          src={HERO_IMG}
-          alt="Luxury walk-in closet"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          style={{ y: imgY, imageRendering: 'auto' }}
-          loading="eager"
-          decoding="async"
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 14, ease: 'easeOut' }}
-        />
+        <AnimatePresence>
+          <motion.img
+            key={imgIndex}
+            src={HERO_IMGS[imgIndex].src}
+            alt="AgentTefi hero"
+            className={`absolute inset-0 w-full h-full object-cover ${HERO_IMGS[imgIndex].pos}`}
+            style={{ y: imgY }}
+            loading="eager"
+            decoding="async"
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.8, ease: 'easeInOut' }}
+          />
+        </AnimatePresence>
 
         {/* Gradients */}
         <div className="absolute inset-0" style={{
           background: 'linear-gradient(to bottom, rgba(12,9,6,0.25) 0%, rgba(12,9,6,0.42) 30%, rgba(8,6,3,0.86) 72%, rgba(6,4,2,0.98) 100%)'
         }} />
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to right, rgba(8,6,3,0.62) 0%, rgba(8,6,3,0.15) 55%, transparent 80%)'
+          background: 'linear-gradient(to right, rgba(8,6,3,0.65) 0%, rgba(8,6,3,0.18) 55%, transparent 80%)'
         }} />
 
         {/* Vignette */}
@@ -153,11 +184,26 @@ export default function HeroSection() {
           style={{ background: 'radial-gradient(ellipse 110% 100% at 50% 50%, transparent 30%, rgba(6,4,2,0.5) 100%)' }}
         />
 
-        {/* Warm amber glow — bottom left */}
+        {/* Warm amber glow */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{ background: 'radial-gradient(ellipse 65% 45% at 18% 92%, rgba(196,164,110,0.1) 0%, transparent 65%)' }}
         />
+      </div>
+
+      {/* Image index dots */}
+      <div className="absolute top-6 right-6 sm:right-10 z-20 flex flex-col gap-2 items-center">
+        {HERO_IMGS.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setImgIndex(i)}
+            className="w-px transition-all duration-500 rounded-full"
+            style={{
+              height: i === imgIndex ? '28px' : '12px',
+              background: i === imgIndex ? 'rgba(196,168,130,0.75)' : 'rgba(255,255,255,0.2)',
+            }}
+          />
+        ))}
       </div>
 
       {/* ── CONTENT ── */}
@@ -173,7 +219,6 @@ export default function HeroSection() {
           <p className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70">{t.label}</p>
         </motion.div>
 
-        {/* Staggered headline — re-keyed on lang so words re-animate on language switch */}
         <h1 className="font-serif text-[2.4rem] sm:text-[4.2rem] lg:text-[5.2rem] leading-[1.04] text-white mb-3">
           <span className="block overflow-hidden">
             {t.line1.map((word, i) => (
@@ -235,7 +280,6 @@ export default function HeroSection() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, y: -10 }}
               >
-                {/* Name field */}
                 <div className="flex flex-col gap-1">
                   <input
                     type="text"
@@ -252,7 +296,6 @@ export default function HeroSection() {
                   )}
                 </div>
 
-                {/* Email field */}
                 <div className="flex flex-col gap-1">
                   <input
                     type="email"
@@ -269,7 +312,6 @@ export default function HeroSection() {
                   )}
                 </div>
 
-                {/* Submit button */}
                 <motion.button
                   type="submit"
                   disabled={loading}
@@ -302,7 +344,6 @@ export default function HeroSection() {
             )}
           </AnimatePresence>
 
-          {/* Founding Members counter */}
           <div className="mt-4 flex items-center gap-2.5">
             <Lock className="w-3 h-3 text-[#C4A882]/40 flex-shrink-0" />
             <p className="text-[10px] text-white/40 tracking-wide">

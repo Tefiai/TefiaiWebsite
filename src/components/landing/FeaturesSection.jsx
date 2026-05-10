@@ -113,6 +113,27 @@ export default function FeaturesSection() {
           </h2>
         </motion.div>
 
+        {/* App mockup visual */}
+        <motion.div
+          className="mb-16 sm:mb-24 overflow-hidden rounded-2xl"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          style={{ maxHeight: '320px' }}
+        >
+          <img
+            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/bf78f0baf_image_new_04_wardrobe_app_desk.png"
+            alt="AgentTefi wardrobe app on desk"
+            className="w-full h-full object-cover object-center"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{
+            background: 'linear-gradient(to top, rgba(20,18,16,0.7) 0%, transparent 50%)'
+          }} />
+        </motion.div>
+
         {/* Steps */}
         <div className="space-y-0">
           {steps.map((step, i) => {

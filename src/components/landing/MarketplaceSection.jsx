@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-const BRANDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/9cf246b79_b3_10_first_impression_power.jpg';
+const BRANDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ba2192bf3_image_08_clothes_flatlay.png';
 
 const copy = {
   en: {

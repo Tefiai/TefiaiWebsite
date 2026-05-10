@@ -4,7 +4,7 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/7b326c9ef_img4_daily_life.jpg',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fe6e1f46e_generated_image.png',
     en: 'Some mornings, you have no time.',
     es: 'Hay mañanas en que no tienes tiempo.',
     pt: 'Algumas manhãs, você não tem tempo.',
@@ -14,17 +14,17 @@ const moments = [
     pos: 'object-top',
   },
   {
-    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
-    en: 'Some days, nothing works.',
-    es: 'Hay días en que nada funciona.',
-    pt: 'Alguns dias, nada funciona.',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/d118586d7_image_07_street_fashion.png',
+    en: 'Some days, nothing feels right.',
+    es: 'Hay días en que nada se siente bien.',
+    pt: 'Alguns dias, nada parece certo.',
     label_en: 'The Decision',
     label_es: 'La Decisión',
     label_pt: 'A Decisão',
-    pos: 'object-center',
+    pos: 'object-top',
   },
   {
-    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/073f798dc_b2_07_girls_trip_packing.jpg',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fa5c64d31_image_04_suitcase_packing.png',
     en: 'Some trips, you overpack.',
     es: 'En algunos viajes, llevas demasiado.',
     pt: 'Em algumas viagens, você leva demais.',

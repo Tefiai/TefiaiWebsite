@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { CheckCircle2, Lock } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
 
-const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fb6e1f46e_generated_image.png';
+const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a20170785_49ad9554-a54e-4bcc-b703-4e7490b96d14.png';
 
 const challenges = ['Decision fatigue', 'Packing for trips', "Don't know my style", "Clothes don't fit right", 'Other'];
 

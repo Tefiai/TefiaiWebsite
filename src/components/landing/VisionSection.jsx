@@ -54,6 +54,17 @@ export default function VisionSection() {
       {/* Top separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/15 to-transparent" />
 
+      {/* Ambient phone mockup — right side, desktop only */}
+      <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-72 xl:w-80 overflow-hidden pointer-events-none" style={{ opacity: 0.18 }}>
+        <img
+          src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/95be0de57_image_02_phone_mockup.png"
+          alt=""
+          className="w-full h-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
       <div className="max-w-4xl mx-auto px-8 sm:px-14 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 48 }}

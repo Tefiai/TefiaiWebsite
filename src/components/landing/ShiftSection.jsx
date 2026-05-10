@@ -68,6 +68,25 @@ export default function ShiftSection() {
           style={{ transformOrigin: 'left' }}
         />
 
+        {/* Accent image */}
+        <motion.div
+          className="mb-16 sm:mb-20 overflow-hidden"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          style={{ maxHeight: '260px' }}
+        >
+          <img
+            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fe6e6f517_image_new_02_coffee_outfit.png"
+            alt="Morning routine with style app"
+            className="w-full object-cover object-top"
+            style={{ height: '260px' }}
+            loading="lazy"
+            decoding="async"
+          />
+        </motion.div>
+
         {/* Stats row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#D8CEBD]">
           {[
