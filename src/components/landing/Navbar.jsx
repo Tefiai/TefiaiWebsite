@@ -23,9 +23,10 @@ export default function Navbar() {
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
   const navLinks = [
-    { href: '/experience', en: 'Experience', es: 'Experiencia' },
-    { href: '/how-it-works', en: 'How It Works', es: 'Cómo Funciona' },
-    { href: '/community', en: 'Community', es: 'Comunidad' },
+    { href: '/', en: 'Home', es: 'Inicio', pt: 'Início' },
+    { href: '/experience', en: 'Experience', es: 'Experiencia', pt: 'Experiência' },
+    { href: '/how-it-works', en: 'How It Works', es: 'Cómo Funciona', pt: 'Como Funciona' },
+    { href: '/community', en: 'Community', es: 'Comunidad', pt: 'Comunidade' },
   ];
 
   const textColor = isDark ? 'text-white hover:text-[#C4A882]' : 'text-[#2C2420]/60 hover:text-[#2C2420]';
