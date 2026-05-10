@@ -40,7 +40,7 @@ const copy = {
     cta: 'Secure My Spot',
     s1: "You're in.", s2: 'Welcome to the future of your closet.',
     first: 'Be the first inside',
-    p1: 'person already inside', pN: 'people already inside',
+    p1: 'Founding Member already inside', pN: 'Founding Members already inside',
     errName: 'Please enter your name', errEmail: 'Please enter a valid email',
   },
   es: {
@@ -54,7 +54,7 @@ const copy = {
     cta: 'Asegurar Mi Lugar',
     s1: 'Ya estás dentro.', s2: 'Bienvenido al futuro de tu clóset.',
     first: 'Sé el primero en entrar',
-    p1: 'persona ya está dentro', pN: 'personas ya están dentro',
+    p1: 'Miembro Fundador ya está dentro', pN: 'Miembros Fundadores ya están dentro',
     errName: 'Por favor ingresa tu nombre', errEmail: 'Por favor ingresa un email válido',
   },
   pt: {
@@ -68,7 +68,7 @@ const copy = {
     cta: 'Garantir Meu Lugar',
     s1: 'Você está dentro.', s2: 'Bem-vindo ao futuro do seu guarda-roupa.',
     first: 'Seja o primeiro',
-    p1: 'pessoa já está dentro', pN: 'pessoas já estão dentro',
+    p1: 'Membro Fundador já está dentro', pN: 'Membros Fundadores já estão dentro',
     errName: 'Por favor insira seu nome', errEmail: 'Por favor insira um email válido',
   },
 };
@@ -223,12 +223,12 @@ export default function FinalCTA() {
               )}
             </AnimatePresence>
 
-            <div className="mt-4 flex items-center gap-2">
-              <Lock className="w-3 h-3 text-white/30 flex-shrink-0" />
-              <p className="text-[10px] text-white/28 tracking-wide">
+            <div className="mt-4 flex items-center gap-2.5">
+              <Lock className="w-3 h-3 text-[#C4A882]/40 flex-shrink-0" />
+              <p className="text-[10px] text-white/40 tracking-wide">
                 {count === 0
-                  ? t.first
-                  : <><AnimatedCounter value={count} /> {count === 1 ? t.p1 : t.pN}</>
+                  ? <span className="italic">{t.first}</span>
+                  : <><span className="text-[#C4A882] font-medium"><AnimatedCounter value={count} /></span> {count === 1 ? t.p1 : t.pN}</>
                 }
               </p>
             </div>

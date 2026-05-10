@@ -7,18 +7,21 @@ const BRANDS_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218
 const copy = {
   en: {
     label: 'The Marketplace',
-    line1: 'We connect you to brands that fit you.',
-    line2: 'Not trends.\nNot noise.',
+    line1: 'We connect you to brands\nthat actually fit you.',
+    line2: 'Not trends. Not noise.\nOnly what works for your body, your life, your style.',
+    tag: 'Curated. Intelligent. Yours.',
   },
   es: {
     label: 'El Marketplace',
-    line1: 'Te conectamos con marcas que encajan contigo.',
-    line2: 'No tendencias.\nNo ruido.',
+    line1: 'Te conectamos con marcas\nque realmente encajan contigo.',
+    line2: 'Sin tendencias. Sin ruido.\nSolo lo que funciona para tu cuerpo, tu vida, tu estilo.',
+    tag: 'Curado. Inteligente. Tuyo.',
   },
   pt: {
     label: 'O Marketplace',
-    line1: 'Conectamos você a marcas que combinam com você.',
-    line2: 'Sem tendências.\nSem ruído.',
+    line1: 'Conectamos você a marcas\nque realmente combinam com você.',
+    line2: 'Sem tendências. Sem ruído.\nSó o que funciona para seu corpo, sua vida, seu estilo.',
+    tag: 'Curado. Inteligente. Seu.',
   },
 };
 
@@ -27,12 +30,32 @@ export default function MarketplaceSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="bg-[#1C1A17] overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh]">
+    <section className="bg-[#FAF8F5] overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[85vh]">
 
-        {/* Image */}
+        {/* Text — left on desktop */}
         <motion.div
-          className="relative overflow-hidden min-h-[55vw] lg:min-h-full order-1"
+          className="flex items-center px-10 sm:px-16 lg:px-20 py-24 sm:py-32 order-2 lg:order-1"
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="max-w-md">
+            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-10">{t.label}</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1A17] leading-[1.1] whitespace-pre-line mb-8">
+              {t.line1}
+            </h2>
+            <p className="text-[#8B6F5E] text-sm sm:text-base leading-relaxed whitespace-pre-line mb-10">
+              {t.line2}
+            </p>
+            <p className="text-[9px] tracking-[0.35em] uppercase text-[#C4A882]/60">{t.tag}</p>
+          </div>
+        </motion.div>
+
+        {/* Image — right on desktop */}
+        <motion.div
+          className="relative overflow-hidden min-h-[65vw] lg:min-h-full order-1 lg:order-2"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -47,31 +70,13 @@ export default function MarketplaceSection() {
             initial={{ scale: 1.05 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 2.4, ease: 'easeOut' }}
+            transition={{ duration: 2.6, ease: 'easeOut' }}
           />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to right, rgba(28,26,23,0.1) 0%, rgba(28,26,23,0.5) 100%)'
+            background: 'linear-gradient(to left, rgba(250,248,245,0.08) 0%, rgba(250,248,245,0.0) 60%)'
           }} />
         </motion.div>
 
-        {/* Text */}
-        <motion.div
-          className="flex items-center px-10 sm:px-16 py-20 sm:py-28 order-2"
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="max-w-md">
-            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-10">{t.label}</p>
-            <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.1] mb-6">
-              {t.line1}
-            </p>
-            <p className="font-serif text-2xl sm:text-3xl text-white/28 italic leading-[1.4] whitespace-pre-line">
-              {t.line2}
-            </p>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

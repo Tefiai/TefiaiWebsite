@@ -48,9 +48,9 @@ const people = [
 ];
 
 const headings = {
-  en: { label: 'The Community', h: 'Real people.', hi: 'Real closets.' },
-  es: { label: 'La Comunidad', h: 'Personas reales.', hi: 'Clósets reales.' },
-  pt: { label: 'A Comunidade', h: 'Pessoas reais.', hi: 'Guarda-roupas reais.' },
+  en: { label: 'The Community', h: 'Every wardrobe.', hi: 'Every life.' },
+  es: { label: 'La Comunidad', h: 'Cada guardarropa.', hi: 'Cada vida.' },
+  pt: { label: 'A Comunidade', h: 'Cada guarda-roupa.', hi: 'Cada vida.' },
 };
 
 export default function CommunitySection() {

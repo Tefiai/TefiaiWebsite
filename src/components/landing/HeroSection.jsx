@@ -18,8 +18,8 @@ const copy = {
     success1: "You're in.",
     success2: 'Welcome to the future of your closet.',
     first: 'Be the first inside',
-    people1: 'person already inside',
-    peopleN: 'people already inside',
+    people1: 'Founding Member already inside',
+    peopleN: 'Founding Members already inside',
     errName: 'Please enter your name',
     errEmail: 'Please enter a valid email',
   },
@@ -34,8 +34,8 @@ const copy = {
     success1: 'Ya estás dentro.',
     success2: 'Bienvenido al futuro de tu clóset.',
     first: 'Sé el primero en entrar',
-    people1: 'persona ya está dentro',
-    peopleN: 'personas ya están dentro',
+    people1: 'Miembro Fundador ya está dentro',
+    peopleN: 'Miembros Fundadores ya están dentro',
     errName: 'Por favor ingresa tu nombre',
     errEmail: 'Por favor ingresa un email válido',
   },
@@ -50,8 +50,8 @@ const copy = {
     success1: 'Você está dentro.',
     success2: 'Bem-vindo ao futuro do seu guarda-roupa.',
     first: 'Seja o primeiro',
-    people1: 'pessoa já está dentro',
-    peopleN: 'pessoas já estão dentro',
+    people1: 'Membro Fundador já está dentro',
+    peopleN: 'Membros Fundadores já estão dentro',
     errName: 'Por favor insira seu nome',
     errEmail: 'Por favor insira um email válido',
   },
@@ -295,13 +295,13 @@ export default function HeroSection() {
             )}
           </AnimatePresence>
 
-          {/* Counter */}
-          <div className="mt-3.5 flex items-center gap-2">
-            <Lock className="w-3 h-3 text-white/30 flex-shrink-0" />
-            <p className="text-[10px] text-white/30 tracking-wide">
+          {/* Founding Members counter */}
+          <div className="mt-4 flex items-center gap-2.5">
+            <Lock className="w-3 h-3 text-[#C4A882]/40 flex-shrink-0" />
+            <p className="text-[10px] text-white/40 tracking-wide">
               {count === 0
-                ? t.first
-                : <><AnimatedCounter value={count} /> {count === 1 ? t.people1 : t.peopleN}</>
+                ? <span className="italic">{t.first}</span>
+                : <><span className="text-[#C4A882] font-medium not-italic"><AnimatedCounter value={count} /></span> {count === 1 ? t.people1 : t.peopleN}</>
               }
             </p>
           </div>
