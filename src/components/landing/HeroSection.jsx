@@ -9,15 +9,16 @@ const HERO_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b321894
 const copy = {
   en: {
     label: 'Closet Intelligence',
-    line1: ['You', 'already', 'have', 'the', 'clothes.'],
-    line2: 'So why does it still feel hard?',
-    sub: "Getting dressed shouldn't feel like a decision.",
+    line1: ['A', 'closet', 'full', 'of', 'clothes.'],
+    line2: 'Yet somehow… nothing feels right.',
+    sub: 'Life moves. Plans change. Your style should too.',
+    cta_sub: 'AI that adapts your wardrobe to your real life.',
     name: 'Full name',
     email: 'Email address',
-    cta: 'Join Early Access',
+    cta: 'Request Early Access',
     success1: "You're in.",
     success2: 'Welcome to the future of your closet.',
-    first: 'Be the first inside',
+    first: 'Be among the first inside',
     people1: 'Founding Member already inside',
     peopleN: 'Founding Members already inside',
     errName: 'Please enter your name',
@@ -25,15 +26,16 @@ const copy = {
   },
   es: {
     label: 'Inteligencia de Clóset',
-    line1: ['Ya', 'tienes', 'la', 'ropa.'],
-    line2: '¿Por qué sigue siendo tan difícil?',
-    sub: 'Vestirte no debería sentirse como una decisión.',
+    line1: ['El', 'clóset', 'lleno', 'de', 'ropa.'],
+    line2: 'Y aun así… nada se siente bien.',
+    sub: 'La vida avanza. Los planes cambian. Tu estilo también debería.',
+    cta_sub: 'IA que adapta tu guardarropa a tu vida real.',
     name: 'Nombre completo',
     email: 'Correo electrónico',
-    cta: 'Acceso Anticipado',
+    cta: 'Solicitar Acceso Anticipado',
     success1: 'Ya estás dentro.',
     success2: 'Bienvenido al futuro de tu clóset.',
-    first: 'Sé el primero en entrar',
+    first: 'Sé de los primeros en entrar',
     people1: 'Miembro Fundador ya está dentro',
     peopleN: 'Miembros Fundadores ya están dentro',
     errName: 'Por favor ingresa tu nombre',
@@ -41,15 +43,16 @@ const copy = {
   },
   pt: {
     label: 'Inteligência de Guarda-Roupa',
-    line1: ['Você', 'já', 'tem', 'as', 'roupas.'],
-    line2: 'Então por que ainda parece difícil?',
-    sub: 'Se vestir não deveria parecer uma decisão.',
+    line1: ['Um', 'guarda-roupa', 'cheio', 'de', 'roupas.'],
+    line2: 'E ainda assim… nada parece certo.',
+    sub: 'A vida avança. Os planos mudam. Seu estilo também deveria.',
+    cta_sub: 'IA que adapta seu guarda-roupa à sua vida real.',
     name: 'Nome completo',
     email: 'Endereço de email',
-    cta: 'Acesso Antecipado',
+    cta: 'Solicitar Acesso Antecipado',
     success1: 'Você está dentro.',
     success2: 'Bem-vindo ao futuro do seu guarda-roupa.',
-    first: 'Seja o primeiro',
+    first: 'Seja um dos primeiros',
     people1: 'Membro Fundador já está dentro',
     peopleN: 'Membros Fundadores já estão dentro',
     errName: 'Por favor insira seu nome',
@@ -166,25 +169,26 @@ export default function HeroSection() {
       {/* ── CONTENT ── */}
       <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-24">
 
-        <motion.p
-          className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70 mb-5"
+        <motion.div
+          className="flex items-center gap-3 mb-6"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
         >
-          {t.label}
-        </motion.p>
+          <div className="w-5 h-px bg-[#C4A882]/50" />
+          <p className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70">{t.label}</p>
+        </motion.div>
 
         {/* Staggered headline — re-keyed on lang so words re-animate on language switch */}
-        <h1 className="font-serif text-[2.6rem] sm:text-[4rem] lg:text-[5rem] leading-[1.06] text-white mb-3">
+        <h1 className="font-serif text-[2.8rem] sm:text-[4.2rem] lg:text-[5.2rem] leading-[1.04] text-white mb-3">
           <span className="block overflow-hidden">
             {t.line1.map((word, i) => (
               <motion.span
                 key={`${lang}-${i}`}
                 className="inline-block mr-[0.25em]"
-                initial={{ opacity: 0, y: 32 }}
+                initial={{ opacity: 0, y: 36 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 + i * 0.08 }}
+                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.2 + i * 0.08 }}
               >
                 {word}
               </motion.span>
@@ -192,22 +196,31 @@ export default function HeroSection() {
           </span>
           <motion.span
             key={`${lang}-line2`}
-            className="block italic text-white/40 mt-1"
-            initial={{ opacity: 0, y: 20 }}
+            className="block italic text-white/35 mt-2 leading-[1.1]"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.85 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.9 }}
           >
             {t.line2}
           </motion.span>
         </h1>
 
         <motion.p
-          className="text-white/50 text-sm sm:text-base font-light max-w-xs mb-8 leading-relaxed"
+          className="text-white/45 text-sm sm:text-[15px] font-light max-w-[260px] mb-2 leading-relaxed"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
+          transition={{ duration: 0.8, delay: 1.15 }}
         >
           {t.sub}
+        </motion.p>
+
+        <motion.p
+          className="text-[#C4A882]/60 text-[11px] tracking-wide mb-8 font-light"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.3 }}
+        >
+          {t.cta_sub}
         </motion.p>
 
         {/* ── FORM ── */}
