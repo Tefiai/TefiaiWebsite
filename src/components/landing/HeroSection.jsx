@@ -141,22 +141,22 @@ export default function HeroSection() {
 
         {/* Gradients */}
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to bottom, rgba(20,15,10,0.3) 0%, rgba(20,15,10,0.5) 35%, rgba(10,8,5,0.82) 75%, rgba(10,8,5,0.97) 100%)'
+          background: 'linear-gradient(to bottom, rgba(12,9,6,0.25) 0%, rgba(12,9,6,0.42) 30%, rgba(8,6,3,0.86) 72%, rgba(6,4,2,0.98) 100%)'
         }} />
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to right, rgba(10,8,5,0.5) 0%, transparent 65%)'
+          background: 'linear-gradient(to right, rgba(8,6,3,0.62) 0%, rgba(8,6,3,0.15) 55%, transparent 80%)'
         }} />
 
-        {/* Soft static vignette */}
+        {/* Vignette */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(10,8,5,0.55) 100%)' }}
+          style={{ background: 'radial-gradient(ellipse 110% 100% at 50% 50%, transparent 30%, rgba(6,4,2,0.5) 100%)' }}
         />
 
-        {/* Subtle ambient glow — bottom left warmth */}
+        {/* Warm amber glow — bottom left */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 70% 50% at 20% 90%, rgba(196,168,130,0.07) 0%, transparent 60%)' }}
+          style={{ background: 'radial-gradient(ellipse 65% 45% at 18% 92%, rgba(196,164,110,0.1) 0%, transparent 65%)' }}
         />
       </div>
 
@@ -200,7 +200,7 @@ export default function HeroSection() {
         </h1>
 
         <motion.p
-          className="text-white/60 text-[15px] sm:text-[15px] font-light max-w-[300px] mb-2 leading-relaxed"
+          className="text-white/75 text-[15px] sm:text-[16px] font-light max-w-[320px] mb-2 leading-relaxed"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.15 }}
@@ -209,7 +209,7 @@ export default function HeroSection() {
         </motion.p>
 
         <motion.p
-          className="text-[#C4A882]/60 text-[11px] tracking-wide mb-8 font-light"
+          className="text-[#C4A882]/70 text-[11px] tracking-[0.12em] mb-8 font-light"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.3 }}
@@ -331,7 +331,7 @@ export default function HeroSection() {
       </motion.div>
 
       {/* Fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[#1C1A17]" />
     </section>
   );
 }

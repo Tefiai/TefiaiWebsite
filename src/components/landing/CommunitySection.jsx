@@ -64,7 +64,8 @@ export default function CommunitySection() {
   const t = headings[lang] ?? headings.en;
 
   return (
-    <section className="py-24 sm:py-40 bg-[#F5F0E8] overflow-hidden">
+    <section className="py-24 sm:py-40 bg-[#F2EDE3] overflow-hidden relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/25 to-transparent" />
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
 
         {/* Header */}
@@ -76,8 +77,8 @@ export default function CommunitySection() {
           transition={{ duration: 1.2 }}
         >
           <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-5">{t.label}</p>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#1C1A17] leading-[1.06]">
-            {t.h}<br /><span className="italic text-[#8B6F5E]">{t.hi}</span>
+          <h2 className="font-serif text-4xl sm:text-5xl text-[#1C1A17] leading-[1.04]">
+            {t.h}<br /><span className="italic text-[#7A5E4E]">{t.hi}</span>
           </h2>
         </motion.div>
 
@@ -108,7 +109,7 @@ export default function CommunitySection() {
 
                 {/* Gradient overlay */}
                 <div className="absolute inset-0" style={{
-                  background: 'linear-gradient(to top, rgba(5,4,2,0.95) 0%, rgba(5,4,2,0.3) 45%, transparent 75%)'
+                  background: 'linear-gradient(to top, rgba(4,3,1,0.97) 0%, rgba(4,3,1,0.45) 40%, rgba(4,3,1,0.1) 65%, transparent 100%)'
                 }} />
 
                 {/* Hover shimmer */}
@@ -118,8 +119,8 @@ export default function CommunitySection() {
                 />
 
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
-                  <p className="text-[#C4A882] text-[7px] tracking-[0.3em] uppercase mb-1.5">{role}</p>
-                  <p className="font-serif text-[10px] sm:text-xs text-white leading-snug italic">{quote}</p>
+                  <p className="text-[#C4A882] text-[7px] tracking-[0.35em] uppercase mb-2">{role}</p>
+                  <p className="font-serif text-[10px] sm:text-[11px] text-white/90 leading-snug italic">{quote}</p>
                 </div>
               </motion.div>
             );

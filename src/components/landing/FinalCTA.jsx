@@ -123,9 +123,9 @@ export default function FinalCTA() {
         transition={{ duration: 2.6, ease: 'easeOut' }}
       />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(10,8,5,0.96) 0%, rgba(10,8,5,0.65) 55%, rgba(10,8,5,0.15) 100%)'
+        background: 'linear-gradient(to right, rgba(6,4,2,0.97) 0%, rgba(6,4,2,0.72) 50%, rgba(6,4,2,0.18) 80%, transparent 100%)'
       }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-14 py-24 w-full">
         <motion.div

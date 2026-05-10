@@ -44,14 +44,14 @@ export default function ProblemSection() {
       />
       {/* Multi-layer gradients for depth */}
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to top, rgba(5,4,2,0.98) 0%, rgba(5,4,2,0.65) 40%, rgba(5,4,2,0.12) 100%)'
+        background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.72) 38%, rgba(4,3,1,0.18) 70%, transparent 100%)'
       }} />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(5,4,2,0.75) 0%, transparent 55%)'
+        background: 'linear-gradient(to right, rgba(4,3,1,0.82) 0%, rgba(4,3,1,0.2) 50%, transparent 75%)'
       }} />
       {/* Warm ambient glow bottom-left */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 60% 40% at 15% 85%, rgba(196,168,130,0.08) 0%, transparent 60%)'
+        background: 'radial-gradient(ellipse 55% 38% at 14% 88%, rgba(196,164,110,0.11) 0%, transparent 65%)'
       }} />
 
       <div className="relative z-10 flex items-end min-h-[90vh] pb-24 sm:pb-36 px-8 sm:px-16 max-w-4xl">
@@ -67,7 +67,7 @@ export default function ProblemSection() {
             <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/65">{t.label}</p>
           </motion.div>
           <motion.p
-            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white leading-[1.04] mb-2"
+            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white leading-[1.02] mb-2"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -76,7 +76,7 @@ export default function ProblemSection() {
             {t.line1}
           </motion.p>
           <motion.p
-            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white/40 italic leading-[1.04] mb-10"
+            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white/30 italic leading-[1.02] mb-10"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -85,7 +85,7 @@ export default function ProblemSection() {
             {t.line2}
           </motion.p>
           <motion.p
-            className="text-white/70 text-[15px] sm:text-base max-w-xs leading-relaxed"
+            className="text-white/80 text-[15px] sm:text-[16px] max-w-xs leading-[1.75]"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

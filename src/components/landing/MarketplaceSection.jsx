@@ -30,7 +30,8 @@ export default function MarketplaceSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="bg-[#FAF8F5] overflow-hidden">
+    <section className="bg-[#F7F4EE] overflow-hidden relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[85vh]">
 
         {/* Text — left on desktop */}
@@ -43,10 +44,10 @@ export default function MarketplaceSection() {
         >
           <div className="max-w-md">
             <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-10">{t.label}</p>
-            <h2 className="font-serif text-[1.9rem] sm:text-4xl lg:text-5xl text-[#1C1A17] leading-[1.1] whitespace-pre-line mb-8">
+            <h2 className="font-serif text-[1.9rem] sm:text-4xl lg:text-5xl text-[#1C1A17] leading-[1.08] whitespace-pre-line mb-8">
               {t.line1}
             </h2>
-            <p className="text-[#8B6F5E] text-sm sm:text-base leading-relaxed whitespace-pre-line mb-10">
+            <p className="text-[#5C4A3A] text-sm sm:text-[15px] leading-[1.8] whitespace-pre-line mb-10">
               {t.line2}
             </p>
             <p className="text-[9px] tracking-[0.35em] uppercase text-[#C4A882]/60">{t.tag}</p>
@@ -73,7 +74,7 @@ export default function MarketplaceSection() {
             transition={{ duration: 2.6, ease: 'easeOut' }}
           />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to left, rgba(250,248,245,0.08) 0%, rgba(250,248,245,0.0) 60%)'
+            background: 'linear-gradient(to left, rgba(247,244,238,0.25) 0%, rgba(247,244,238,0.0) 50%)'
           }} />
         </motion.div>
 

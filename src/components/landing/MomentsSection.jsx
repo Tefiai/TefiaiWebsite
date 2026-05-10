@@ -59,10 +59,10 @@ export default function MomentsSection() {
 
             {/* Rich layered gradients */}
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to top, rgba(5,4,2,0.96) 0%, rgba(5,4,2,0.55) 35%, rgba(5,4,2,0.08) 70%, transparent 100%)'
+              background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.6) 32%, rgba(4,3,1,0.12) 65%, transparent 100%)'
             }} />
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to right, rgba(5,4,2,0.7) 0%, transparent 55%)'
+              background: 'linear-gradient(to right, rgba(4,3,1,0.78) 0%, rgba(4,3,1,0.1) 55%, transparent 80%)'
             }} />
 
             {/* Section number — vertical rule */}
@@ -85,7 +85,7 @@ export default function MomentsSection() {
               </motion.div>
 
               <motion.p
-                className="font-serif text-[2.4rem] sm:text-6xl lg:text-7xl text-white leading-[1.06]"
+                className="font-serif text-[2.4rem] sm:text-6xl lg:text-7xl text-white leading-[1.04] drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]"
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -96,7 +96,7 @@ export default function MomentsSection() {
             </div>
 
             {/* Bottom edge blend */}
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#1C1A17]" />
+            <div className="absolute bottom-0 left-0 right-0 h-2 bg-[#0C0A07]" />
           </div>
         );
       })}

@@ -31,13 +31,15 @@ export default function ShiftSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="bg-[#FAF8F5] py-32 sm:py-48 overflow-hidden">
+    <section className="bg-[#F7F4EE] py-32 sm:py-48 overflow-hidden relative">
+      {/* Subtle top separator */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
       <div className="max-w-5xl mx-auto px-6 sm:px-12">
 
         {/* Main quote */}
         <div className="mb-24 sm:mb-32">
           <motion.p
-            className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1A17]/35 leading-snug mb-5"
+            className="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] text-[#1C1A17]/30 leading-snug mb-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -46,7 +48,7 @@ export default function ShiftSection() {
             {t.pre}
           </motion.p>
           <motion.p
-            className="font-serif text-[2.2rem] sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.06] whitespace-pre-line"
+            className="font-serif text-[2.2rem] sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.05] whitespace-pre-line"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -67,7 +69,7 @@ export default function ShiftSection() {
         />
 
         {/* Stats row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#DDD5C8]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#D8CEBD]">
           {[
             { val: t.stat1, label: t.stat1l },
             { val: t.stat2, label: t.stat2l },
@@ -75,15 +77,15 @@ export default function ShiftSection() {
           ].map((s, i) => (
             <motion.div
               key={i}
-              className="bg-[#FAF8F5] px-8 py-12 group"
+              className="bg-[#F7F4EE] px-8 py-14 group"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, delay: i * 0.12 }}
             >
-              <p className="font-serif text-5xl sm:text-6xl text-[#1C1A17] mb-3 tracking-tight">{s.val}</p>
-              <div className="w-6 h-px bg-[#C4A882]/40 mb-3" />
-              <p className="text-[#6B5748] text-xs leading-relaxed">{s.label}</p>
+              <p className="font-serif text-5xl sm:text-6xl text-[#1C1A17] mb-4 tracking-tight">{s.val}</p>
+              <div className="w-8 h-px bg-[#C4A882]/50 mb-4" />
+              <p className="text-[#5C4A3A] text-[13px] leading-[1.7]">{s.label}</p>
             </motion.div>
           ))}
         </div>
