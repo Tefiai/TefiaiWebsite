@@ -27,9 +27,13 @@ export default function Navbar() {
     { href: '/community', en: 'Community', es: 'Comunidad' },
   ];
 
-  const textColor = isDark ? 'text-white/70 hover:text-white' : 'text-[#2C2420]/60 hover:text-[#2C2420]';
+  const textColor = isDark ? 'text-white/85 hover:text-white' : 'text-[#2C2420]/60 hover:text-[#2C2420]';
   const logoColor = isDark ? 'text-white' : 'text-[#2C2420]';
-  const bgClass = scrolled ? 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm' : 'bg-transparent';
+  const bgClass = scrolled
+    ? 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm'
+    : isDark
+      ? 'bg-gradient-to-b from-black/50 to-transparent backdrop-blur-none'
+      : 'bg-transparent';
 
   return (
     <>
