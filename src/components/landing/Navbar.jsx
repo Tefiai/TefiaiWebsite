@@ -10,7 +10,8 @@ export default function Navbar() {
   const { lang, setLang } = useLang();
   const location = useLocation();
 
-  const isDark = location.pathname === '/' && !scrolled;
+  const darkHeroPages = ['/', '/experience', '/how-it-works', '/community'];
+  const isDark = darkHeroPages.includes(location.pathname) && !scrolled;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
