@@ -32,7 +32,7 @@ export default function Navbar() {
   const bgClass = scrolled
     ? 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm'
     : isDark
-      ? 'bg-[#1C1A17]/70 backdrop-blur-md border-b border-white/8'
+      ? 'bg-black/90 backdrop-blur-md border-b border-white/10'
       : 'bg-transparent';
 
   return (
