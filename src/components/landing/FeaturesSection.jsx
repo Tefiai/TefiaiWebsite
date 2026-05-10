@@ -99,7 +99,10 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-5 h-px bg-[#C4A882]/40" />
+          </div>
+          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-6">
             {labels[lang] ?? labels.en}
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06]">
@@ -138,8 +141,8 @@ export default function FeaturesSection() {
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p
-                          className="font-serif text-2xl sm:text-3xl lg:text-4xl leading-[1.1] transition-colors duration-400"
-                          style={{ color: isActive ? '#FAF8F5' : 'rgba(250,248,245,0.25)' }}
+                          className="font-serif text-xl sm:text-3xl lg:text-4xl leading-[1.1] transition-colors duration-400"
+                          style={{ color: isActive ? '#FAF8F5' : 'rgba(250,248,245,0.35)' }}
                         >
                           {step.title}
                         </p>
@@ -179,7 +182,7 @@ export default function FeaturesSection() {
                             <p className="text-white/55 text-sm sm:text-base leading-relaxed mb-4">
                               {step.desc}
                             </p>
-                            <p className="text-white/28 text-xs sm:text-sm leading-relaxed italic border-l border-[#C4A882]/25 pl-4">
+                            <p className="text-white/45 text-xs sm:text-sm leading-relaxed italic border-l border-[#C4A882]/30 pl-4">
                               {step.detail}
                             </p>
                           </div>

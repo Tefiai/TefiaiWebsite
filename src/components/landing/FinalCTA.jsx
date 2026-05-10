@@ -138,11 +138,11 @@ export default function FinalCTA() {
             <div className="w-6 h-px bg-[#C4A882]/40" />
             <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60">{t.label}</p>
           </div>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06] mb-4">
+          <h2 className="font-serif text-[2.4rem] sm:text-5xl lg:text-6xl text-white leading-[1.06] mb-4">
             {t.line1}<br />
-            <span className="italic text-white/35">{t.line2}</span>
+            <span className="italic text-white/50">{t.line2}</span>
           </h2>
-          <p className="text-white/35 text-sm leading-relaxed max-w-sm mb-10">{t.sub}</p>
+          <p className="text-white/60 text-sm leading-relaxed max-w-sm mb-10">{t.sub}</p>
 
           <div className="w-full max-w-xs">
             <AnimatePresence mode="wait">

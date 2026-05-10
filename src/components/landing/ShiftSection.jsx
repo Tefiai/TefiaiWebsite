@@ -37,7 +37,7 @@ export default function ShiftSection() {
         {/* Main quote */}
         <div className="mb-20 sm:mb-28">
           <motion.p
-            className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1A17]/25 leading-snug mb-4"
+            className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1A17]/40 leading-snug mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

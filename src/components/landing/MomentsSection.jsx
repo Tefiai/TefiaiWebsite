@@ -72,7 +72,7 @@ export default function MomentsSection() {
             </div>
 
             {/* Text content */}
-            <div className="absolute bottom-12 sm:bottom-20 left-8 sm:left-16 max-w-2xl">
+            <div className="absolute bottom-12 sm:bottom-20 left-6 sm:left-16 right-6 sm:right-auto max-w-2xl">
               <motion.div
                 className="flex items-center gap-3 mb-5"
                 initial={{ opacity: 0, x: -12 }}
@@ -85,7 +85,7 @@ export default function MomentsSection() {
               </motion.div>
 
               <motion.p
-                className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.06]"
+                className="font-serif text-[2.4rem] sm:text-6xl lg:text-7xl text-white leading-[1.06]"
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

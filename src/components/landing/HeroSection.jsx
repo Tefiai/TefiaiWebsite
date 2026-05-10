@@ -147,27 +147,21 @@ export default function HeroSection() {
           background: 'linear-gradient(to right, rgba(10,8,5,0.5) 0%, transparent 65%)'
         }} />
 
-        {/* Cinematic light sweep */}
-        <motion.div
+        {/* Soft static vignette */}
+        <div
           className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(115deg, transparent 20%, rgba(196,168,130,0.06) 45%, rgba(196,168,130,0.13) 50%, rgba(196,168,130,0.06) 55%, transparent 80%)',
-          }}
-          animate={{ x: ['-100%', '200%'] }}
-          transition={{ duration: 9, ease: 'easeInOut', repeat: Infinity, repeatDelay: 7 }}
+          style={{ background: 'radial-gradient(ellipse at center, transparent 35%, rgba(10,8,5,0.55) 100%)' }}
         />
 
-        {/* Vignette breathe */}
-        <motion.div
+        {/* Subtle ambient glow — bottom left warmth */}
+        <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10,8,5,0.4) 100%)' }}
-          animate={{ opacity: [0.6, 1, 0.6] }}
-          transition={{ duration: 8, ease: 'easeInOut', repeat: Infinity }}
+          style={{ background: 'radial-gradient(ellipse 70% 50% at 20% 90%, rgba(196,168,130,0.07) 0%, transparent 60%)' }}
         />
       </div>
 
       {/* ── CONTENT ── */}
-      <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-24">
+      <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-28 sm:pt-24">
 
         <motion.div
           className="flex items-center gap-3 mb-6"
@@ -180,7 +174,7 @@ export default function HeroSection() {
         </motion.div>
 
         {/* Staggered headline — re-keyed on lang so words re-animate on language switch */}
-        <h1 className="font-serif text-[2.8rem] sm:text-[4.2rem] lg:text-[5.2rem] leading-[1.04] text-white mb-3">
+        <h1 className="font-serif text-[2.4rem] sm:text-[4.2rem] lg:text-[5.2rem] leading-[1.04] text-white mb-3">
           <span className="block overflow-hidden">
             {t.line1.map((word, i) => (
               <motion.span
@@ -206,7 +200,7 @@ export default function HeroSection() {
         </h1>
 
         <motion.p
-          className="text-white/45 text-sm sm:text-[15px] font-light max-w-[260px] mb-2 leading-relaxed"
+          className="text-white/60 text-[15px] sm:text-[15px] font-light max-w-[300px] mb-2 leading-relaxed"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.15 }}

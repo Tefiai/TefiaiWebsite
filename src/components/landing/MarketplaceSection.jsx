@@ -43,7 +43,7 @@ export default function MarketplaceSection() {
         >
           <div className="max-w-md">
             <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-10">{t.label}</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1A17] leading-[1.1] whitespace-pre-line mb-8">
+            <h2 className="font-serif text-[1.9rem] sm:text-4xl lg:text-5xl text-[#1C1A17] leading-[1.1] whitespace-pre-line mb-8">
               {t.line1}
             </h2>
             <p className="text-[#8B6F5E] text-sm sm:text-base leading-relaxed whitespace-pre-line mb-10">

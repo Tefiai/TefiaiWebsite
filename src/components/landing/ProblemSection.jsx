@@ -62,7 +62,7 @@ export default function ProblemSection() {
             {t.label}
           </motion.p>
           <motion.p
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.06] mb-2"
+            className="font-serif text-[2.6rem] sm:text-6xl lg:text-7xl text-white leading-[1.06] mb-2"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -71,7 +71,7 @@ export default function ProblemSection() {
             {t.line1}
           </motion.p>
           <motion.p
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl text-white/35 italic leading-[1.06] mb-8"
+            className="font-serif text-[2.6rem] sm:text-6xl lg:text-7xl text-white/50 italic leading-[1.06] mb-8"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -80,7 +80,7 @@ export default function ProblemSection() {
             {t.line2}
           </motion.p>
           <motion.p
-            className="text-white/35 text-sm sm:text-base max-w-xs leading-relaxed"
+            className="text-white/65 text-sm sm:text-base max-w-xs leading-relaxed"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
