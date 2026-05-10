@@ -39,10 +39,10 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
-      <div className="fixed bottom-4 right-4 z-40">
+      <div className="fixed bottom-6 right-6 z-40">
         <a
           href="/admin"
-          className="text-[8px] text-white/20 hover:text-white/50 transition-colors underline"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all text-xs"
           title="Admin"
         >
           ⚙️
