@@ -81,7 +81,7 @@ export default function MomentsSection() {
                 transition={{ duration: 0.9, delay: 0.15 }}
               >
                 <div className="w-5 h-px bg-[#C4A882]/50" />
-                <p className="text-[8px] tracking-[0.5em] uppercase text-[#C4A882]/55">{label}</p>
+                <p className="text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.5em] uppercase text-[#C4A882]/55">{label}</p>
               </motion.div>
 
               <motion.p
