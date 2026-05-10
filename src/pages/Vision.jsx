@@ -81,7 +81,7 @@ const copy = {
 };
 
 const UI_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/876748891_generated_image.png';
-const MORNING_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/cb1428ea8_image_new_02_coffee_outfit.png';
+const MORNING_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/c6b18d320_image_b3_04.png';
 
 export default function Vision() {
   const { lang } = useLang();
@@ -98,33 +98,33 @@ export default function Vision() {
           <img
             src={MORNING_IMAGE}
             alt="AgentTefi vision"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-center"
             loading="eager"
           />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to bottom, rgba(8,7,5,0.3) 0%, rgba(8,7,5,0.55) 40%, rgba(8,7,5,0.96) 78%, #080705 100%)'
+            background: 'linear-gradient(to bottom, rgba(8,7,5,0.15) 0%, rgba(8,7,5,0.45) 35%, rgba(8,7,5,0.92) 72%, #080705 100%)'
           }} />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to right, rgba(8,7,5,0.75) 0%, transparent 65%)'
+            background: 'linear-gradient(to right, rgba(8,7,5,0.85) 0%, rgba(8,7,5,0.4) 60%, transparent 100%)'
           }} />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-8 sm:px-14 pb-24 sm:pb-36 pt-40">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-14 pb-24 sm:pb-36 pt-40">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-6 h-px bg-[#C4A882]/55" />
-              <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70">{t.label}</p>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-6 h-px bg-[#C4A882]/70" />
+              <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/90 font-medium">{t.label}</p>
             </div>
 
-            <p className="font-serif text-[2rem] sm:text-[3.2rem] lg:text-[4rem] text-white/22 leading-[1.15] whitespace-pre-line mb-6 italic">
+            <p className="font-serif text-[2.2rem] sm:text-[3.4rem] lg:text-[4.2rem] text-white/30 leading-[1.15] whitespace-pre-line mb-6 italic">
               {t.dim}
             </p>
 
-            <p className="text-white/80 text-[15px] sm:text-[17px] leading-[1.85] max-w-xl">
+            <p className="text-white text-[16px] sm:text-[18px] leading-[1.85] max-w-xl font-light" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.8)' }}>
               {t.bright}
             </p>
           </motion.div>
@@ -144,7 +144,7 @@ export default function Vision() {
               viewport={{ once: true }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/60 mb-8">{t.overline}</p>
+              <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/80 mb-8 font-medium">{t.overline}</p>
 
               <div className="flex flex-col gap-5 mb-12">
                 {t.lines.map((line, i) => (
@@ -156,18 +156,18 @@ export default function Vision() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, delay: 0.2 + i * 0.12 }}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C4A882]/60 flex-shrink-0" />
-                    <p className="text-white/75 text-base sm:text-lg tracking-wide leading-relaxed">{line}</p>
+                    <span className="w-2 h-2 rounded-full bg-[#C4A882]/70 flex-shrink-0" />
+                    <p className="text-white/90 text-base sm:text-xl tracking-wide leading-relaxed">{line}</p>
                   </motion.div>
                 ))}
               </div>
 
-              <div className="w-12 h-px bg-[#C4A882]/35 mb-10" />
+              <div className="w-12 h-px bg-[#C4A882]/40 mb-10" />
 
-              <p className="text-white/60 text-sm sm:text-[15px] leading-[1.9] italic font-light whitespace-pre-line mb-6">
+              <p className="text-white/75 text-[15px] sm:text-[17px] leading-[1.9] italic font-light whitespace-pre-line mb-6">
                 {t.sub}
               </p>
-              <p className="text-[9px] tracking-[0.45em] uppercase text-[#C4A882]/55">{t.tag}</p>
+              <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/70 font-medium">{t.tag}</p>
             </motion.div>
 
             {/* UI Image */}
@@ -208,7 +208,7 @@ export default function Vision() {
 
         <div className="max-w-5xl mx-auto px-8 sm:px-14">
           <motion.p
-            className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-16"
+            className="text-[10px] tracking-[0.5em] uppercase text-[#C4A882]/80 mb-14 font-medium"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -227,10 +227,10 @@ export default function Vision() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.12 }}
               >
-                <p className="font-serif text-4xl text-white/15 mb-5 tracking-tight">{p.num}</p>
-                <div className="w-8 h-px bg-[#C4A882]/40 mb-5" />
-                <p className="font-serif text-lg sm:text-xl text-white mb-4 leading-snug">{p.title}</p>
-                <p className="text-white/55 text-sm leading-[1.75]">{p.desc}</p>
+                <p className="font-serif text-5xl text-white/20 mb-5 tracking-tight">{p.num}</p>
+                <div className="w-8 h-px bg-[#C4A882]/50 mb-5" />
+                <p className="font-serif text-xl sm:text-2xl text-white mb-4 leading-snug">{p.title}</p>
+                <p className="text-white/75 text-[15px] leading-[1.8]">{p.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -247,10 +247,10 @@ export default function Vision() {
             viewport={{ once: true }}
             transition={{ duration: 1 }}
           >
-            <p className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.15] mb-6">
+            <p className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.15] mb-6">
               Ready to meet your AI stylist?
             </p>
-            <p className="text-white/45 text-sm mb-10">{t.ctaSub}</p>
+            <p className="text-white/70 text-base mb-10">{t.ctaSub}</p>
             <Link
               to="/#waitlist"
               className="inline-block px-10 py-4 text-[10px] tracking-[0.25em] uppercase font-semibold text-white transition-all duration-300 hover:-translate-y-1"
