@@ -72,7 +72,7 @@ export default function MomentsSection() {
             </div>
 
             {/* Text content */}
-            <div className="absolute bottom-12 sm:bottom-20 left-6 sm:left-16 right-6 sm:right-auto max-w-2xl">
+            <div className={`absolute ${i === 0 ? 'inset-0 flex flex-col items-center justify-center text-center px-6' : 'bottom-12 sm:bottom-20 left-6 sm:left-16 right-6 sm:right-auto max-w-2xl'}`}>
               <motion.div
                 className="flex items-center gap-3 mb-5"
                 initial={{ opacity: 0, x: -12 }}
