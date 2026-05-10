@@ -92,7 +92,7 @@ export default function ShiftSection() {
           style={{ maxHeight: '280px' }}
         >
           <img
-            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fe6e6f517_image_new_02_coffee_outfit.png"
+            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/5e38b01c2_a60c3bcb-9f4a-456a-89bc-7cd329b1460f.png"
             alt="Morning routine with style app"
             className="w-full object-cover object-top"
             style={{ height: '280px' }}
