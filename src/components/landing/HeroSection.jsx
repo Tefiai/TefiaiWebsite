@@ -139,7 +139,7 @@ export default function HeroSection() {
   // Rotate background image every 4.5s
   useEffect(() => {
     const interval = setInterval(() => {
-      setImgIndex(i => (i + 1) % HERO_IMGS.length);
+      setImgIndex(i => (i + 1) % 4);
     }, 4500);
     return () => clearInterval(interval);
   }, []);
