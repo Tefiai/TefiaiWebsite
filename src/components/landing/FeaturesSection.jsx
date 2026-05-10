@@ -123,8 +123,8 @@ export default function FeaturesSection() {
           style={{ maxHeight: '320px' }}
         >
           <img
-            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/bf78f0baf_image_new_04_wardrobe_app_desk.png"
-            alt="AgentTefi wardrobe app on desk"
+            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/349889e98_image_b2_09.png"
+            alt="AgentTefi weekly outfits planner"
             className="w-full h-full object-cover object-center"
             loading="lazy"
             decoding="async"
