@@ -85,7 +85,7 @@ export default function MomentsSection() {
               </motion.div>
 
               <motion.p
-                className="font-serif text-[2.4rem] sm:text-6xl lg:text-7xl text-white leading-[1.04] drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]"
+                className="font-serif text-[2.8rem] sm:text-7xl lg:text-8xl text-white leading-[1.04] drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]"
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

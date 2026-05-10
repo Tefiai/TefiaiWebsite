@@ -243,7 +243,7 @@ export default function HeroSection() {
           <p className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70">{t.label}</p>
         </motion.div>
 
-        <h1 className="font-serif text-[2.4rem] sm:text-[4.2rem] lg:text-[5.2rem] leading-[1.04] text-white mb-3">
+        <h1 className="font-serif text-[2.8rem] sm:text-[4.8rem] lg:text-[6rem] leading-[1.04] text-white mb-3">
           <span className="block overflow-hidden">
             {t.line1.map((word, i) => (
               <motion.span
