@@ -2,6 +2,25 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
+// Step-specific images — each tells the story of that step
+const STEP_IMAGES = [
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/2006227e4_image_scanner_ui.png',
+    alt: 'Woman scanning closet with AgentTefi AI',
+    pos: 'object-center',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/cb1428ea8_image_new_02_coffee_outfit.png',
+    alt: 'Morning routine with AgentTefi outfit suggestions',
+    pos: 'object-top',
+  },
+  {
+    src: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/349889e98_image_b2_09.png',
+    alt: 'AgentTefi weekly outfits planner',
+    pos: 'object-center',
+  },
+];
+
 const STEPS = {
   en: [
     {
@@ -88,22 +107,19 @@ export default function FeaturesSection() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-[#141210] py-32 sm:py-52 overflow-hidden relative">
-      {/* Subtle top glow */}
+    <section className="bg-[#141210] py-24 sm:py-40 overflow-hidden relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
-      <div className="max-w-5xl mx-auto px-6 sm:px-12">
+
+      <div className="max-w-6xl mx-auto px-6 sm:px-12">
 
         {/* Header */}
         <motion.div
-          className="mb-20 sm:mb-28"
+          className="mb-16 sm:mb-24"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-5 h-px bg-[#C4A882]/40" />
-          </div>
           <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-6">
             {labels[lang] ?? labels.en}
           </p>
@@ -113,71 +129,50 @@ export default function FeaturesSection() {
           </h2>
         </motion.div>
 
-        {/* App mockup visual */}
-        <motion.div
-          className="mb-16 sm:mb-24 overflow-hidden rounded-2xl"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          style={{ maxHeight: '320px' }}
-        >
-          <img
-            src="https://media.base44.com/images/public/69f18d47a5c6e730b3218942/349889e98_image_b2_09.png"
-            alt="AgentTefi weekly outfits planner"
-            className="w-full h-full object-cover object-center"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{
-            background: 'linear-gradient(to top, rgba(20,18,16,0.7) 0%, transparent 50%)'
-          }} />
-        </motion.div>
-
-        {/* Steps */}
-        <div className="space-y-0">
+        {/* Steps — each with its own full image */}
+        <div className="space-y-6 sm:space-y-8">
           {steps.map((step, i) => {
             const isActive = active === i;
+            const img = STEP_IMAGES[i];
             return (
               <motion.div
                 key={i}
-                className="border-t border-white/6 cursor-pointer group"
+                className="cursor-pointer group border border-white/6 overflow-hidden"
+                style={{ borderRadius: '4px' }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: i * 0.1 }}
                 onClick={() => setActive(i)}
               >
-                {/* Row */}
-                <div className="flex items-start gap-6 sm:gap-10 py-8 sm:py-10">
-
-                  {/* Number */}
+                {/* Step header row */}
+                <div
+                  className="flex items-start gap-5 sm:gap-8 px-6 sm:px-10 py-7 sm:py-8 transition-colors duration-300"
+                  style={{ background: isActive ? 'rgba(196,168,130,0.06)' : 'transparent' }}
+                >
                   <span
                     className="font-serif text-[11px] tracking-[0.3em] mt-1.5 flex-shrink-0 transition-colors duration-400 w-7"
-                    style={{ color: isActive ? '#C4A882' : 'rgba(255,255,255,0.15)' }}
+                    style={{ color: isActive ? '#C4A882' : 'rgba(255,255,255,0.2)' }}
                   >
                     {step.num}
                   </span>
 
-                  {/* Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p
-                          className="font-serif text-xl sm:text-3xl lg:text-4xl leading-[1.1] transition-colors duration-400"
-                          style={{ color: isActive ? '#FAF8F5' : 'rgba(250,248,245,0.35)' }}
+                          className="font-serif text-xl sm:text-3xl lg:text-[2rem] leading-[1.1] transition-colors duration-400"
+                          style={{ color: isActive ? '#FAF8F5' : 'rgba(250,248,245,0.45)' }}
                         >
                           {step.title}
                         </p>
                         <p
                           className="text-sm mt-1 transition-colors duration-400 italic"
-                          style={{ color: isActive ? '#C4A882' : 'rgba(196,168,130,0.2)' }}
+                          style={{ color: isActive ? '#C4A882' : 'rgba(196,168,130,0.25)' }}
                         >
                           {step.tagline}
                         </p>
                       </div>
-
-                      {/* Plus / close indicator */}
                       <motion.div
                         animate={{ rotate: isActive ? 45 : 0 }}
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -190,40 +185,55 @@ export default function FeaturesSection() {
                         </svg>
                       </motion.div>
                     </div>
-
-                    {/* Expanded body */}
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pt-6 pb-4 max-w-xl">
-                            <p className="text-white/65 text-sm sm:text-[15px] leading-[1.7] mb-5">
-                              {step.desc}
-                            </p>
-                            <p className="text-white/40 text-xs sm:text-sm leading-[1.7] italic border-l-2 border-[#C4A882]/25 pl-5">
-                              {step.detail}
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </div>
                 </div>
+
+                {/* Expanded: image + body text */}
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      {/* Full image — fully visible, no crop */}
+                      <div className="relative w-full">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          className={`w-full object-contain ${img.pos}`}
+                          style={{ maxHeight: '520px', background: '#0A0907' }}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {/* Light bottom fade into section bg */}
+                        <div
+                          className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
+                          style={{ background: 'linear-gradient(to top, #141210 0%, transparent 100%)' }}
+                        />
+                      </div>
+
+                      {/* Body text */}
+                      <div className="px-6 sm:px-10 pb-8 pt-6 max-w-2xl">
+                        <p className="text-white/70 text-sm sm:text-[15px] leading-[1.75] mb-5">
+                          {step.desc}
+                        </p>
+                        <p className="text-white/40 text-xs sm:text-sm leading-[1.75] italic border-l-2 border-[#C4A882]/25 pl-5">
+                          {step.detail}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             );
           })}
-
-          {/* Final border */}
-          <div className="border-t border-white/8" />
         </div>
 
-        {/* Progress line */}
-        <div className="mt-14 flex items-center gap-3">
+        {/* Progress dots */}
+        <div className="mt-12 flex items-center gap-3">
           {steps.map((_, i) => (
             <button
               key={i}

@@ -47,7 +47,7 @@ export default function MarketplaceSection() {
             <h2 className="font-serif text-[1.9rem] sm:text-4xl lg:text-5xl text-white leading-[1.08] whitespace-pre-line mb-8">
               {t.line1}
             </h2>
-            <p className="text-white/50 text-sm sm:text-[15px] leading-[1.8] whitespace-pre-line mb-10">
+            <p className="text-white/65 text-sm sm:text-[15px] leading-[1.8] whitespace-pre-line mb-10">
               {t.line2}
             </p>
             <p className="text-[9px] tracking-[0.35em] uppercase text-[#C4A882]/55">{t.tag}</p>
@@ -74,7 +74,7 @@ export default function MarketplaceSection() {
             transition={{ duration: 2.6, ease: 'easeOut' }}
           />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to left, rgba(10,9,7,0.55) 0%, rgba(10,9,7,0.1) 50%, transparent 75%)'
+            background: 'linear-gradient(to left, rgba(10,9,7,0.35) 0%, rgba(10,9,7,0.05) 50%, transparent 75%)'
           }} />
         </motion.div>
 

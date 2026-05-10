@@ -37,7 +37,7 @@ export default function ShiftSection() {
     <section className="bg-[#0E0C0A] py-32 sm:py-48 overflow-hidden relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 70% 50% at 50% 80%, rgba(196,164,110,0.06) 0%, transparent 70%)'
+        background: 'radial-gradient(ellipse 70% 50% at 50% 80%, rgba(196,164,110,0.08) 0%, transparent 70%)'
       }} />
       <div className="max-w-5xl mx-auto px-6 sm:px-12">
 
@@ -110,7 +110,7 @@ export default function ShiftSection() {
           ].map((s, i) => (
             <motion.div
               key={i}
-              className="bg-[#0E0C0A] px-8 py-14"
+              className="bg-[#0E0C0A] px-8 py-12"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -118,7 +118,7 @@ export default function ShiftSection() {
             >
               <p className="font-serif text-5xl sm:text-6xl text-white mb-4 tracking-tight">{s.val}</p>
               <div className="w-8 h-px bg-[#C4A882]/40 mb-4" />
-              <p className="text-white/45 text-[13px] leading-[1.7]">{s.label}</p>
+              <p className="text-white/60 text-[13px] leading-[1.7]">{s.label}</p>
             </motion.div>
           ))}
         </div>
