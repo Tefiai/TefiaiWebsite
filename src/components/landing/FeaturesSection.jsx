@@ -88,7 +88,9 @@ export default function FeaturesSection() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-[#1C1A17] py-28 sm:py-44 overflow-hidden">
+    <section className="bg-[#141210] py-32 sm:py-52 overflow-hidden relative">
+      {/* Subtle top glow */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
       <div className="max-w-5xl mx-auto px-6 sm:px-12">
 
         {/* Header */}
@@ -107,7 +109,7 @@ export default function FeaturesSection() {
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06]">
             {t.h}<br />
-            <span className="italic text-white/30">{t.hi}</span>
+            <span className="italic text-white/25">{t.hi}</span>
           </h2>
         </motion.div>
 
@@ -118,7 +120,7 @@ export default function FeaturesSection() {
             return (
               <motion.div
                 key={i}
-                className="border-t border-white/8 cursor-pointer group"
+                className="border-t border-white/6 cursor-pointer group"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -178,11 +180,11 @@ export default function FeaturesSection() {
                           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="pt-6 pb-2 max-w-xl">
-                            <p className="text-white/55 text-sm sm:text-base leading-relaxed mb-4">
+                          <div className="pt-6 pb-4 max-w-xl">
+                            <p className="text-white/65 text-sm sm:text-[15px] leading-[1.7] mb-5">
                               {step.desc}
                             </p>
-                            <p className="text-white/45 text-xs sm:text-sm leading-relaxed italic border-l border-[#C4A882]/30 pl-4">
+                            <p className="text-white/40 text-xs sm:text-sm leading-[1.7] italic border-l-2 border-[#C4A882]/25 pl-5">
                               {step.detail}
                             </p>
                           </div>

@@ -31,13 +31,13 @@ export default function ShiftSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="bg-[#FAF8F5] py-28 sm:py-44 overflow-hidden">
+    <section className="bg-[#FAF8F5] py-32 sm:py-48 overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 sm:px-12">
 
         {/* Main quote */}
-        <div className="mb-20 sm:mb-28">
+        <div className="mb-24 sm:mb-32">
           <motion.p
-            className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1A17]/40 leading-snug mb-4"
+            className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1C1A17]/35 leading-snug mb-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -46,11 +46,11 @@ export default function ShiftSection() {
             {t.pre}
           </motion.p>
           <motion.p
-            className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.08] whitespace-pre-line"
-            initial={{ opacity: 0, y: 24 }}
+            className="font-serif text-[2.2rem] sm:text-5xl lg:text-6xl text-[#1C1A17] leading-[1.06] whitespace-pre-line"
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
           >
             {t.main}
           </motion.p>
@@ -58,16 +58,16 @@ export default function ShiftSection() {
 
         {/* Gold rule */}
         <motion.div
-          className="w-10 h-px bg-[#C4A882]/40 mb-16"
+          className="w-12 h-px bg-[#C4A882]/50 mb-16"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.3 }}
+          transition={{ duration: 1, delay: 0.3 }}
           style={{ transformOrigin: 'left' }}
         />
 
         {/* Stats row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#E8E0D4]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#DDD5C8]">
           {[
             { val: t.stat1, label: t.stat1l },
             { val: t.stat2, label: t.stat2l },
@@ -75,14 +75,15 @@ export default function ShiftSection() {
           ].map((s, i) => (
             <motion.div
               key={i}
-              className="bg-[#FAF8F5] px-8 py-10"
-              initial={{ opacity: 0, y: 16 }}
+              className="bg-[#FAF8F5] px-8 py-12 group"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
+              transition={{ duration: 0.9, delay: i * 0.12 }}
             >
-              <p className="font-serif text-4xl sm:text-5xl text-[#1C1A17] mb-3">{s.val}</p>
-              <p className="text-[#8B6F5E] text-xs leading-relaxed">{s.label}</p>
+              <p className="font-serif text-5xl sm:text-6xl text-[#1C1A17] mb-3 tracking-tight">{s.val}</p>
+              <div className="w-6 h-px bg-[#C4A882]/40 mb-3" />
+              <p className="text-[#6B5748] text-xs leading-relaxed">{s.label}</p>
             </motion.div>
           ))}
         </div>

@@ -30,61 +30,66 @@ export default function ProblemSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="relative overflow-hidden bg-[#1C1A17]" style={{ minHeight: '85vh' }}>
+    <section className="relative overflow-hidden bg-[#1C1A17]" style={{ minHeight: '90vh' }}>
       <motion.img
         src={IMG}
         alt="Closet with too many clothes — decision fatigue"
         className="absolute inset-0 w-full h-full object-cover object-center"
         loading="eager"
         decoding="async"
-        initial={{ scale: 1.08 }}
+        initial={{ scale: 1.06 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 3, ease: 'easeOut' }}
+        transition={{ duration: 3.5, ease: 'easeOut' }}
       />
       {/* Multi-layer gradients for depth */}
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to top, rgba(10,8,5,0.96) 0%, rgba(10,8,5,0.5) 45%, rgba(10,8,5,0.08) 100%)'
+        background: 'linear-gradient(to top, rgba(5,4,2,0.98) 0%, rgba(5,4,2,0.65) 40%, rgba(5,4,2,0.12) 100%)'
       }} />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(10,8,5,0.6) 0%, transparent 60%)'
+        background: 'linear-gradient(to right, rgba(5,4,2,0.75) 0%, transparent 55%)'
+      }} />
+      {/* Warm ambient glow bottom-left */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 60% 40% at 15% 85%, rgba(196,168,130,0.08) 0%, transparent 60%)'
       }} />
 
-      <div className="relative z-10 flex items-end min-h-[85vh] pb-20 sm:pb-32 px-8 sm:px-16 max-w-4xl">
+      <div className="relative z-10 flex items-end min-h-[90vh] pb-24 sm:pb-36 px-8 sm:px-16 max-w-4xl">
         <div>
-          <motion.p
-            className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-6"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+          <motion.div
+            className="flex items-center gap-3 mb-7"
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.2 }}
+            transition={{ duration: 0.9, delay: 0.1 }}
           >
-            {t.label}
-          </motion.p>
+            <div className="w-5 h-px bg-[#C4A882]/50" />
+            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/65">{t.label}</p>
+          </motion.div>
           <motion.p
-            className="font-serif text-[2.6rem] sm:text-6xl lg:text-7xl text-white leading-[1.06] mb-2"
-            initial={{ opacity: 0, y: 24 }}
+            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white leading-[1.04] mb-2"
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
           >
             {t.line1}
           </motion.p>
           <motion.p
-            className="font-serif text-[2.6rem] sm:text-6xl lg:text-7xl text-white/50 italic leading-[1.06] mb-8"
-            initial={{ opacity: 0, y: 24 }}
+            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white/40 italic leading-[1.04] mb-10"
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
           >
             {t.line2}
           </motion.p>
           <motion.p
-            className="text-white/65 text-sm sm:text-base max-w-xs leading-relaxed"
+            className="text-white/70 text-[15px] sm:text-base max-w-xs leading-relaxed"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.7 }}
+            transition={{ duration: 1, delay: 0.65 }}
           >
             {t.body}
           </motion.p>

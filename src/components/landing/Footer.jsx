@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0E0D0B] py-16 px-6 sm:px-10" role="contentinfo">
+    <footer className="bg-[#080706] border-t border-white/5 py-20 px-6 sm:px-10" role="contentinfo">
       <div className="max-w-6xl mx-auto">
 
         {/* Top row */}
@@ -45,12 +45,12 @@ export default function Footer() {
         </div>
 
         {/* Gold rule */}
-        <div className="w-full h-px bg-white/6 mb-8" />
+        <div className="w-full h-px bg-gradient-to-r from-[#C4A882]/20 via-white/8 to-transparent mb-10" />
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p className="text-white/20 text-[11px] tracking-wide">© 2026 AgentTefi. All rights reserved.</p>
-          <p className="text-white/15 text-[10px] tracking-wide">Built with care by Diego Quintero & Stephanie Saade</p>
+          <p className="text-white/25 text-[11px] tracking-wide">© 2026 AgentTefi. All rights reserved.</p>
+          <p className="text-white/18 text-[10px] tracking-[0.08em]">Built with care by Diego Quintero & Stephanie Saade</p>
         </div>
 
       </div>
