@@ -64,7 +64,7 @@ export default function CommunitySection() {
   const t = headings[lang] ?? headings.en;
 
   return (
-    <section className="py-24 sm:py-40 bg-[#F2EDE3] overflow-hidden relative">
+    <section className="py-24 sm:py-40 bg-[#0C0A08] overflow-hidden relative">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/25 to-transparent" />
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
 
@@ -76,9 +76,9 @@ export default function CommunitySection() {
           viewport={{ once: true }}
           transition={{ duration: 1.2 }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882] mb-5">{t.label}</p>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#1C1A17] leading-[1.04]">
-            {t.h}<br /><span className="italic text-[#7A5E4E]">{t.hi}</span>
+          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-5">{t.label}</p>
+          <h2 className="font-serif text-4xl sm:text-5xl text-white leading-[1.04]">
+            {t.h}<br /><span className="italic text-white/30">{t.hi}</span>
           </h2>
         </motion.div>
 

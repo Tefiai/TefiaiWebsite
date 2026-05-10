@@ -8,20 +8,20 @@ const copy = {
   en: {
     label: 'The Product',
     heading: 'It already knows\nwhat works for you.',
-    sub: 'Your AI stylist learns your body, your schedule, your aesthetic — and makes getting dressed feel effortless.',
-    features: ['Color & body analysis', 'Calendar-aware outfit picks', 'Virtual try-on', 'Smart wardrobe gaps'],
+    sub: 'Your AI stylist learns your body, your schedule, your aesthetic — and makes getting dressed feel effortless. From your closet, to travel, to events, to everyday confidence.',
+    features: ['Color & body analysis', 'Calendar-aware outfit picks', 'Virtual try-on', 'Smart wardrobe gap detection', 'Trip & event planning'],
   },
   es: {
     label: 'El Producto',
     heading: 'Ya sabe\nlo que te funciona.',
-    sub: 'Tu estilista de IA aprende tu cuerpo, tu agenda y tu estética — y hace que vestirte sea sin esfuerzo.',
-    features: ['Análisis de color y cuerpo', 'Outfits según tu agenda', 'Prueba virtual', 'Vacíos inteligentes del clóset'],
+    sub: 'Tu estilista de IA aprende tu cuerpo, tu agenda y tu estética — y hace que vestirte sea sin esfuerzo. De tu clóset al viaje, al evento, a la confianza de cada día.',
+    features: ['Análisis de color y cuerpo', 'Outfits según tu agenda', 'Prueba virtual', 'Detección de vacíos en el clóset', 'Planificación de viajes y eventos'],
   },
   pt: {
     label: 'O Produto',
     heading: 'Já sabe\no que funciona para você.',
-    sub: 'Seu estilista de IA aprende seu corpo, sua agenda e sua estética — e torna se vestir algo sem esforço.',
-    features: ['Análise de cor e corpo', 'Looks conforme sua agenda', 'Experimentação virtual', 'Lacunas inteligentes'],
+    sub: 'Seu estilista de IA aprende seu corpo, sua agenda e sua estética — e torna se vestir algo sem esforço. Do seu guarda-roupa à viagem, ao evento, à confiança do dia a dia.',
+    features: ['Análise de cor e corpo', 'Looks conforme sua agenda', 'Experimentação virtual', 'Detecção de lacunas no armário', 'Planejamento de viagens e eventos'],
   },
 };
 
@@ -70,7 +70,7 @@ export default function ProductGlimpse() {
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.08] whitespace-pre-line mb-8">
               {t.heading}
             </h2>
-            <p className="text-white/40 text-sm sm:text-base leading-relaxed mb-10">{t.sub}</p>
+            <p className="text-white/55 text-sm sm:text-[15px] leading-[1.8] mb-10">{t.sub}</p>
 
             {/* Feature list */}
             <div className="space-y-3">
@@ -84,7 +84,7 @@ export default function ProductGlimpse() {
                   transition={{ duration: 0.6, delay: 0.4 + i * 0.08 }}
                 >
                   <span className="w-1 h-1 rounded-full bg-[#C4A882] flex-shrink-0" />
-                  <span className="text-white/50 text-xs tracking-wide">{f}</span>
+                  <span className="text-white/65 text-xs tracking-wide">{f}</span>
                 </motion.div>
               ))}
             </div>

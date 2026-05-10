@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
-import { Download, Users, TrendingUp, Calendar, Lock } from 'lucide-react';
+import { Download, Users, TrendingUp, Calendar, Lock, Search, X } from 'lucide-react';
 
 const ADMIN_PASSWORD = 'agenttefi2026';
 
@@ -11,6 +11,7 @@ export default function Admin() {
   const [pwError, setPwError] = useState(false);
   const [signups, setSignups] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState('');
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -28,11 +29,25 @@ export default function Admin() {
 
   const today = new Date().toDateString();
   const todayCount = signups.filter(s => new Date(s.created_date).toDateString() === today).length;
+  const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+  const weekCount = signups.filter(s => new Date(s.created_date) >= weekAgo).length;
 
   const challengeCounts = signups.reduce((acc, s) => {
     if (s.wardrobe_challenge) acc[s.wardrobe_challenge] = (acc[s.wardrobe_challenge] || 0) + 1;
     return acc;
   }, {});
+
+  const filtered = useMemo(() => {
+    if (!search.trim()) return signups;
+    const q = search.toLowerCase();
+    return signups.filter(s =>
+      (s.full_name || s.first_name || '').toLowerCase().includes(q) ||
+      (s.email || '').toLowerCase().includes(q) ||
+      (s.referral_source || '').toLowerCase().includes(q) ||
+      (s.signup_section || '').toLowerCase().includes(q) ||
+      (s.wardrobe_challenge || '').toLowerCase().includes(q)
+    );
+  }, [signups, search]);
 
   const exportCSV = () => {
     const headers = ['Name', 'Email', 'Challenge', 'Referral', 'Section', 'Date'];
@@ -114,7 +129,7 @@ export default function Admin() {
           {[
             { icon: Users, label: 'Total Waitlist', value: loading ? '—' : signups.length.toLocaleString(), color: '#C4A882' },
             { icon: Calendar, label: 'Today', value: loading ? '—' : todayCount.toLocaleString(), color: '#8B6F5E' },
-            { icon: TrendingUp, label: 'With Challenge', value: loading ? '—' : Object.values(challengeCounts).reduce((a, b) => a + b, 0).toLocaleString(), color: '#A8874A' },
+            { icon: TrendingUp, label: 'This Week', value: loading ? '—' : weekCount.toLocaleString(), color: '#A8874A' },
             { icon: TrendingUp, label: 'With Referral', value: loading ? '—' : signups.filter(s => s.referral_source).length.toLocaleString(), color: '#7A5030' },
           ].map((stat, i) => (
             <div key={i} className="bg-white border border-[#E8E0D4] px-6 py-5" style={{ borderRadius: '3px' }}>
@@ -142,15 +157,36 @@ export default function Admin() {
 
         {/* Table */}
         <div className="bg-white border border-[#E8E0D4] overflow-hidden" style={{ borderRadius: '3px' }}>
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E0D4]">
-            <p className="text-[9px] tracking-[0.4em] uppercase text-[#8B6F5E]">All Signups</p>
-            <button
-              onClick={exportCSV}
-              className="flex items-center gap-2 text-[10px] tracking-[0.15em] uppercase text-[#C4A882] hover:text-[#7A5030] transition-colors"
-            >
-              <Download size={13} />
-              Export CSV
-            </button>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-b border-[#E8E0D4]">
+            <div className="flex items-center gap-3">
+              <p className="text-[9px] tracking-[0.4em] uppercase text-[#8B6F5E]">All Signups</p>
+              {search && <span className="text-[9px] text-[#C4A882]">({filtered.length} results)</span>}
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8B6F5E]" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  placeholder="Search name, email..."
+                  className="pl-8 pr-8 py-2 text-xs border border-[#E8E0D4] focus:outline-none focus:border-[#C4A882]/50 w-48 text-[#1C1A17]"
+                  style={{ borderRadius: '2px' }}
+                />
+                {search && (
+                  <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2">
+                    <X size={11} className="text-[#8B6F5E]" />
+                  </button>
+                )}
+              </div>
+              <button
+                onClick={exportCSV}
+                className="flex items-center gap-2 text-[10px] tracking-[0.15em] uppercase text-[#C4A882] hover:text-[#7A5030] transition-colors whitespace-nowrap"
+              >
+                <Download size={13} />
+                Export CSV
+              </button>
+            </div>
           </div>
 
           {loading ? (
@@ -159,6 +195,8 @@ export default function Admin() {
             </div>
           ) : signups.length === 0 ? (
             <p className="text-center text-[#8B6F5E] py-16 text-sm">No signups yet.</p>
+          ) : filtered.length === 0 ? (
+            <p className="text-center text-[#8B6F5E] py-16 text-sm">No results for "{search}".</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -170,9 +208,9 @@ export default function Admin() {
                   </tr>
                 </thead>
                 <tbody>
-                  {signups.map((s, i) => (
+                  {filtered.map((s, i) => (
                     <tr key={s.id} className="border-b border-[#F5F0E8] hover:bg-[#FAF8F5] transition-colors">
-                      <td className="px-5 py-3.5 text-[#8B6F5E] text-xs">{signups.length - i}</td>
+                      <td className="px-5 py-3.5 text-[#8B6F5E] text-xs">{filtered.length - i}</td>
                       <td className="px-5 py-3.5 text-[#1C1A17] font-medium whitespace-nowrap">{s.full_name || s.first_name || '—'}</td>
                       <td className="px-5 py-3.5 text-[#8B6F5E]">{s.email}</td>
                       <td className="px-5 py-3.5 text-[#8B6F5E] text-xs whitespace-nowrap">{s.wardrobe_challenge || '—'}</td>

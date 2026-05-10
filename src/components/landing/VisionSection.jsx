@@ -6,18 +6,20 @@ const copy = {
   en: {
     label: 'The Vision',
     dim: 'You have a closet full of clothes.\nSo why does getting dressed still feel impossible?',
-    bright: 'AgentTefi is the AI styling intelligence that understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
+    bright: 'AgentTefi is the AI styling intelligence built to help people look better, feel better, and make smarter fashion decisions every day. It understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
     lines: [
       'From work mornings to dinner nights.',
       'From airports to weekends away.',
       'From confidence boosts to last-minute plans.',
     ],
     sub: 'Because personal style shouldn\'t be stressful.\nIt should make you feel like your best self, everywhere life takes you.',
+    tag: 'Style intelligence that moves with you.',
   },
   es: {
     label: 'La Visión',
     dim: 'Tienes el clóset lleno de ropa.\n¿Por qué vestirte sigue sintiéndose imposible?',
-    bright: 'AgentTefi es la inteligencia de estilo que entiende tu guardarropa, tu estilo de vida, tu cuerpo, tu agenda — y la versión de ti que quieres mostrar al mundo.',
+    bright: 'AgentTefi es la inteligencia de estilo creada para ayudar a las personas a verse mejor, sentirse mejor y tomar decisiones de moda más inteligentes cada día.',
+    tag: 'Inteligencia de estilo que se mueve contigo.',
     lines: [
       'Del trabajo a la cena.',
       'Del aeropuerto al fin de semana.',
@@ -28,7 +30,8 @@ const copy = {
   pt: {
     label: 'A Visão',
     dim: 'Você tem um guarda-roupa cheio de roupas.\nEntão por que se vestir ainda parece impossível?',
-    bright: 'AgentTefi é a inteligência de estilo que entende seu guarda-roupa, seu estilo de vida, seu corpo, sua agenda — e a versão de você que quer mostrar ao mundo.',
+    bright: 'AgentTefi é a inteligência de estilo criada para ajudar pessoas a se vestir melhor, se sentir melhor e tomar decisões de moda mais inteligentes todos os dias.',
+    tag: 'Inteligência de estilo que acompanha você.',
     lines: [
       'Das manhãs de trabalho às noites de jantar.',
       'Dos aeroportos aos finais de semana.',
@@ -112,9 +115,12 @@ export default function VisionSection() {
             style={{ transformOrigin: 'left' }}
           />
 
-          <p className="text-white/52 text-sm sm:text-[15px] leading-[1.85] max-w-sm italic font-light whitespace-pre-line">
+          <p className="text-white/52 text-sm sm:text-[15px] leading-[1.85] max-w-sm italic font-light whitespace-pre-line mb-8">
             {t.sub}
           </p>
+          {t.tag && (
+            <p className="text-[9px] tracking-[0.45em] uppercase text-[#C4A882]/50">{t.tag}</p>
+          )}
         </motion.div>
       </div>
     </section>
