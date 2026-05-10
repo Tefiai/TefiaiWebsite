@@ -80,7 +80,7 @@ const copy = {
   },
 };
 
-const UI_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/876748891_generated_image.png';
+const UI_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/2006227e4_image_scanner_ui.png';
 const MORNING_IMAGE = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/c6b18d320_image_b3_04.png';
 
 export default function Vision() {
