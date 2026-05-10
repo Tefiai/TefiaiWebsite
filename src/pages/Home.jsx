@@ -8,7 +8,6 @@ import ProductGlimpse from '../components/landing/ProductGlimpse';
 import FeaturesSection from '../components/landing/FeaturesSection';
 import MarketplaceSection from '../components/landing/MarketplaceSection';
 import CommunitySection from '../components/landing/CommunitySection';
-import VisionSection from '../components/landing/VisionSection';
 import FinalCTA from '../components/landing/FinalCTA';
 import Footer from '../components/landing/Footer';
 
@@ -36,9 +35,7 @@ export default function Home() {
         <MarketplaceSection />
         {/* 7 — Community: 6 people */}
         <CommunitySection />
-        {/* 8 — Vision */}
-        <VisionSection />
-        {/* 9 — Final CTA */}
+        {/* 8 — Final CTA */}
         <FinalCTA />
       </main>
       <Footer />
