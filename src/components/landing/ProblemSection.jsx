@@ -67,7 +67,7 @@ export default function ProblemSection() {
             <p className="text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.55em] uppercase text-[#C4A882]/65">{t.label}</p>
           </motion.div>
           <motion.p
-            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white leading-[1.02] mb-2"
+            className="font-serif text-[2.4rem] sm:text-5xl lg:text-6xl text-white leading-[1.02] mb-2"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -76,7 +76,7 @@ export default function ProblemSection() {
             {t.line1}
           </motion.p>
           <motion.p
-            className="font-serif text-[2.8rem] sm:text-6xl lg:text-7xl text-white/30 italic leading-[1.02] mb-10"
+            className="font-serif text-[2.4rem] sm:text-5xl lg:text-6xl text-white/30 italic leading-[1.02] mb-10"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
