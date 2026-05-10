@@ -11,7 +11,8 @@ export default function Navbar() {
   const location = useLocation();
 
   const darkHeroPages = ['/', '/experience', '/how-it-works', '/community'];
-  const isDark = darkHeroPages.includes(location.pathname) && !scrolled;
+  const isDarkPage = darkHeroPages.includes(location.pathname);
+  const isDark = isDarkPage; // always white text on dark pages, regardless of scroll
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -30,7 +31,9 @@ export default function Navbar() {
   const textColor = isDark ? 'text-white hover:text-[#C4A882]' : 'text-[#2C2420]/60 hover:text-[#2C2420]';
   const logoColor = isDark ? 'text-white' : 'text-[#2C2420]';
   const bgClass = scrolled
-    ? 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm'
+    ? isDarkPage
+      ? 'bg-black/80 backdrop-blur-md'
+      : 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm'
     : isDark
       ? 'bg-gradient-to-b from-black/80 via-black/50 to-transparent'
       : 'bg-transparent';
