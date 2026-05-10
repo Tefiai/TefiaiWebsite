@@ -25,6 +25,7 @@ export default function Navbar() {
   const navLinks = [
     { href: '/', en: 'Home', es: 'Inicio', pt: 'Início' },
     { href: '/experience', en: 'Experience', es: 'Experiencia', pt: 'Experiência' },
+    { href: '/vision', en: 'Vision', es: 'Visión', pt: 'Visão' },
     { href: '/how-it-works', en: 'How It Works', es: 'Cómo Funciona', pt: 'Como Funciona' },
     { href: '/community', en: 'Community', es: 'Comunidad', pt: 'Comunidade' },
   ];

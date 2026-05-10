@@ -12,6 +12,7 @@ import HowItWorks from './pages/HowItWorks.jsx';
 import Community from './pages/Community.jsx';
 import EarlyAccess from './pages/EarlyAccess.jsx';
 import Admin from './pages/Admin.jsx';
+import Vision from './pages/Vision.jsx';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -41,6 +42,7 @@ const AuthenticatedApp = () => {
       <Route path="/community" element={<Community />} />
       <Route path="/early-access" element={<EarlyAccess />} />
       <Route path="/admin" element={<Admin />} />
+      <Route path="/vision" element={<Vision />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
