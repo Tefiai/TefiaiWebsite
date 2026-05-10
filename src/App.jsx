@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { LanguageProvider } from '@/lib/LanguageContext';
+import ScrollToTop from '@/components/ScrollToTop';
 import Home from './pages/Home.jsx';
 import Experience from './pages/Experience.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
@@ -54,6 +55,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <LanguageProvider>
           <Router>
+            <ScrollToTop />
             <AuthenticatedApp />
           </Router>
           <Toaster />
