@@ -4,14 +4,14 @@ import { useLang } from '@/lib/LanguageContext';
 
 const moments = [
   {
-    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fe6e1f46e_generated_image.png',
+    img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/1f699ebda_image_b2_03.png',
     en: 'Some mornings, you have no time.',
     es: 'Hay mañanas en que no tienes tiempo.',
     pt: 'Algumas manhãs, você não tem tempo.',
     label_en: 'The Morning Rush',
     label_es: 'La Prisa Matutina',
     label_pt: 'A Pressa Matinal',
-    pos: 'object-top',
+    pos: 'object-center',
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/d118586d7_image_07_street_fashion.png',
