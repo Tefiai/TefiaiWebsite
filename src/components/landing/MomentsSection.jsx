@@ -11,14 +11,14 @@ const moments = [
     label_en: 'The Morning Rush',
     label_es: 'La Prisa Matutina',
     label_pt: 'A Pressa Matinal',
-    pos: 'object-center',
+    pos: 'object-top',
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
     en: 'Some days, nothing works.',
     es: 'Hay días en que nada funciona.',
     pt: 'Alguns dias, nada funciona.',
-    label_en: 'Closet Decision',
+    label_en: 'The Decision',
     label_es: 'La Decisión',
     label_pt: 'A Decisão',
     pos: 'object-center',
@@ -28,9 +28,9 @@ const moments = [
     en: 'Some trips, you overpack.',
     es: 'En algunos viajes, llevas demasiado.',
     pt: 'Em algumas viagens, você leva demais.',
-    label_en: 'Packing Stress',
+    label_en: 'The Suitcase',
     label_es: 'El Equipaje',
-    label_pt: 'O Bagagismo',
+    label_pt: 'A Mala',
     pos: 'object-center',
   },
 ];
@@ -44,42 +44,59 @@ export default function MomentsSection() {
         const caption = lang === 'es' ? m.es : lang === 'pt' ? m.pt : m.en;
         const label = lang === 'es' ? m.label_es : lang === 'pt' ? m.label_pt : m.label_en;
         return (
-          <div key={i} className="relative overflow-hidden" style={{ height: '75vh' }}>
+          <div key={i} className="relative overflow-hidden" style={{ height: '88vh' }}>
             <motion.img
               src={m.img}
               alt={m.en}
               className={`absolute inset-0 w-full h-full object-cover ${m.pos}`}
               loading="eager"
               decoding="async"
-              initial={{ scale: 1.05 }}
+              initial={{ scale: 1.06 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 2.4, ease: 'easeOut' }}
+              transition={{ duration: 3, ease: 'easeOut' }}
             />
+
+            {/* Rich layered gradients */}
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to top, rgba(10,8,5,0.85) 0%, rgba(10,8,5,0.2) 55%, rgba(10,8,5,0.04) 100%)'
+              background: 'linear-gradient(to top, rgba(5,4,2,0.96) 0%, rgba(5,4,2,0.55) 35%, rgba(5,4,2,0.08) 70%, transparent 100%)'
+            }} />
+            <div className="absolute inset-0" style={{
+              background: 'linear-gradient(to right, rgba(5,4,2,0.7) 0%, transparent 55%)'
             }} />
 
-            <div className="absolute bottom-10 sm:bottom-16 left-8 sm:left-16 max-w-xl">
-              <motion.p
-                className="text-[8px] tracking-[0.5em] uppercase text-[#C4A882]/55 mb-4"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+            {/* Section number — vertical rule */}
+            <div className="absolute top-10 right-8 sm:right-14 flex flex-col items-center gap-3">
+              <span className="text-[8px] tracking-[0.4em] uppercase text-white/15">{String(i + 1).padStart(2, '0')}</span>
+              <div className="w-px bg-white/10" style={{ height: '60px' }} />
+            </div>
+
+            {/* Text content */}
+            <div className="absolute bottom-12 sm:bottom-20 left-8 sm:left-16 max-w-2xl">
+              <motion.div
+                className="flex items-center gap-3 mb-5"
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.2 }}
+                transition={{ duration: 0.9, delay: 0.15 }}
               >
-                {String(i + 1).padStart(2, '0')} — {label}
-              </motion.p>
+                <div className="w-5 h-px bg-[#C4A882]/50" />
+                <p className="text-[8px] tracking-[0.5em] uppercase text-[#C4A882]/55">{label}</p>
+              </motion.div>
+
               <motion.p
-                className="font-serif text-3xl sm:text-5xl text-white leading-[1.1]"
-                initial={{ opacity: 0, y: 20 }}
+                className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white leading-[1.06]"
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
               >
                 {caption}
               </motion.p>
             </div>
+
+            {/* Bottom edge blend */}
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#1C1A17]" />
           </div>
         );
       })}

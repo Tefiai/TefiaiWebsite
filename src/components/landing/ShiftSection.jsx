@@ -56,6 +56,16 @@ export default function ShiftSection() {
           </motion.p>
         </div>
 
+        {/* Gold rule */}
+        <motion.div
+          className="w-10 h-px bg-[#C4A882]/40 mb-16"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.3 }}
+          style={{ transformOrigin: 'left' }}
+        />
+
         {/* Stats row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#E8E0D4]">
           {[

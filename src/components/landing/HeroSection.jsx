@@ -308,8 +308,23 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
+      {/* Scroll indicator */}
+      <motion.div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 2.2 }}
+      >
+        <motion.div
+          className="w-px bg-gradient-to-b from-transparent via-white/30 to-transparent"
+          style={{ height: '48px' }}
+          animate={{ scaleY: [0.4, 1, 0.4], opacity: [0.3, 0.7, 0.3] }}
+          transition={{ duration: 2.5, ease: 'easeInOut', repeat: Infinity }}
+        />
+      </motion.div>
+
       {/* Fade to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
     </section>
   );
 }

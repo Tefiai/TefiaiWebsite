@@ -9,6 +9,7 @@ const people = [
     quote_en: '"Mornings should be simple."',
     quote_es: '"Las mañanas deberían ser simples."',
     quote_pt: '"Manhãs deveriam ser simples."',
+    tall: true,
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a4e75ca46_b5_08_couple_styling.jpg',
@@ -16,6 +17,7 @@ const people = [
     quote_en: '"Effortlessly put-together."',
     quote_es: '"Impecables sin esfuerzo."',
     quote_pt: '"Impecáveis sem esforço."',
+    tall: false,
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/781378af3_b5_05_closet_full_nothing_wear.jpg',
@@ -23,6 +25,7 @@ const people = [
     quote_en: '"Full closet. Empty confidence."',
     quote_es: '"Clóset lleno. Confianza vacía."',
     quote_pt: '"Guarda-roupa cheio. Confiança vazia."',
+    tall: false,
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/e943a6fdc_b6_09_sitting_floor_overwhelmed.jpg',
@@ -30,6 +33,7 @@ const people = [
     quote_en: '"Clothes everywhere. Nothing works."',
     quote_es: '"Ropa por todos lados. Nada sirve."',
     quote_pt: '"Roupas em todo lugar. Nada funciona."',
+    tall: true,
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/ecac58e15_b4_02_wrong_colors_wearing.jpg',
@@ -37,6 +41,7 @@ const people = [
     quote_en: '"I have everything. And nothing."',
     quote_es: '"Tengo todo. Y nada."',
     quote_pt: '"Tenho tudo. E nada."',
+    tall: false,
   },
   {
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/26e8d18a9_trends_01_quiet_luxury.jpg',
@@ -44,6 +49,7 @@ const people = [
     quote_en: '"Less, but perfect."',
     quote_es: '"Menos, pero perfecto."',
     quote_pt: '"Menos, mas perfeito."',
+    tall: false,
   },
 ];
 
@@ -58,10 +64,12 @@ export default function CommunitySection() {
   const t = headings[lang] ?? headings.en;
 
   return (
-    <section className="py-24 sm:py-36 bg-[#F5F0E8] overflow-hidden">
+    <section className="py-24 sm:py-40 bg-[#F5F0E8] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
+
+        {/* Header */}
         <motion.div
-          className="mb-12 sm:mb-16"
+          className="mb-14 sm:mb-20"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -73,7 +81,8 @@ export default function CommunitySection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+        {/* Mosaic grid — alternating heights */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 items-end">
           {people.map((p, i) => {
             const role = lang === 'es' ? p.role_es : lang === 'pt' ? p.role_pt : p.role_en;
             const quote = lang === 'es' ? p.quote_es : lang === 'pt' ? p.quote_pt : p.quote_en;
@@ -82,29 +91,41 @@ export default function CommunitySection() {
                 key={i}
                 className="group relative overflow-hidden cursor-default"
                 style={{ borderRadius: '3px' }}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-20px' }}
-                transition={{ duration: 1, delay: i * 0.07 }}
+                transition={{ duration: 1.1, delay: i * 0.07 }}
               >
-                <div className="aspect-[2/3] overflow-hidden">
+                <div className={`overflow-hidden ${p.tall ? 'aspect-[2/3.4]' : 'aspect-[2/2.6]'}`}>
                   <motion.img
                     src={p.img}
                     alt={role}
                     className="w-full h-full object-cover object-center"
-                    whileHover={{ scale: 1.04 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 1, ease: 'easeOut' }}
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
+
+                {/* Gradient overlay */}
+                <div className="absolute inset-0" style={{
+                  background: 'linear-gradient(to top, rgba(5,4,2,0.95) 0%, rgba(5,4,2,0.3) 45%, transparent 75%)'
+                }} />
+
+                {/* Hover shimmer */}
+                <motion.div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  style={{ background: 'linear-gradient(135deg, rgba(196,168,130,0.08) 0%, transparent 60%)' }}
+                />
+
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
-                  <p className="text-[#C4A882] text-[7px] tracking-[0.28em] uppercase mb-1.5">{role}</p>
+                  <p className="text-[#C4A882] text-[7px] tracking-[0.3em] uppercase mb-1.5">{role}</p>
                   <p className="font-serif text-[10px] sm:text-xs text-white leading-snug italic">{quote}</p>
                 </div>
               </motion.div>
             );
           })}
         </div>
+
       </div>
     </section>
   );

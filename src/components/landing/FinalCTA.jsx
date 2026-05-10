@@ -134,7 +134,10 @@ export default function FinalCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60 mb-7">{t.label}</p>
+          <div className="flex items-center gap-3 mb-7">
+            <div className="w-6 h-px bg-[#C4A882]/40" />
+            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60">{t.label}</p>
+          </div>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06] mb-4">
             {t.line1}<br />
             <span className="italic text-white/35">{t.line2}</span>
