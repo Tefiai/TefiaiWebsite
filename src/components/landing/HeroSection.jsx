@@ -240,7 +240,7 @@ export default function HeroSection() {
           transition={{ duration: 0.9, delay: 0.3 }}
         >
           <div className="w-5 h-px bg-[#C4A882]/70" />
-          <p className="text-[10px] sm:text-[11px] tracking-[0.4em] uppercase text-[#C4A882]">{t.label}</p>
+          <p className="text-[13px] sm:text-[14px] tracking-[0.3em] uppercase text-[#C4A882] font-medium">{t.label}</p>
         </motion.div>
 
         <h1 className="font-serif text-[2.4rem] sm:text-[3.8rem] lg:text-[5rem] leading-[1.04] text-white mb-3">
