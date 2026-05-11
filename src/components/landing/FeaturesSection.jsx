@@ -120,7 +120,7 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
-          <p className="text-[9px] sm:text-[10px] md:text-[11px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-6">
+          <p className="text-[10px] sm:text-[11px] md:text-[12px] tracking-[0.4em] uppercase text-[#C4A882] mb-6">
             {labels[lang] ?? labels.en}
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06]">

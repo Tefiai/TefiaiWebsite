@@ -234,13 +234,13 @@ export default function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-28 sm:pt-24">
 
         <motion.div
-          className="flex items-center gap-3 mb-6"
+          className="flex items-center gap-2 mb-6"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
         >
-          <div className="w-5 h-px bg-[#C4A882]/50" />
-          <p className="text-[9px] tracking-[0.5em] uppercase text-[#C4A882]/70">{t.label}</p>
+          <div className="w-5 h-px bg-[#C4A882]/70" />
+          <p className="text-[10px] sm:text-[11px] tracking-[0.4em] uppercase text-[#C4A882]">{t.label}</p>
         </motion.div>
 
         <h1 className="font-serif text-[2.4rem] sm:text-[3.8rem] lg:text-[5rem] leading-[1.04] text-white mb-3">
@@ -278,7 +278,7 @@ export default function HeroSection() {
         </motion.p>
 
         <motion.p
-          className="text-[#C4A882]/70 text-[11px] tracking-[0.12em] mb-8 font-light"
+          className="text-[#C4A882]/90 text-[12px] sm:text-[13px] tracking-[0.12em] mb-8 font-light"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.3 }}
