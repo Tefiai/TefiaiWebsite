@@ -234,7 +234,7 @@ export default function HeroSection() {
       <div className="relative z-10 flex-1 flex flex-col justify-end pb-16 sm:pb-24 px-6 sm:px-12 max-w-4xl pt-28 sm:pt-24">
 
         <motion.div
-          className="flex items-center gap-2 mb-6"
+          className="flex items-center gap-2 mb-6 mt-8"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
