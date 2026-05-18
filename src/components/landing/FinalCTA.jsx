@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { CheckCircle2, Lock } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
+import { buildSignupPayload } from '@/lib/signupUtils';
 
 const FINAL_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/a20170785_49ad9554-a54e-4bcc-b703-4e7490b96d14.png';
 
@@ -103,7 +104,7 @@ export default function FinalCTA() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await base44.entities.WaitlistSignup.create({ ...form, signup_section: 'final_cta' });
+    await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'final_cta'));
     setCount(c => c + 1);
     setJoined(true);
     setLoading(false);

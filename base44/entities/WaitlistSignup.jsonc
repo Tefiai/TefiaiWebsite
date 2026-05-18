@@ -6,6 +6,10 @@
       "type": "string",
       "description": "First name of the person signing up"
     },
+    "full_name": {
+      "type": "string",
+      "description": "Full name"
+    },
     "email": {
       "type": "string",
       "format": "email",
@@ -26,13 +30,105 @@
       "type": "string",
       "description": "How they found AgentTefi"
     },
+    "referral_code": {
+      "type": "string",
+      "description": "Unique referral code assigned to this user"
+    },
+    "referred_by": {
+      "type": "string",
+      "description": "Referral code of the person who invited them"
+    },
+    "referral_count": {
+      "type": "number",
+      "description": "How many people this user has referred"
+    },
     "signup_section": {
       "type": "string",
       "enum": [
         "hero",
-        "final_cta"
+        "final_cta",
+        "early_access",
+        "other"
       ],
       "description": "Which section they signed up from"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "es",
+        "pt"
+      ],
+      "description": "Language selected at signup"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country of the user"
+    },
+    "city": {
+      "type": "string",
+      "description": "City of the user"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ],
+      "description": "Device used at signup"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Source page or campaign UTM"
+    },
+    "utm_source": {
+      "type": "string",
+      "description": "UTM source parameter"
+    },
+    "utm_medium": {
+      "type": "string",
+      "description": "UTM medium parameter"
+    },
+    "utm_campaign": {
+      "type": "string",
+      "description": "UTM campaign parameter"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "vip",
+        "influencer",
+        "investor",
+        "tester",
+        "deleted"
+      ],
+      "default": "new",
+      "description": "Admin-assigned status"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal admin notes about this user"
+    },
+    "tags": {
+      "type": "string",
+      "description": "Comma-separated admin tags"
+    },
+    "reward_tier": {
+      "type": "string",
+      "enum": [
+        "none",
+        "1_month",
+        "3_months",
+        "6_months",
+        "lifetime_50",
+        "lifetime_free"
+      ],
+      "default": "none",
+      "description": "Referral reward tier unlocked"
     }
   },
   "required": [

@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { base44 } from '@/api/base44Client';
 import { Lock, CheckCircle2 } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
+import { buildSignupPayload } from '@/lib/signupUtils';
 
 // 9 unique hero backgrounds — cinematic rotation (none repeat anywhere else on the page)
 const HERO_IMGS = [
@@ -162,7 +163,7 @@ export default function HeroSection() {
     ev.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await base44.entities.WaitlistSignup.create({ ...form, signup_section: 'hero' });
+    await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'hero'));
     setCount(c => c + 1);
     setJoined(true);
     setLoading(false);
