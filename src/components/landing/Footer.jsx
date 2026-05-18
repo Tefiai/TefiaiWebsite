@@ -3,8 +3,11 @@ import { motion } from 'framer-motion';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#080706] border-t border-white/5 py-20 px-6 sm:px-10" role="contentinfo">
-      <div className="max-w-6xl mx-auto">
+    <footer className="bg-[#060504] border-t border-white/[0.06] py-20 px-6 sm:px-10 relative overflow-hidden" role="contentinfo">
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 60% 50% at 50% 100%, rgba(196,164,110,0.05) 0%, transparent 70%)'
+      }} />
+      <div className="max-w-6xl mx-auto relative z-10">
 
         {/* Top row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-10 mb-10">
@@ -49,8 +52,8 @@ export default function Footer() {
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p className="text-white/25 text-[11px] tracking-wide">© 2026 AgentTefi. All rights reserved.</p>
-          <p className="text-white/18 text-[10px] tracking-[0.08em]">Built with care by Diego Quintero & Stephanie Saade</p>
+          <p className="text-white/22 text-[11px] tracking-wide">© 2026 AgentTefi. All rights reserved.</p>
+          <p className="text-white/15 text-[10px] tracking-[0.1em]">Built with care by Diego Quintero & Stephanie Saade</p>
         </div>
 
       </div>

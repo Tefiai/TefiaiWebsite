@@ -59,10 +59,13 @@ export default function MomentsSection() {
 
             {/* Rich layered gradients */}
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.6) 32%, rgba(4,3,1,0.12) 65%, transparent 100%)'
+              background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.65) 30%, rgba(4,3,1,0.15) 62%, transparent 100%)'
             }} />
             <div className="absolute inset-0" style={{
-              background: 'linear-gradient(to right, rgba(4,3,1,0.78) 0%, rgba(4,3,1,0.1) 55%, transparent 80%)'
+              background: 'linear-gradient(to right, rgba(4,3,1,0.82) 0%, rgba(4,3,1,0.15) 50%, transparent 75%)'
+            }} />
+            <div className="absolute inset-0 pointer-events-none" style={{
+              background: 'radial-gradient(ellipse 45% 30% at 15% 90%, rgba(196,164,110,0.1) 0%, transparent 65%)'
             }} />
 
             {/* Section number — vertical rule */}

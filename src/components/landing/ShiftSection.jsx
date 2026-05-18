@@ -34,10 +34,14 @@ export default function ShiftSection() {
   const t = copy[lang] ?? copy.en;
 
   return (
-    <section className="bg-[#0E0C0A] py-32 sm:py-48 overflow-hidden relative">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
+    <section className="bg-[#0C0A08] py-32 sm:py-48 overflow-hidden relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/25 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 70% 50% at 50% 80%, rgba(196,164,110,0.08) 0%, transparent 70%)'
+        background: 'radial-gradient(ellipse 80% 55% at 50% 85%, rgba(196,164,110,0.07) 0%, transparent 70%)'
+      }} />
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 50% 40% at 10% 20%, rgba(196,164,110,0.04) 0%, transparent 60%)'
       }} />
       <div className="max-w-5xl mx-auto px-6 sm:px-12">
 
@@ -102,7 +106,7 @@ export default function ShiftSection() {
         </motion.div>
 
         {/* Stats row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/[0.06]">
           {[
             { val: t.stat1, label: t.stat1l },
             { val: t.stat2, label: t.stat2l },
@@ -110,15 +114,18 @@ export default function ShiftSection() {
           ].map((s, i) => (
             <motion.div
               key={i}
-              className="bg-[#0E0C0A] px-8 py-12"
-              initial={{ opacity: 0, y: 20 }}
+              className="bg-[#0C0A08] px-8 py-14 group relative overflow-hidden"
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: i * 0.12 }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: i * 0.14 }}
             >
-              <p className="font-serif text-5xl sm:text-6xl text-white mb-4 tracking-tight">{s.val}</p>
-              <div className="w-8 h-px bg-[#C4A882]/40 mb-4" />
-              <p className="text-white/60 text-[13px] leading-[1.7]">{s.label}</p>
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" style={{
+                background: 'radial-gradient(ellipse 80% 60% at 30% 80%, rgba(196,164,110,0.06) 0%, transparent 70%)'
+              }} />
+              <p className="font-serif text-5xl sm:text-6xl text-white mb-4 tracking-tight leading-none">{s.val}</p>
+              <div className="w-8 h-px bg-[#C4A882]/35 mb-4 transition-all duration-500 group-hover:w-16 group-hover:bg-[#C4A882]/60" />
+              <p className="text-white/55 text-[13px] leading-[1.75] max-w-[200px]">{s.label}</p>
             </motion.div>
           ))}
         </div>

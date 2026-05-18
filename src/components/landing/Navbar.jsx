@@ -34,10 +34,10 @@ export default function Navbar() {
   const logoColor = isDark ? 'text-white' : 'text-[#2C2420]';
   const bgClass = scrolled
     ? isDarkPage
-      ? 'bg-black/80 backdrop-blur-md'
-      : 'bg-[#FAF8F5]/96 backdrop-blur-sm shadow-sm'
+      ? 'bg-[#0A0806]/88 backdrop-blur-xl border-b border-white/5'
+      : 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)]'
     : isDark
-      ? 'bg-gradient-to-b from-black/80 via-black/50 to-transparent'
+      ? 'bg-gradient-to-b from-black/70 via-black/35 to-transparent'
       : 'bg-transparent';
 
   return (
@@ -119,15 +119,17 @@ export default function Navbar() {
         {/* Mobile menu */}
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="md:hidden bg-[#FAF8F5] border-t border-[#E8E0D4] px-6 py-6 flex flex-col gap-5"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className={`md:hidden border-t px-6 py-7 flex flex-col gap-5 ${isDarkPage ? 'bg-[#0C0A07]/95 backdrop-blur-xl border-white/8' : 'bg-[#FAF8F5] border-[#E8E0D4]'}`}
           >
             {navLinks.map(link => (
               <Link
                 key={link.href}
                 to={link.href}
-                className="text-[10px] tracking-[0.2em] uppercase text-[#2C2420]/60 font-medium"
+                className={`text-[10px] tracking-[0.22em] uppercase font-medium transition-colors duration-200 ${isDarkPage ? 'text-white/50 hover:text-white/90' : 'text-[#2C2420]/60 hover:text-[#2C2420]'}`}
               >
                 {lang === 'es' ? link.es : lang === 'pt' ? (link.pt ?? link.en) : link.en}
               </Link>

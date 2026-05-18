@@ -107,8 +107,12 @@ export default function FeaturesSection() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-[#141210] py-24 sm:py-40 overflow-hidden relative">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/20 to-transparent" />
+    <section className="bg-[#111009] py-24 sm:py-40 overflow-hidden relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/22 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 60% 40% at 85% 15%, rgba(196,164,110,0.04) 0%, transparent 65%)'
+      }} />
 
       <div className="max-w-6xl mx-auto px-6 sm:px-12">
 

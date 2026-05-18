@@ -194,24 +194,30 @@ export default function HeroSection() {
           />
         </AnimatePresence>
 
-        {/* Gradients */}
+        {/* Gradients — cinematic layering */}
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to bottom, rgba(12,9,6,0.25) 0%, rgba(12,9,6,0.42) 30%, rgba(8,6,3,0.86) 72%, rgba(6,4,2,0.98) 100%)'
+          background: 'linear-gradient(to bottom, rgba(12,9,6,0.15) 0%, rgba(12,9,6,0.35) 25%, rgba(8,6,3,0.80) 65%, rgba(6,4,2,0.97) 100%)'
         }} />
         <div className="absolute inset-0" style={{
-          background: 'linear-gradient(to right, rgba(8,6,3,0.65) 0%, rgba(8,6,3,0.18) 55%, transparent 80%)'
+          background: 'linear-gradient(to right, rgba(6,4,2,0.78) 0%, rgba(6,4,2,0.28) 45%, rgba(6,4,2,0.05) 72%, transparent 90%)'
         }} />
 
         {/* Vignette */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 110% 100% at 50% 50%, transparent 30%, rgba(6,4,2,0.5) 100%)' }}
+          style={{ background: 'radial-gradient(ellipse 120% 100% at 50% 50%, transparent 25%, rgba(6,4,2,0.45) 100%)' }}
         />
 
-        {/* Warm amber glow */}
+        {/* Warm amber glow — lower left */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 65% 45% at 18% 92%, rgba(196,164,110,0.1) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(ellipse 55% 40% at 12% 95%, rgba(196,164,110,0.14) 0%, transparent 65%)' }}
+        />
+
+        {/* Top center subtle light leak */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(ellipse 60% 30% at 65% 0%, rgba(196,164,110,0.06) 0%, transparent 70%)' }}
         />
       </div>
 
@@ -269,19 +275,19 @@ export default function HeroSection() {
         </h1>
 
         <motion.p
-          className="text-white/75 text-[15px] sm:text-[16px] font-light max-w-[320px] mb-2 leading-relaxed"
+          className="text-white/80 text-[15px] sm:text-[17px] font-light max-w-[340px] mb-2 leading-[1.72]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.15 }}
+          transition={{ duration: 0.9, delay: 1.15 }}
         >
           {t.sub}
         </motion.p>
 
         <motion.p
-          className="text-[#C4A882]/90 text-[12px] sm:text-[13px] tracking-[0.12em] mb-8 font-light"
+          className="text-[#C4A882] text-[11px] sm:text-[12px] tracking-[0.18em] mb-8 font-light uppercase"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1.3 }}
+          transition={{ duration: 0.9, delay: 1.32 }}
         >
           {t.cta_sub}
         </motion.p>

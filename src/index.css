@@ -52,6 +52,79 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Premium scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0C0A07; }
+::-webkit-scrollbar-thumb { background: #C4A882; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #B8934A; }
+
+/* Noise texture overlay for luxury depth */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* Text rendering enhancement */
+h1, h2, h3, .font-serif {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium selection color */
+::selection {
+  background: rgba(196, 168, 130, 0.25);
+  color: #FAF8F5;
+}
+
+/* Smooth image rendering */
+img {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Premium focus ring */
+:focus-visible {
+  outline: 1px solid rgba(196, 168, 130, 0.5);
+  outline-offset: 3px;
+}
+
+/* Section connector — seamless transitions */
+.section-fade-bottom {
+  background: linear-gradient(to bottom, transparent 0%, #0C0A07 100%);
+}
+
+/* Input autofill — keep dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(255,255,255,0.08) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Prevent layout shift from scrollbar */
+html {
+  scrollbar-gutter: stable;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(196,168,130,0.08) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
 .font-serif {
   font-family: 'Playfair Display', Georgia, serif;
 }

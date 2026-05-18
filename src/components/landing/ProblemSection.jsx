@@ -44,14 +44,18 @@ export default function ProblemSection() {
       />
       {/* Multi-layer gradients for depth */}
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.72) 38%, rgba(4,3,1,0.18) 70%, transparent 100%)'
+        background: 'linear-gradient(to top, rgba(4,3,1,0.99) 0%, rgba(4,3,1,0.75) 35%, rgba(4,3,1,0.22) 65%, transparent 100%)'
       }} />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(4,3,1,0.82) 0%, rgba(4,3,1,0.2) 50%, transparent 75%)'
+        background: 'linear-gradient(to right, rgba(4,3,1,0.88) 0%, rgba(4,3,1,0.3) 45%, transparent 70%)'
       }} />
       {/* Warm ambient glow bottom-left */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 55% 38% at 14% 88%, rgba(196,164,110,0.11) 0%, transparent 65%)'
+        background: 'radial-gradient(ellipse 50% 35% at 12% 90%, rgba(196,164,110,0.13) 0%, transparent 65%)'
+      }} />
+      {/* Top right subtle bleach */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 40% 30% at 85% 10%, rgba(255,245,230,0.04) 0%, transparent 70%)'
       }} />
 
       <div className="relative z-10 flex items-end min-h-[90vh] pb-24 sm:pb-36 px-8 sm:px-16 max-w-4xl">

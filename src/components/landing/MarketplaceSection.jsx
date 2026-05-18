@@ -43,14 +43,17 @@ export default function MarketplaceSection() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="max-w-md">
-            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-10">{t.label}</p>
+            <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/80 mb-10">{t.label}</p>
             <h2 className="font-serif text-[1.9rem] sm:text-4xl lg:text-5xl text-white leading-[1.08] whitespace-pre-line mb-8">
               {t.line1}
             </h2>
             <p className="text-white/65 text-sm sm:text-[15px] leading-[1.8] whitespace-pre-line mb-10">
               {t.line2}
             </p>
-            <p className="text-[9px] tracking-[0.35em] uppercase text-[#C4A882]/55">{t.tag}</p>
+            <div className="flex items-center gap-3">
+              <div className="w-4 h-px bg-[#C4A882]/40" />
+              <p className="text-[9px] tracking-[0.38em] uppercase text-[#C4A882]/65">{t.tag}</p>
+            </div>
           </div>
         </motion.div>
 
@@ -74,7 +77,10 @@ export default function MarketplaceSection() {
             transition={{ duration: 2.6, ease: 'easeOut' }}
           />
           <div className="absolute inset-0" style={{
-            background: 'linear-gradient(to left, rgba(10,9,7,0.35) 0%, rgba(10,9,7,0.05) 50%, transparent 75%)'
+            background: 'linear-gradient(to left, rgba(10,9,7,0.5) 0%, rgba(10,9,7,0.1) 45%, transparent 70%)'
+          }} />
+          <div className="absolute inset-0" style={{
+            background: 'linear-gradient(to top, rgba(10,9,7,0.4) 0%, transparent 40%)'
           }} />
         </motion.div>
 

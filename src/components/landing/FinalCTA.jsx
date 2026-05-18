@@ -123,9 +123,12 @@ export default function FinalCTA() {
         transition={{ duration: 2.6, ease: 'easeOut' }}
       />
       <div className="absolute inset-0" style={{
-        background: 'linear-gradient(to right, rgba(6,4,2,0.97) 0%, rgba(6,4,2,0.72) 50%, rgba(6,4,2,0.18) 80%, transparent 100%)'
+        background: 'linear-gradient(to right, rgba(6,4,2,0.97) 0%, rgba(6,4,2,0.78) 45%, rgba(6,4,2,0.25) 75%, transparent 95%)'
       }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25" />
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: 'radial-gradient(ellipse 50% 35% at 10% 85%, rgba(196,164,110,0.12) 0%, transparent 65%)'
+      }} />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-14 py-24 w-full">
         <motion.div
@@ -136,13 +139,13 @@ export default function FinalCTA() {
         >
           <div className="flex items-center gap-3 mb-7">
             <div className="w-6 h-px bg-[#C4A882]/40" />
-            <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/60">{t.label}</p>
+            <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/80">{t.label}</p>
           </div>
           <h2 className="font-serif text-[2.4rem] sm:text-5xl lg:text-6xl text-white leading-[1.06] mb-4">
             {t.line1}<br />
             <span className="italic text-white/50">{t.line2}</span>
           </h2>
-          <p className="text-white/60 text-sm leading-relaxed max-w-sm mb-10">{t.sub}</p>
+          <p className="text-white/65 text-[14px] sm:text-[15px] leading-[1.75] max-w-sm mb-10 font-light">{t.sub}</p>
 
           <div className="w-full max-w-xs">
             <AnimatePresence mode="wait">

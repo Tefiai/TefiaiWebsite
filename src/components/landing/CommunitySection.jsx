@@ -76,7 +76,7 @@ export default function CommunitySection() {
           viewport={{ once: true }}
           transition={{ duration: 1.2 }}
         >
-          <p className="text-[9px] tracking-[0.55em] uppercase text-[#C4A882]/70 mb-5">{t.label}</p>
+          <p className="text-[10px] tracking-[0.45em] uppercase text-[#C4A882]/80 mb-5">{t.label}</p>
           <h2 className="font-serif text-4xl sm:text-5xl text-white leading-[1.04]">
             {t.h}<br /><span className="italic text-white/30">{t.hi}</span>
           </h2>
@@ -108,19 +108,22 @@ export default function CommunitySection() {
                 </div>
 
                 {/* Gradient overlay */}
-                <div className="absolute inset-0" style={{
-                  background: 'linear-gradient(to top, rgba(4,3,1,0.97) 0%, rgba(4,3,1,0.45) 40%, rgba(4,3,1,0.1) 65%, transparent 100%)'
+                <div className="absolute inset-0 transition-all duration-700" style={{
+                  background: 'linear-gradient(to top, rgba(4,3,1,0.97) 0%, rgba(4,3,1,0.52) 38%, rgba(4,3,1,0.12) 62%, transparent 100%)'
                 }} />
 
-                {/* Hover shimmer */}
-                <motion.div
+                {/* Hover gold shimmer */}
+                <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-                  style={{ background: 'linear-gradient(135deg, rgba(196,168,130,0.08) 0%, transparent 60%)' }}
+                  style={{ background: 'linear-gradient(145deg, rgba(196,168,130,0.1) 0%, transparent 55%)' }}
                 />
 
+                {/* Top edge highlight on hover */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A882]/0 to-transparent group-hover:via-[#C4A882]/30 transition-all duration-700" />
+
                 <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
-                  <p className="text-[#C4A882] text-[7px] tracking-[0.35em] uppercase mb-2">{role}</p>
-                  <p className="font-serif text-[10px] sm:text-[11px] text-white/90 leading-snug italic">{quote}</p>
+                  <p className="text-[#C4A882] text-[7px] sm:text-[8px] tracking-[0.38em] uppercase mb-2 opacity-80 group-hover:opacity-100 transition-opacity duration-500">{role}</p>
+                  <p className="font-serif text-[10px] sm:text-[12px] text-white/88 leading-snug italic group-hover:text-white transition-colors duration-500">{quote}</p>
                 </div>
               </motion.div>
             );
