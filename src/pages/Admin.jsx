@@ -88,7 +88,7 @@ export default function Admin() {
               value={pw}
               onChange={e => setPw(e.target.value)}
               placeholder="Password"
-              className={`w-full px-5 py-3.5 bg-white/6 border text-sm text-white placeholder:text-white/25 focus:outline-none transition-colors duration-200 min-h-[48px] ${pwError ? 'border-red-500/60' : 'border-white/12 focus:border-[#C4A882]/50'}`}
+              className={`w-full px-5 py-3.5 bg-white/15 border text-sm text-white placeholder:text-white/35 focus:outline-none transition-colors duration-200 min-h-[48px] ${pwError ? 'border-red-500/60' : 'border-white/20 focus:border-[#C4A882]/60'}`}
               style={{ borderRadius: '2px' }}
               autoFocus
             />
