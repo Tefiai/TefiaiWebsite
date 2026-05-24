@@ -104,10 +104,15 @@ export default function FinalCTA() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'final_cta'));
-    setCount(c => c + 1);
-    setJoined(true);
-    setLoading(false);
+    try {
+      await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'final_cta'));
+      setCount(c => c + 1);
+      setJoined(true);
+    } catch (err) {
+      setErrors({ submit: t.errSubmit || 'Something went wrong. Please try again.' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -212,6 +217,10 @@ export default function FinalCTA() {
                       <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>· · ·</motion.span>
                     ) : t.cta}
                   </motion.button>
+                  {errors.submit && (
+                    <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
+                      className="text-red-400/80 text-[10px] px-1 text-center">{errors.submit}</motion.p>
+                  )}
                 </motion.form>
               ) : (
                 <motion.div

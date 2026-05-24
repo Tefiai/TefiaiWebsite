@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 import { base44 } from '@/api/base44Client';
+import { buildSignupPayload } from '@/lib/signupUtils';
 import Navbar from '../components/landing/Navbar';
 import Footer from '../components/landing/Footer';
 import { Lock } from 'lucide-react';
@@ -22,6 +23,7 @@ export default function EarlyAccess() {
   const [loading, setLoading] = useState(false);
   const [joined, setJoined] = useState(false);
   const [count, setCount] = useState(0);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     base44.entities.WaitlistSignup.list().then(list => setCount(list.length)).catch(() => {});
@@ -30,11 +32,17 @@ export default function EarlyAccess() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.email || !form.full_name) return;
+    setSubmitError('');
     setLoading(true);
-    await base44.entities.WaitlistSignup.create({ ...form, signup_section: 'final_cta' });
-    setCount(c => c + 1);
-    setJoined(true);
-    setLoading(false);
+    try {
+      await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'early_access'));
+      setCount(c => c + 1);
+      setJoined(true);
+    } catch (err) {
+      setSubmitError(lang === 'en' ? 'Something went wrong. Please try again.' : 'Algo salió mal. Por favor intenta de nuevo.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -158,6 +166,9 @@ export default function EarlyAccess() {
                     >
                       {loading ? '· · ·' : (lang === 'en' ? 'Secure My Spot' : 'Reservar mi lugar')}
                     </button>
+                    {submitError && (
+                      <p className="text-red-500 text-xs px-1 text-center">{submitError}</p>
+                    )}
                   </form>
 
                   <div className="mt-5 flex items-center gap-2">

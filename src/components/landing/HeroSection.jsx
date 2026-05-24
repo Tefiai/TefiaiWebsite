@@ -163,10 +163,15 @@ export default function HeroSection() {
     ev.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'hero'));
-    setCount(c => c + 1);
-    setJoined(true);
-    setLoading(false);
+    try {
+      await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'hero'));
+      setCount(c => c + 1);
+      setJoined(true);
+    } catch (err) {
+      setErrors({ submit: t.errSubmit || 'Something went wrong. Please try again.' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (field, value) => {
@@ -357,6 +362,10 @@ export default function HeroSection() {
                     </span>
                   ) : t.cta}
                 </motion.button>
+                {errors.submit && (
+                  <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
+                    className="text-red-400/80 text-[10px] px-1 text-center">{errors.submit}</motion.p>
+                )}
               </motion.form>
             ) : (
               <motion.div
