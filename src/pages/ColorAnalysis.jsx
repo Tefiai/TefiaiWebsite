@@ -4,7 +4,7 @@ import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal } from '@/components/landing/v2/ui';
 import { ColorPalette } from '@/components/landing/v2/cards';
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 import { COLOR_ANALYSIS as CA, COLOR_INTEL } from '@/lib/mockData';
 import { Gem, Brush, Sparkles, Scissors } from 'lucide-react';
 
@@ -39,7 +39,7 @@ export default function ColorAnalysis() {
         sub="Discover the colors, metals, makeup tones, and outfit palettes that make you look naturally elevated — decoded from your skin, undertone, and contrast."
         primary={{ label: 'Discover My Colors', to: '/onboarding' }}
         secondary={{ label: 'See Pricing', to: '/pricing' }}
-        image={IMG.colorDraping}
+        image={PEOPLE.beigeBlazer}
         analysis
         score={CA.matchScore}
         labels={[

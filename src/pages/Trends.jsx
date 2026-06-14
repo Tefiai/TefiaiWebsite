@@ -4,7 +4,7 @@ import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal } from '@/components/landing/v2/ui';
 import { TrendCard } from '@/components/landing/v2/cards';
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 import { TRENDS, TRENDS_FOR_YOU, TRENDS_AVOID } from '@/lib/mockData';
 import { Check, X } from 'lucide-react';
 
@@ -18,7 +18,7 @@ export default function Trends() {
         sub="AgentTefi tracks global fashion trends and filters them through your style avatar, body, colors, and wardrobe — so you only follow what flatters you."
         primary={{ label: 'View My Trend Forecast', to: '/onboarding' }}
         secondary={{ label: 'Build My Avatar', to: '/style-avatar' }}
-        image={IMG.quietLuxury}
+        image={PEOPLE.creamDuster}
       />
 
       {/* Trend match */}

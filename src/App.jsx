@@ -14,6 +14,8 @@ import StyleAvatar from './pages/StyleAvatar.jsx';
 import VirtualTryOn from './pages/VirtualTryOn.jsx';
 import Trends from './pages/Trends.jsx';
 import Wardrobe from './pages/Wardrobe.jsx';
+import ClosetScanner from './pages/ClosetScanner.jsx';
+import Marketplace from './pages/Marketplace.jsx';
 import DashboardV2 from './pages/DashboardV2.jsx';
 import Pricing from './pages/Pricing.jsx';
 import Onboarding from './pages/Onboarding.jsx';
@@ -53,6 +55,8 @@ const AuthenticatedApp = () => {
       <Route path="/virtual-try-on" element={<VirtualTryOn />} />
       <Route path="/trends" element={<Trends />} />
       <Route path="/wardrobe" element={<Wardrobe />} />
+      <Route path="/closet-scanner" element={<ClosetScanner />} />
+      <Route path="/marketplace" element={<Marketplace />} />
       <Route path="/dashboard" element={<DashboardV2 />} />
       <Route path="/pricing" element={<Pricing />} />
       <Route path="/onboarding" element={<Onboarding />} />

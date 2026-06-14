@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Palette, Sparkles, TrendingUp, Shirt, Star, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 import ImageAnalysisOverlay from './ImageAnalysisOverlay';
 
 const copy = {
@@ -75,7 +75,7 @@ const copy = {
   },
 };
 
-const AVATARS = [IMG.morningWoman, IMG.streetFashion, IMG.laughingDressed, IMG.wrongColors];
+const AVATARS = [PEOPLE.beautyHeadshot, PEOPLE.heroWhiteBlazer, PEOPLE.beigeBlazer, PEOPLE.blackBlazerShades];
 const ease = [0.16, 1, 0.3, 1];
 
 export default function HeroV2() {
@@ -118,7 +118,7 @@ export default function HeroV2() {
 
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-10 flex items-center gap-4">
               <div className="flex -space-x-3">
-                {AVATARS.map((src, i) => <img key={i} src={src} alt="" className="w-9 h-9 rounded-full object-cover border-2 border-[#F4EFE8]" />)}
+                {AVATARS.map((src, i) => <img key={i} src={src} alt="" className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#F4EFE8]" />)}
               </div>
               <div>
                 <div className="flex items-center gap-0.5">

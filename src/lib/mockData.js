@@ -1,42 +1,42 @@
 // ── Mock data for the AgentTefi product UI ───────────────────────────────
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 
 export const STYLE_AVATARS = [
   {
     name: 'Minimal Luxury',
     description: 'Elevated, refined, timeless staples with modern sophistication.',
     palette: ['#F4EEE5', '#C8A98A', '#6F5A45', '#111111'],
-    img: IMG.firstImpression,
+    img: PEOPLE.creamSuit,
   },
   {
     name: 'Soft Feminine',
     description: 'Romantic, elegant silhouettes with delicate details.',
     palette: ['#F1D6D0', '#E7C3B5', '#C8A98A', '#FFF8F0'],
-    img: IMG.laughingDressed,
+    img: PEOPLE.blushPleated,
   },
   {
     name: 'Modern Classic',
     description: 'Polished, confident, clean lines, and enduring style.',
     palette: ['#F8F3EA', '#B79A7A', '#3A332D', '#111111'],
-    img: IMG.wrongColors,
+    img: PEOPLE.whiteShirtClassic,
   },
   {
     name: 'Street Chic',
     description: 'Bold, edgy, cool, trend-forward with urban attitude.',
     palette: ['#111111', '#FFFFFF', '#B08A6A', '#6E6E6E'],
-    img: IMG.streetFashion,
+    img: PEOPLE.whiteCamiShades,
   },
   {
     name: 'Corporate Elegant',
     description: 'Structured, powerful, polished and refined.',
     palette: ['#F8F3EA', '#D6BFA8', '#332820', '#000000'],
-    img: IMG.closetWoman,
+    img: PEOPLE.tanWideleg,
   },
   {
     name: 'Resort Muse',
     description: 'Relaxed luxury, warm neutrals, vacation-ready elegance.',
     palette: ['#FFF7E8', '#D9B88F', '#A8754F', '#6B4E3D'],
-    img: IMG.coupleStyling,
+    img: PEOPLE.offShoulderKnit,
   },
 ];
 
@@ -46,12 +46,12 @@ export const AVATAR_TYPES = [
 ];
 
 export const TRENDS = [
-  { name: 'Quiet Luxury 2.0', match: 92, description: 'Refined pieces, neutral tones, elevated simplicity.', how: 'Pair a camel coat with ivory knitwear and tailored trousers.', img: IMG.quietLuxury },
-  { name: 'Soft Power Tailoring', match: 88, description: 'Sharp silhouettes with feminine elegance.', how: 'A structured blazer over a silk slip, cinched at the waist.', img: IMG.firstImpression },
-  { name: 'Mocha Mousse', match: 81, description: 'Warm brown tones that feel expensive and wearable.', how: 'Tonal espresso-to-caramel layering, head to toe.', img: IMG.coffeeOutfit },
-  { name: 'Elevated Basics', match: 86, description: 'Better versions of everyday essentials.', how: 'A pristine white tee, wide denim, and a gold cuff.', img: IMG.capsule },
-  { name: 'Statement Bags', match: 74, description: 'Accessories that transform simple outfits.', how: 'Let a sculptural bag anchor an all-neutral look.', img: IMG.flatlay },
-  { name: 'Resort Minimalism', match: 79, description: 'Clean vacation-ready silhouettes with timeless elegance.', how: 'Linen sets in sand and cream with leather sandals.', img: IMG.coupleStyling },
+  { name: 'Quiet Luxury 2.0', match: 92, description: 'Refined pieces, neutral tones, elevated simplicity.', how: 'Pair a camel coat with ivory knitwear and tailored trousers.', img: PEOPLE.creamDuster },
+  { name: 'Soft Power Tailoring', match: 88, description: 'Sharp silhouettes with feminine elegance.', how: 'A structured blazer over a silk slip, cinched at the waist.', img: PEOPLE.tanSuitShades },
+  { name: 'Mocha Mousse', match: 81, description: 'Warm brown tones that feel expensive and wearable.', how: 'Tonal espresso-to-caramel layering, head to toe.', img: PEOPLE.mauveBlazer },
+  { name: 'Elevated Basics', match: 86, description: 'Better versions of everyday essentials.', how: 'A pristine white tee, wide denim, and a gold cuff.', img: PEOPLE.whiteShirtJeans },
+  { name: 'Statement Bags', match: 74, description: 'Accessories that transform simple outfits.', how: 'Let a sculptural bag anchor an all-neutral look.', img: PEOPLE.blackBag },
+  { name: 'Resort Minimalism', match: 79, description: 'Clean vacation-ready silhouettes with timeless elegance.', how: 'Linen sets in sand and cream with leather sandals.', img: PEOPLE.offShoulderKnit },
 ];
 
 export const TRENDS_FOR_YOU = ['Quiet Luxury', 'Soft Tailoring', 'Warm Neutrals'];
@@ -115,11 +115,11 @@ export const CLOSET_GAPS = [
 ];
 
 export const TRYON_LOOKS = [
-  { name: 'Cream Power Suit', img: IMG.firstImpression },
-  { name: 'Black Evening Dress', img: IMG.coupleStyling },
-  { name: 'White Shirt & Denim', img: IMG.heroPortrait },
-  { name: 'Trench Coat Look', img: IMG.streetFashion },
-  { name: 'Resort Dress', img: IMG.morningWoman },
+  { name: 'Cream Power Suit', img: PEOPLE.creamSuit },
+  { name: 'Black Evening Dress', img: PEOPLE.blackEvening },
+  { name: 'White Shirt & Denim', img: PEOPLE.whiteShirtJeans },
+  { name: 'Trench Coat Look', img: PEOPLE.trench },
+  { name: 'Resort Dress', img: PEOPLE.blushMaxi },
 ];
 
 export const PRICING_PLANS = [
@@ -149,17 +149,57 @@ export const TODAYS_LOOK = {
     'Right for your dinner event.',
     'Uses pieces already in your closet.',
   ],
-  img: IMG.firstImpression,
+  img: PEOPLE.tanSuitShades,
 };
 
 export const RECOMMENDED = [
-  { title: 'Curated Outfits', desc: 'New looks chosen just for you.', img: IMG.capsule },
+  { title: 'Curated Outfits', desc: 'New looks chosen just for you.', img: PEOPLE.creamSuit },
   { title: 'Suggested Purchases', desc: 'Pieces that elevate your wardrobe.', img: IMG.flatlay },
-  { title: 'Before / After', desc: 'See your style transformation.', img: IMG.mirror },
+  { title: 'Before / After', desc: 'See your style transformation.', img: PEOPLE.whiteShirtClassic },
 ];
 
 export const DASHBOARD_EVENTS = [
   { title: 'Dinner Party', date: 'May 24 · 7:00 PM' },
   { title: 'Client Meeting', date: 'May 27 · 9:30 AM' },
   { title: 'Weekend Brunch', date: 'May 31 · 11:00 AM' },
+];
+
+// ── Closet Scanner ───────────────────────────────────────────────────────
+export const SCAN_STEPS = [
+  { n: '01', title: 'Snap or upload', desc: 'Photograph your closet or drop in a few shots — one piece or a full rail.' },
+  { n: '02', title: 'AI recognizes & tags', desc: 'Every piece is identified and tagged by color, fabric, category, fit, and season.' },
+  { n: '03', title: 'Organizes your closet', desc: 'A clean, searchable digital wardrobe — no manual tagging, no spreadsheets.' },
+  { n: '04', title: 'Builds your outfits', desc: 'AI assembles real outfits from what you own and flags the gaps worth filling.' },
+];
+
+export const SCANNED_ITEMS = [
+  { img: PEOPLE.tanSuitShades, name: 'Tailored Wool Blazer', tags: ['Camel', 'Wool', 'Outerwear', 'All-season'] },
+  { img: PEOPLE.whiteShirtClassic, name: 'Silk Camisole', tags: ['Ivory', 'Silk', 'Top', 'Year-round'] },
+  { img: IMG.flatlay, name: 'Wide-Leg Trousers', tags: ['Espresso', 'Crepe', 'Bottom', 'Tailored'] },
+  { img: PEOPLE.trench, name: 'Belted Trench', tags: ['Sand', 'Cotton', 'Outerwear', 'Trans-seasonal'] },
+];
+
+export const GENERATED_OUTFITS = [
+  { img: PEOPLE.creamSuit, name: 'Boardroom', pieces: 6 },
+  { img: PEOPLE.blushPleated, name: 'Dinner Date', pieces: 4 },
+  { img: PEOPLE.whiteShirtJeans, name: 'Off-Duty', pieces: 5 },
+  { img: PEOPLE.blackEvening, name: 'Evening', pieces: 3 },
+];
+
+// ── Marketplace ──────────────────────────────────────────────────────────
+export const MARKET_BRANDS = ['THE ROW', 'TOTÊME', 'KHAITE', 'COS', 'ARKET', 'SÉZANE', 'MASSIMO DUTTI'];
+
+export const MARKET_PRODUCTS = [
+  { img: PEOPLE.tanWideleg, name: 'Pleated Wide Trouser', brand: 'Totême', price: '$320', match: 96, why: 'Completes 14 outfits' },
+  { img: PEOPLE.creamDuster, name: 'Longline Wool Coat', brand: 'The Row', price: '$540', match: 94, why: 'Your missing neutral layer' },
+  { img: PEOPLE.whiteShirtClassic, name: 'Silk Poplin Shirt', brand: 'COS', price: '$110', match: 92, why: 'Matches your palette' },
+  { img: PEOPLE.blackBag, name: 'Structured Leather Tote', brand: 'Khaite', price: '$390', match: 89, why: 'Anchors neutral looks' },
+  { img: PEOPLE.blushMaxi, name: 'Bias Slip Dress', brand: 'Sézanne', price: '$180', match: 87, why: 'Soft Autumn evening' },
+  { img: PEOPLE.offShoulderKnit, name: 'Merino Knit', brand: 'Arket', price: '$95', match: 85, why: 'Warm-neutral basic' },
+];
+
+export const MARKET_GAPS = [
+  { label: 'A neutral blazer', unlocks: '12 new outfits' },
+  { label: 'A soft ivory blouse', unlocks: '9 new outfits' },
+  { label: 'Tailored trousers', unlocks: '14 new outfits' },
 ];

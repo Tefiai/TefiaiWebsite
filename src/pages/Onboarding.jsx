@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Upload, Check, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Upload, Check, Sparkles, Lock } from 'lucide-react';
 import { IMG } from '@/lib/v2assets';
 import { COLOR_ANALYSIS as CA, STYLE_DNA } from '@/lib/mockData';
+import { base44 } from '@/api/base44Client';
+import { buildSignupPayload } from '@/lib/signupUtils';
+import { useLang } from '@/lib/LanguageContext';
+
+const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 const STEPS = ['Welcome', 'Photo', 'Goals', 'Body & Fit', 'Colors', 'Style', 'Results'];
 
@@ -33,9 +38,31 @@ export default function Onboarding() {
   const [goals, setGoals] = useState(['Look more polished']);
   const [styles, setStyles] = useState(['Minimal', 'Classic']);
   const [colors, setColors] = useState(['Cream', 'Camel', 'Black']);
+  const { lang } = useLang();
+  const [form, setForm] = useState({ full_name: '', email: '' });
+  const [err, setErr] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [joined, setJoined] = useState(false);
 
   const toggle = (setter, list) => (v) => setter(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const pct = Math.round((step / (STEPS.length - 1)) * 100);
+
+  const joinWaitlist = async () => {
+    const e = {};
+    if (!form.full_name.trim()) e.full_name = 'Enter your name';
+    if (!isValidEmail(form.email)) e.email = 'Enter a valid email';
+    setErr(e);
+    if (Object.keys(e).length) return;
+    setLoading(true);
+    try {
+      await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'onboarding'));
+      setJoined(true);
+    } catch {
+      setErr({ submit: 'Something went wrong. Please try again.' });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F4EFE8] font-sans text-[#211C18] antialiased flex flex-col">
@@ -156,6 +183,42 @@ export default function Onboarding() {
                       <p className="font-serif text-[1.2rem] mt-1">Cream blazer · silk camisole · wide-leg trousers</p>
                     </div>
                   </div>
+
+                  {/* Waitlist capture — this is a teaser; reserve your full profile */}
+                  <div className="mt-6 rounded-2xl border border-[#A8874A]/30 bg-[#FBF8F3] p-6">
+                    {!joined ? (
+                      <>
+                        <p className="font-serif text-[1.4rem] text-[#211C18]">Reserve your full profile</p>
+                        <p className="text-[13.5px] text-[#5A5249] mt-1">AgentTefi is launching soon. Join the waitlist for early access to your complete image intelligence.</p>
+                        <div className="grid sm:grid-cols-2 gap-3 mt-4">
+                          <div>
+                            <input value={form.full_name} onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))} placeholder="Full name"
+                              className={`w-full rounded-xl bg-white border px-4 py-3 text-[14px] focus:outline-none ${err.full_name ? 'border-red-400' : 'border-[#2A2420]/15 focus:border-[#A8874A]'}`} />
+                            {err.full_name && <p className="text-red-500 text-[11px] mt-1">{err.full_name}</p>}
+                          </div>
+                          <div>
+                            <input value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="Email address"
+                              className={`w-full rounded-xl bg-white border px-4 py-3 text-[14px] focus:outline-none ${err.email ? 'border-red-400' : 'border-[#2A2420]/15 focus:border-[#A8874A]'}`} />
+                            {err.email && <p className="text-red-500 text-[11px] mt-1">{err.email}</p>}
+                          </div>
+                        </div>
+                        <button onClick={joinWaitlist} disabled={loading}
+                          className="mt-3 w-full rounded-full bg-[#211C18] text-white text-[12px] tracking-[0.12em] uppercase font-medium py-3.5 hover:bg-[#3a322a] transition-colors disabled:opacity-50">
+                          {loading ? 'Joining…' : 'Join the Waitlist'}
+                        </button>
+                        {err.submit && <p className="text-red-500 text-[12px] mt-2 text-center">{err.submit}</p>}
+                        <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#8C7B6B] mt-3"><Lock size={11} /> Your data is private and secure.</p>
+                      </>
+                    ) : (
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#A8874A]/15 text-[#A8874A]"><Check size={20} /></span>
+                        <div>
+                          <p className="font-serif text-[1.3rem] text-[#211C18]">You're on the list.</p>
+                          <p className="text-[13px] text-[#5A5249]">We'll email you the moment early access opens.</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -166,12 +229,12 @@ export default function Onboarding() {
                   <ArrowLeft size={15} /> Back
                 </button>
                 {step < STEPS.length - 1 ? (
-                  <button onClick={() => setStep((s) => s + 1)} className="inline-flex items-center gap-2 rounded-full bg-[#211C18] text-white text-[12px] tracking-[0.12em] uppercase font-medium px-7 py-3.5 hover:bg-[#3a322a] transition-colors">
+                  <button onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))} className="inline-flex items-center gap-2 rounded-full bg-[#211C18] text-white text-[12px] tracking-[0.12em] uppercase font-medium px-7 py-3.5 hover:bg-[#3a322a] transition-colors">
                     {step === 0 ? 'Get Started' : 'Continue'} <ArrowRight size={15} />
                   </button>
                 ) : (
-                  <button onClick={() => navigate('/dashboard')} className="inline-flex items-center gap-2 rounded-full bg-[#A8874A] text-[#17140F] text-[12px] tracking-[0.12em] uppercase font-semibold px-7 py-3.5 hover:bg-[#c0a063] transition-colors">
-                    Open My Dashboard <ArrowRight size={15} />
+                  <button onClick={() => navigate('/dashboard')} className="inline-flex items-center gap-2 rounded-full border border-[#211C18]/25 text-[#211C18] text-[12px] tracking-[0.12em] uppercase font-medium px-7 py-3.5 hover:bg-[#211C18] hover:text-white transition-colors">
+                    Preview the Dashboard <ArrowRight size={15} />
                   </button>
                 )}
               </div>

@@ -9,8 +9,10 @@ const COLS = [
     links: [
       { label: 'Color Analysis', href: '/color-analysis' },
       { label: 'Style Avatar', href: '/style-avatar' },
+      { label: 'Closet Scanner', href: '/closet-scanner' },
       { label: 'Virtual Try-On', href: '/virtual-try-on' },
       { label: 'Trends', href: '/trends' },
+      { label: 'Marketplace', href: '/marketplace' },
       { label: 'Wardrobe', href: '/wardrobe' },
     ],
   },

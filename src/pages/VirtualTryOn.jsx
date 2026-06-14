@@ -3,7 +3,7 @@ import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal, Btn } from '@/components/landing/v2/ui';
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 import { TRYON_LOOKS } from '@/lib/mockData';
 import { Shirt, Heart, GitCompare, ShoppingBag, Wand2, Upload, Sparkles } from 'lucide-react';
 
@@ -31,7 +31,7 @@ export default function VirtualTryOn() {
         sub="Try outfits, colors, silhouettes, and trends on your own digital image — before buying, styling, or packing."
         primary={{ label: 'Try My First Look', to: '/onboarding' }}
         secondary={{ label: 'View Trends', to: '/trends' }}
-        image={IMG.tryOn}
+        image={PEOPLE.creamSuit}
       />
 
       {/* Studio */}

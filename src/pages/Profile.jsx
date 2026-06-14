@@ -3,7 +3,7 @@ import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import { Reveal, Btn } from '@/components/landing/v2/ui';
 import { ColorPalette } from '@/components/landing/v2/cards';
 import { TrendCard } from '@/components/landing/v2/cards';
-import { IMG } from '@/lib/v2assets';
+import { IMG, PEOPLE } from '@/lib/v2assets';
 import { COLOR_ANALYSIS as CA, STYLE_DNA, TRENDS, TRYON_LOOKS } from '@/lib/mockData';
 
 const TABS = ['Overview', 'Colors', 'Style', 'Wardrobe', 'Trends', 'Looks'];
@@ -33,7 +33,7 @@ export default function Profile() {
         <div className="max-w-[1100px] mx-auto">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-7">
             <div className="relative">
-              <img src={IMG.heroPortrait} alt="Tefi" className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl object-cover shadow-[0_20px_40px_-20px_rgba(33,28,24,0.5)]" />
+              <img src={PEOPLE.beigeBlazer} alt="Tefi" className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl object-cover object-top shadow-[0_20px_40px_-20px_rgba(33,28,24,0.5)]" />
               <span className="absolute -bottom-3 -right-3 bg-[#211C18] text-[#E7D3CB] rounded-2xl px-3 py-1.5 text-center">
                 <span className="block text-[8px] tracking-[0.14em] uppercase text-white/45">Score</span>
                 <span className="font-serif text-[1.1rem] leading-none">{STYLE_DNA.confidence}%</span>
