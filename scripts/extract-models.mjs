@@ -10,6 +10,9 @@ const ROWS = [[0, 349], [353, 699], [704, 1023]];
 const COLS = 8;
 const INSET = 6;
 
+// Hero gets the most upscale headroom; the rest are used at card size.
+const targetWidth = (id) => (id === 'm11' ? 960 : 640);
+
 const tiles = [];
 for (let r = 0; r < ROWS.length; r++) {
   const [y0, y1] = ROWS[r];
@@ -20,17 +23,26 @@ for (let r = 0; r < ROWS.length; r++) {
     const x1 = Math.round(((c + 1) * W) / COLS) - INSET;
     const w = x1 - x0;
     const id = `m${r + 1}${c + 1}`;
-    const file = `${OUT}/${id}.png`;
-    await sharp(SRC)
+    const file = `${OUT}/${id}.jpg`;
+
+    // 1) cut the cell, trim white gutters
+    const base = await sharp(SRC)
       .extract({ left: x0, top, width: w, height: h })
       .trim({ background: '#ffffff', threshold: 14 })
-      .png()
+      .toBuffer();
+
+    // 2) high-quality upscale + sharpen → crisp JPEG
+    await sharp(base)
+      .resize({ width: targetWidth(id), kernel: sharp.kernel.lanczos3 })
+      .sharpen({ sigma: 1.1, m1: 0.6, m2: 2.2 })
+      .jpeg({ quality: 88, chromaSubsampling: '4:4:4', mozjpeg: true })
       .toFile(file);
+
     tiles.push({ id, file });
   }
 }
 
-// Build a labeled montage (6 cols) to verify cuts
+// Verification montage
 const COLM = 8, TW = 175, TH = 300, PAD = 8, LBL = 22;
 const cellW = TW + PAD * 2, cellH = TH + PAD * 2 + LBL;
 const rowsM = Math.ceil(tiles.length / COLM);
@@ -46,5 +58,4 @@ for (let i = 0; i < tiles.length; i++) {
 await sharp({ create: { width: COLM * cellW, height: rowsM * cellH, channels: 3, background: '#ffffff' } })
   .composite(composites).png().toFile('scripts/montage.png');
 
-console.log('extracted', tiles.length, 'tiles to', OUT);
-console.log('ids:', tiles.map(t => t.id).join(' '));
+console.log('extracted', tiles.length, 'tiles (jpg) to', OUT);
