@@ -114,6 +114,15 @@ html {
   scrollbar-gutter: stable;
 }
 
+@keyframes scanY {
+  0% { top: 12%; }
+  50% { top: 78%; }
+  100% { top: 12%; }
+}
+.animate-scan {
+  animation: scanY 4.5s ease-in-out infinite;
+}
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }

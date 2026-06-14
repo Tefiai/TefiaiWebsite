@@ -1,0 +1,165 @@
+// ── Mock data for the AgentTefi product UI ───────────────────────────────
+import { IMG } from '@/lib/v2assets';
+
+export const STYLE_AVATARS = [
+  {
+    name: 'Minimal Luxury',
+    description: 'Elevated, refined, timeless staples with modern sophistication.',
+    palette: ['#F4EEE5', '#C8A98A', '#6F5A45', '#111111'],
+    img: IMG.firstImpression,
+  },
+  {
+    name: 'Soft Feminine',
+    description: 'Romantic, elegant silhouettes with delicate details.',
+    palette: ['#F1D6D0', '#E7C3B5', '#C8A98A', '#FFF8F0'],
+    img: IMG.laughingDressed,
+  },
+  {
+    name: 'Modern Classic',
+    description: 'Polished, confident, clean lines, and enduring style.',
+    palette: ['#F8F3EA', '#B79A7A', '#3A332D', '#111111'],
+    img: IMG.wrongColors,
+  },
+  {
+    name: 'Street Chic',
+    description: 'Bold, edgy, cool, trend-forward with urban attitude.',
+    palette: ['#111111', '#FFFFFF', '#B08A6A', '#6E6E6E'],
+    img: IMG.streetFashion,
+  },
+  {
+    name: 'Corporate Elegant',
+    description: 'Structured, powerful, polished and refined.',
+    palette: ['#F8F3EA', '#D6BFA8', '#332820', '#000000'],
+    img: IMG.closetWoman,
+  },
+  {
+    name: 'Resort Muse',
+    description: 'Relaxed luxury, warm neutrals, vacation-ready elegance.',
+    palette: ['#FFF7E8', '#D9B88F', '#A8754F', '#6B4E3D'],
+    img: IMG.coupleStyling,
+  },
+];
+
+export const AVATAR_TYPES = [
+  'Minimal Luxury', 'Soft Feminine', 'Old Money', 'Street Chic', 'Corporate Elegant',
+  'Resort Muse', 'Romantic Classic', 'Clean Girl', 'Creative Director', 'Elevated Casual',
+];
+
+export const TRENDS = [
+  { name: 'Quiet Luxury 2.0', match: 92, description: 'Refined pieces, neutral tones, elevated simplicity.', how: 'Pair a camel coat with ivory knitwear and tailored trousers.', img: IMG.quietLuxury },
+  { name: 'Soft Power Tailoring', match: 88, description: 'Sharp silhouettes with feminine elegance.', how: 'A structured blazer over a silk slip, cinched at the waist.', img: IMG.firstImpression },
+  { name: 'Mocha Mousse', match: 81, description: 'Warm brown tones that feel expensive and wearable.', how: 'Tonal espresso-to-caramel layering, head to toe.', img: IMG.coffeeOutfit },
+  { name: 'Elevated Basics', match: 86, description: 'Better versions of everyday essentials.', how: 'A pristine white tee, wide denim, and a gold cuff.', img: IMG.capsule },
+  { name: 'Statement Bags', match: 74, description: 'Accessories that transform simple outfits.', how: 'Let a sculptural bag anchor an all-neutral look.', img: IMG.flatlay },
+  { name: 'Resort Minimalism', match: 79, description: 'Clean vacation-ready silhouettes with timeless elegance.', how: 'Linen sets in sand and cream with leather sandals.', img: IMG.coupleStyling },
+];
+
+export const TRENDS_FOR_YOU = ['Quiet Luxury', 'Soft Tailoring', 'Warm Neutrals'];
+export const TRENDS_AVOID = ['Neon Streetwear', 'Harsh Metallics', 'Overly Oversized Shapes'];
+
+export const COLOR_ANALYSIS = {
+  skinTone: 'Medium',
+  undertone: 'Warm Neutral',
+  contrast: 'Medium',
+  season: 'Soft Autumn',
+  matchScore: 92,
+  bestNeutrals: ['#F4EEE5', '#EDE3D2', '#C8A98A', '#8A6A4F', '#5A4636', '#3A332D'],
+  powerColors: ['#7A3E2D', '#B85C38', '#A67C52', '#3F4A36', '#7E2B36', '#9C6B2E'],
+  softColors: ['#E8CFC2', '#D9B7A8', '#B8A58A', '#A5A58D', '#C9B7D0'],
+  eveningColors: ['#111111', '#3A332D', '#5A1F2B', '#2C3A2E', '#E6CFA8'],
+  avoidColors: ['#BFD7EA', '#F4F4F4', '#FF69B4', '#9AA7B0'],
+};
+
+export const COLOR_INTEL = {
+  metals: ['Gold', 'Rose Gold', 'Champagne'],
+  lips: ['Warm Nude', 'Rose Brown', 'Terracotta'],
+  blush: ['Peach', 'Soft Rose', 'Warm Coral'],
+  hair: ['Soft Brunette', 'Caramel', 'Chestnut'],
+};
+
+export const DASHBOARD_METRICS = {
+  colorMatchScore: 92,
+  trendMatch: 78,
+  outfitConfidence: 88,
+  wardrobeItems: 432,
+  outfitCombinations: 128,
+  closetGaps: 12,
+  costPerWear: '$1.32',
+  styleScore: 92,
+};
+
+export const STYLE_DNA = {
+  primary: 'Minimal Luxury',
+  secondary: 'Modern Classic',
+  accent: 'Soft Feminine',
+  confidence: 92,
+  silhouettes: ['Tailored', 'Structured', 'Clean lines'],
+  colors: ['#F4EEE5', '#C8A98A', '#5A4636', '#111111'],
+  keywords: ['Elegant', 'Timeless', 'Refined', 'Polished'],
+};
+
+export const WARDROBE_CATEGORIES = [
+  { name: 'Tops', pct: 36 },
+  { name: 'Bottoms', pct: 25 },
+  { name: 'Dresses', pct: 16 },
+  { name: 'Outerwear', pct: 10 },
+  { name: 'Shoes', pct: 8 },
+  { name: 'Bags', pct: 5 },
+];
+
+export const CLOSET_GAPS = [
+  'You are missing a neutral blazer.',
+  'You need a soft ivory blouse.',
+  'You have too many black tops.',
+  'This beige trouser would create 14 new outfits.',
+];
+
+export const TRYON_LOOKS = [
+  { name: 'Cream Power Suit', img: IMG.firstImpression },
+  { name: 'Black Evening Dress', img: IMG.coupleStyling },
+  { name: 'White Shirt & Denim', img: IMG.heroPortrait },
+  { name: 'Trench Coat Look', img: IMG.streetFashion },
+  { name: 'Resort Dress', img: IMG.morningWoman },
+];
+
+export const PRICING_PLANS = [
+  {
+    name: 'Free', price: '$0', cadence: '/month', highlight: false,
+    features: ['Basic style quiz', 'Limited color preview', '3 outfit recommendations', 'Basic trend feed'],
+    cta: 'Get Started',
+  },
+  {
+    name: 'Premium', price: '$29', cadence: '/month', highlight: true,
+    features: ['Full color analysis', 'Style avatar', 'Virtual try-on', 'Wardrobe dashboard', 'Daily outfit recommendations', 'Trend match score', 'Shopping intelligence'],
+    cta: 'Start Premium',
+  },
+  {
+    name: 'Concierge', price: '$79', cadence: '/month', highlight: false,
+    features: ['Everything in Premium', 'Human stylist review', 'Event styling', 'Travel packing', 'Monthly image report', 'Private style direction'],
+    cta: 'Start Concierge',
+  },
+];
+
+export const TODAYS_LOOK = {
+  items: ['Cream blazer', 'Silk camisole', 'Wide-leg trousers', 'Gold hoops', 'Black structured bag'],
+  why: [
+    'Matches your warm-neutral undertone.',
+    'Fits your Minimal Luxury style avatar.',
+    'Flatters your body shape.',
+    'Right for your dinner event.',
+    'Uses pieces already in your closet.',
+  ],
+  img: IMG.firstImpression,
+};
+
+export const RECOMMENDED = [
+  { title: 'Curated Outfits', desc: 'New looks chosen just for you.', img: IMG.capsule },
+  { title: 'Suggested Purchases', desc: 'Pieces that elevate your wardrobe.', img: IMG.flatlay },
+  { title: 'Before / After', desc: 'See your style transformation.', img: IMG.mirror },
+];
+
+export const DASHBOARD_EVENTS = [
+  { title: 'Dinner Party', date: 'May 24 · 7:00 PM' },
+  { title: 'Client Meeting', date: 'May 27 · 9:30 AM' },
+  { title: 'Weekend Brunch', date: 'May 31 · 11:00 AM' },
+];

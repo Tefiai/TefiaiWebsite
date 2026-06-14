@@ -8,6 +8,16 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import ScrollToTop from '@/components/ScrollToTop';
 import Home from './pages/Home.jsx';
+import HomeV2 from './pages/HomeV2.jsx';
+import ColorAnalysis from './pages/ColorAnalysis.jsx';
+import StyleAvatar from './pages/StyleAvatar.jsx';
+import VirtualTryOn from './pages/VirtualTryOn.jsx';
+import Trends from './pages/Trends.jsx';
+import Wardrobe from './pages/Wardrobe.jsx';
+import DashboardV2 from './pages/DashboardV2.jsx';
+import Pricing from './pages/Pricing.jsx';
+import Onboarding from './pages/Onboarding.jsx';
+import Profile from './pages/Profile.jsx';
 import Experience from './pages/Experience.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
 import Community from './pages/Community.jsx';
@@ -37,7 +47,17 @@ const AuthenticatedApp = () => {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<HomeV2 />} />
+      <Route path="/color-analysis" element={<ColorAnalysis />} />
+      <Route path="/style-avatar" element={<StyleAvatar />} />
+      <Route path="/virtual-try-on" element={<VirtualTryOn />} />
+      <Route path="/trends" element={<Trends />} />
+      <Route path="/wardrobe" element={<Wardrobe />} />
+      <Route path="/dashboard" element={<DashboardV2 />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/legacy" element={<Home />} />
       <Route path="/experience" element={<Experience />} />
       <Route path="/how-it-works" element={<HowItWorks />} />
       <Route path="/community" element={<Community />} />
