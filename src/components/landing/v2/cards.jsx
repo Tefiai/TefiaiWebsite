@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { ease, Btn } from './ui';
 
 // ── FeatureCard ──────────────────────────────────────────────
-export function FeatureCard({ img, icon: Icon, title, desc, to, index = 0 }) {
+export function FeatureCard({ img, visual, icon: Icon, title, desc, to, index = 0 }) {
   const navigate = useNavigate();
   return (
     <motion.div
@@ -16,7 +16,15 @@ export function FeatureCard({ img, icon: Icon, title, desc, to, index = 0 }) {
       onClick={() => to && navigate(to)}
       className={`group bg-white rounded-3xl overflow-hidden border border-[#2A2420]/6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] ${to ? 'cursor-pointer' : ''}`}
     >
-      {img && (
+      {visual && (
+        <div className="aspect-[4/5] overflow-hidden relative border-b border-[#2A2420]/6">
+          {visual}
+          <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#211C18] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
+            <ArrowUpRight size={16} />
+          </span>
+        </div>
+      )}
+      {img && !visual && (
         <div className="aspect-[4/5] overflow-hidden relative">
           <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#211C18] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
