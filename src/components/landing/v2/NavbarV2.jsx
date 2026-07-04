@@ -55,7 +55,7 @@ export default function NavbarV2() {
             <Link
               key={l.href}
               to={l.href}
-              className={`text-[11px] tracking-[0.13em] uppercase transition-colors duration-200 ${
+              className={`track-hover text-[11px] tracking-[0.13em] uppercase ${
                 location.pathname === l.href ? 'text-[#A8874A]' : 'text-[#2A2420]/65 hover:text-[#211C18]'
               }`}
             >

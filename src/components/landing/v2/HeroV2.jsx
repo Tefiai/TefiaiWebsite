@@ -122,11 +122,11 @@ export default function HeroV2() {
               <span className="text-[11px] tracking-[0.28em] uppercase text-[#A8874A] font-medium">{t.eyebrow}</span>
             </motion.div>
 
-            <h1 className="font-serif text-[2.7rem] sm:text-[3.6rem] lg:text-[4.4rem] leading-[1.02] text-[#211C18]">
+            <h1 className="font-serif display text-[3rem] sm:text-[3.9rem] lg:text-[4.7rem] leading-[1.0] text-[#211C18]">
               {[t.title1, t.title2].map((line, i) => (
-                <motion.span key={i} className="block" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.1 }}>{line}</motion.span>
+                <motion.span key={i} className="block" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.1 + i * 0.1 }}>{line}</motion.span>
               ))}
-              <motion.span className="block italic text-gold-sweep" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.32 }}>{t.title3}</motion.span>
+              <motion.span className="block italic text-gold-sweep" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.32 }}>{t.title3}</motion.span>
             </h1>
 
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-7 max-w-[470px] text-[15px] sm:text-[16px] leading-[1.75] text-[#5A5249]">{t.sub}</motion.p>
@@ -162,7 +162,12 @@ export default function HeroV2() {
               style={{ rotateX: rotX, rotateY: rotY }}
               className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[480px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]"
             >
-              <img src={IMG.heroPortrait} alt="AgentTefi image intelligence" className="w-full h-full object-cover animate-kenburns" />
+              <video
+                src="/video/hero.mp4"
+                poster={IMG.heroPortrait}
+                autoPlay muted loop playsInline
+                className="w-full h-full object-cover"
+              />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.18), transparent 50%)' }} />
               <ImageAnalysisOverlay labels={t.labels} />
             </motion.div>
