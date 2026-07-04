@@ -9,7 +9,9 @@ import { useLang } from '@/lib/LanguageContext';
  * the look. Tiles come from public/models (m12 is a legend tile — excluded).
  */
 
-const ROW_A = ['m11', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18', 'm21', 'm22', 'm23', 'm24'];
+// m11 is the hero portrait (kept exclusive to the hero to avoid an obvious
+// repeat right below it); every other tile appears exactly once here.
+const ROW_A = ['m13', 'm14', 'm15', 'm16', 'm17', 'm18', 'm21', 'm22', 'm23', 'm24'];
 const ROW_B = ['m25', 'm26', 'm27', 'm28', 'm31', 'm32', 'm33', 'm34', 'm35', 'm36', 'm37', 'm38'];
 
 const SEASONS = ['Soft Autumn', 'True Winter', 'Warm Spring', 'Cool Summer', 'Deep Winter', 'Light Spring'];

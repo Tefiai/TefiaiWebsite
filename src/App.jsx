@@ -1,7 +1,9 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import PageTransition from '@/components/landing/v2/PageTransition';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -29,6 +31,7 @@ import Vision from './pages/Vision.jsx';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const location = useLocation();
 
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
@@ -48,28 +51,32 @@ const AuthenticatedApp = () => {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<HomeV2 />} />
-      <Route path="/color-analysis" element={<ColorAnalysis />} />
-      <Route path="/style-avatar" element={<StyleAvatar />} />
-      <Route path="/virtual-try-on" element={<VirtualTryOn />} />
-      <Route path="/trends" element={<Trends />} />
-      <Route path="/wardrobe" element={<Wardrobe />} />
-      <Route path="/closet-scanner" element={<ClosetScanner />} />
-      <Route path="/marketplace" element={<Marketplace />} />
-      <Route path="/dashboard" element={<DashboardV2 />} />
-      <Route path="/pricing" element={<Pricing />} />
-      <Route path="/onboarding" element={<Onboarding />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/legacy" element={<Home />} />
-      <Route path="/experience" element={<Experience />} />
-      <Route path="/how-it-works" element={<HowItWorks />} />
-      <Route path="/community" element={<Community />} />
-      <Route path="/early-access" element={<EarlyAccess />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/vision" element={<Vision />} />
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <AnimatePresence mode="wait">
+      <PageTransition key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<HomeV2 />} />
+          <Route path="/color-analysis" element={<ColorAnalysis />} />
+          <Route path="/style-avatar" element={<StyleAvatar />} />
+          <Route path="/virtual-try-on" element={<VirtualTryOn />} />
+          <Route path="/trends" element={<Trends />} />
+          <Route path="/wardrobe" element={<Wardrobe />} />
+          <Route path="/closet-scanner" element={<ClosetScanner />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/dashboard" element={<DashboardV2 />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/legacy" element={<Home />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/early-access" element={<EarlyAccess />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/vision" element={<Vision />} />
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
+      </PageTransition>
+    </AnimatePresence>
   );
 };
 
