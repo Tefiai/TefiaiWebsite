@@ -153,6 +153,66 @@ html {
   animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ── Cinematic layer ─────────────────────────────────────────── */
+
+/* Ken Burns — imagery that breathes (CSS, screenshot-safe) */
+@keyframes kenburns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.08) translateY(-1.5%); }
+}
+.animate-kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Runway marquee — infinite editorial film strip */
+@keyframes marqueeL {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marqueeR {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee-l { animation: marqueeL 52s linear infinite; }
+.animate-marquee-r { animation: marqueeR 62s linear infinite; }
+.marquee-row:hover .animate-marquee-l,
+.marquee-row:hover .animate-marquee-r { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-l, .animate-marquee-r, .animate-kenburns { animation: none; }
+}
+
+/* Gold sweep — light passing across the headline's gold line */
+@keyframes goldSweep {
+  0%, 60% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.text-gold-sweep {
+  background: linear-gradient(100deg, #A8874A 40%, #E5C98F 50%, #A8874A 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSweep 5.5s ease-in-out infinite;
+}
+
+/* Film grain — fixed editorial texture */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Launch badge pulse */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.animate-pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
 .animate-fade-in {
   animation: fadeIn 1.5s ease forwards;
 }

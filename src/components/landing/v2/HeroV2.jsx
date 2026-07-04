@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Palette, Sparkles, TrendingUp, Shirt, Star, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
@@ -8,6 +8,7 @@ import ImageAnalysisOverlay from './ImageAnalysisOverlay';
 
 const copy = {
   en: {
+    launch: 'Launching August 2026',
     eyebrow: 'AI Personal Image Consultant',
     title1: 'Personal Image',
     title2: 'Intelligence,',
@@ -30,6 +31,7 @@ const copy = {
     ],
   },
   es: {
+    launch: 'Lanzamiento Agosto 2026',
     eyebrow: 'Consultor de Imagen con IA',
     title1: 'Inteligencia de',
     title2: 'Imagen Personal,',
@@ -52,6 +54,7 @@ const copy = {
     ],
   },
   pt: {
+    launch: 'Lançamento Agosto 2026',
     eyebrow: 'Consultor de Imagem com IA',
     title1: 'Inteligência de',
     title2: 'Imagem Pessoal,',
@@ -85,6 +88,20 @@ export default function HeroV2() {
 
   const seeHow = () => document.getElementById('advantage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+  // Portrait follows the cursor — subtle 3D life on desktop, inert on touch.
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 18 });
+  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 120, damping: 18 });
+  const portraitRef = useRef(null);
+  const onPortraitMove = (e) => {
+    const r = portraitRef.current?.getBoundingClientRect();
+    if (!r) return;
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onPortraitLeave = () => { mx.set(0); my.set(0); };
+
   return (
     <section className="relative bg-[#F4EFE8] overflow-hidden pt-28 sm:pt-32 pb-12">
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 50% 40% at 80% 20%, rgba(168,135,74,0.10), transparent 70%)' }} />
@@ -93,7 +110,14 @@ export default function HeroV2() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* LEFT */}
           <div>
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }} className="inline-flex items-center gap-2 mb-7">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-5">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-[#A8874A]/35 bg-[#A8874A]/[0.08] px-4 py-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
+                <span className="text-[10px] tracking-[0.3em] uppercase text-[#8C6D35] font-medium">{t.launch}</span>
+              </span>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.08 }} className="inline-flex items-center gap-2 mb-7">
               <span className="w-6 h-px bg-[#A8874A]" />
               <span className="text-[11px] tracking-[0.28em] uppercase text-[#A8874A] font-medium">{t.eyebrow}</span>
             </motion.div>
@@ -102,7 +126,7 @@ export default function HeroV2() {
               {[t.title1, t.title2].map((line, i) => (
                 <motion.span key={i} className="block" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.1 + i * 0.1 }}>{line}</motion.span>
               ))}
-              <motion.span className="block italic text-[#A8874A]" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.32 }}>{t.title3}</motion.span>
+              <motion.span className="block italic text-gold-sweep" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.32 }}>{t.title3}</motion.span>
             </h1>
 
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-7 max-w-[470px] text-[15px] sm:text-[16px] leading-[1.75] text-[#5A5249]">{t.sub}</motion.p>
@@ -129,13 +153,19 @@ export default function HeroV2() {
             </motion.div>
           </div>
 
-          {/* RIGHT — portrait with analysis overlay */}
-          <motion.div initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease }} className="relative">
-            <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[480px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]">
-              <img src={IMG.heroPortrait} alt="AgentTefi image intelligence" className="w-full h-full object-cover" />
+          {/* RIGHT — living portrait: Ken Burns + cursor tilt + analysis overlay */}
+          <motion.div initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease }} className="relative" style={{ perspective: 1100 }}>
+            <motion.div
+              ref={portraitRef}
+              onPointerMove={onPortraitMove}
+              onPointerLeave={onPortraitLeave}
+              style={{ rotateX: rotX, rotateY: rotY }}
+              className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[480px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]"
+            >
+              <img src={IMG.heroPortrait} alt="AgentTefi image intelligence" className="w-full h-full object-cover animate-kenburns" />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.18), transparent 50%)' }} />
               <ImageAnalysisOverlay labels={t.labels} />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
