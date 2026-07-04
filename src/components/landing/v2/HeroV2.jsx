@@ -160,7 +160,8 @@ export default function HeroV2() {
               onPointerMove={onPortraitMove}
               onPointerLeave={onPortraitLeave}
               style={{ rotateX: rotX, rotateY: rotY }}
-              className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[480px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]"
+              style={{ aspectRatio: '864 / 496' }}
+              className="relative rounded-[28px] overflow-hidden w-full max-w-[560px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]"
             >
               <video
                 src="/video/hero.mp4"
