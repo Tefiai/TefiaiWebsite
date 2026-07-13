@@ -106,9 +106,10 @@ export default function HeroV2() {
     <section className="relative bg-[#F4EFE8] overflow-hidden pt-28 sm:pt-32 pb-16">
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 55% 45% at 82% 18%, rgba(168,135,74,0.10), transparent 70%)' }} />
 
-      <div className="relative z-10 w-full max-w-[1180px] mx-auto px-6 sm:px-10">
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_700px] gap-10 lg:gap-12 items-center">
           {/* HEADLINE */}
-          <div className="max-w-[680px]">
+          <div>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-5">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-[#A8874A]/35 bg-[#A8874A]/[0.08] px-4 py-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
@@ -152,13 +153,14 @@ export default function HeroV2() {
             </motion.div>
           </div>
 
-          {/* Contained crisp video — shown near its native size so the low-res source stays sharp (no blur, no upscaling) */}
-          <div className="mt-11 sm:mt-12 max-w-[760px]">
+          {/* Crisp video — right column, near native size so the low-res source stays sharp */}
+          <div className="w-full">
             <div className="relative rounded-[22px] overflow-hidden border border-[#211C18]/8 shadow-[0_36px_74px_-30px_rgba(33,28,24,0.42)]" style={{ aspectRatio: '864 / 496' }}>
               <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.10), transparent 55%)' }} />
             </div>
           </div>
+        </div>
 
         {/* trust bar */}
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.0 }} className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
