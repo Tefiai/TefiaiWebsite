@@ -52,6 +52,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Kill stray horizontal overflow (toast container / decorative section offsets)
+   without breaking sticky/fixed elements — clip, not hidden. */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* Premium scrollbar */
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: #0C0A07; }
