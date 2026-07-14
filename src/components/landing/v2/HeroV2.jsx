@@ -153,13 +153,25 @@ export default function HeroV2() {
             </motion.div>
           </div>
 
-          {/* Crisp video — right column, near native size so the low-res source stays sharp */}
-          <div className="w-full">
-            <div className="relative rounded-[22px] overflow-hidden border border-[#211C18]/8 shadow-[0_36px_74px_-30px_rgba(33,28,24,0.42)]" style={{ aspectRatio: '864 / 496' }}>
+          {/* Crisp video — right column, premium framed: ambient glow + layered frame + live analysis chips */}
+          <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.2 }} className="w-full relative">
+            {/* ambient gold glow */}
+            <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.22), transparent 72%)', filter: 'blur(26px)' }} />
+            {/* soft blush accent */}
+            <div className="absolute -bottom-10 -left-8 w-40 h-40 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(231,211,203,0.5), transparent 70%)', filter: 'blur(30px)' }} />
+            <div className="relative rounded-[24px] overflow-hidden ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_90px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
               <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
-              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.10), transparent 55%)' }} />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.16), transparent 52%)' }} />
+              {/* subtle inner highlight for glassy premium edge */}
+              <div className="absolute inset-0 pointer-events-none rounded-[24px]" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
+              <ImageAnalysisOverlay labels={t.labels} />
             </div>
-          </div>
+            {/* floating status chip */}
+            <div className="absolute -bottom-4 right-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#211C18]/8 px-4 py-2 shadow-[0_14px_30px_-12px_rgba(33,28,24,0.4)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1F9E6B] animate-pulse-dot" />
+              <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Live analysis</span>
+            </div>
+          </motion.div>
         </div>
 
         {/* trust bar */}
