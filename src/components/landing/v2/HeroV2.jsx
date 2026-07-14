@@ -103,24 +103,11 @@ export default function HeroV2() {
   const onPortraitLeave = () => { mx.set(0); my.set(0); };
 
   return (
-    <section className="relative bg-[#F4EFE8] overflow-hidden pt-32 sm:pt-36 pb-16 min-h-[86vh] flex items-center">
-      {/* Background video — soft-focus + scale reads as cinematic depth, not low-res */}
-      <div className="absolute inset-0 overflow-hidden">
-        <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline
-          className="w-full h-full object-cover scale-[1.08]"
-          style={{ filter: 'blur(2.2px) saturate(1.06) contrast(1.02)' }} />
-      </div>
-      {/* Readability scrim — strong behind the text, clears right so the video shows */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(244,239,232,0.9) 0%, rgba(244,239,232,0.62) 32%, rgba(244,239,232,0.22) 58%, rgba(244,239,232,0.05) 82%)' }} />
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F4EFE8] to-transparent pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F4EFE8] to-transparent pointer-events-none" />
-      {/* cinematic vignette + fine film grain */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 95% 88% at 55% 45%, transparent 55%, rgba(23,20,15,0.16) 100%)' }} />
-      <div className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")", backgroundSize: '220px 220px' }} />
+    <section className="relative bg-[#F4EFE8] overflow-hidden pt-28 sm:pt-32 pb-16">
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 55% 45% at 82% 18%, rgba(168,135,74,0.10), transparent 70%)' }} />
 
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_640px] gap-10 lg:gap-12 items-center">
+      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_740px] gap-10 lg:gap-12 items-center">
           {/* HEADLINE */}
           <div>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-5">
@@ -166,10 +153,25 @@ export default function HeroV2() {
             </motion.div>
           </div>
 
-          {/* right column intentionally open — the video lives in the background; floating analysis chips give it the AI moment */}
-          <div className="relative hidden lg:block h-[380px] pointer-events-none">
-            <ImageAnalysisOverlay labels={t.labels} />
-          </div>
+          {/* BIG side video — premium framed: ambient glow + layered frame + live analysis chips.
+              740px column stays under the source's native 864px, so it's large AND crisp. */}
+          <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.2 }} className="w-full relative">
+            {/* ambient gold glow */}
+            <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.22), transparent 72%)', filter: 'blur(26px)' }} />
+            {/* soft blush accent */}
+            <div className="absolute -bottom-10 -left-8 w-40 h-40 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(231,211,203,0.5), transparent 70%)', filter: 'blur(30px)' }} />
+            <div className="relative rounded-[26px] overflow-hidden ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.16), transparent 52%)' }} />
+              <div className="absolute inset-0 pointer-events-none rounded-[26px]" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
+              <ImageAnalysisOverlay labels={t.labels} />
+            </div>
+            {/* floating status chip */}
+            <div className="absolute -bottom-4 right-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#211C18]/8 px-4 py-2 shadow-[0_14px_30px_-12px_rgba(33,28,24,0.4)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1F9E6B] animate-pulse-dot" />
+              <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Live analysis</span>
+            </div>
+          </motion.div>
         </div>
 
         {/* trust bar */}
