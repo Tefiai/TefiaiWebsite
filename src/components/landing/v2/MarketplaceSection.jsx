@@ -24,6 +24,12 @@ export default function MarketplaceSection() {
           <span className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow}</span>
           <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#211C18] mt-4">{t.title}</h2>
           <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
+          {/* curated brands line */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {['Totême', 'The Row', 'COS', 'Khaite', 'Max Mara', 'Sézanne', 'Arket'].map((b) => (
+              <span key={b} className="font-serif italic text-[15px] text-[#8C7B6B] tracking-wide">{b}</span>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
