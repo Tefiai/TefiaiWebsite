@@ -19,31 +19,20 @@ const Frame = ({ label, children }) => (
 );
 
 export function ColorAnalysisMini() {
-  const best = ['#E4D2BE', '#CBB08A', '#B8946A', '#9A7748', '#7A5C34', '#D9C7BE', '#B49C92', '#4A5A44'];
+  // Real product video: the AI color-analysis experience, filling the card.
   return (
-    <Frame label="Color Analysis">
-      {/* analyzed portrait with scan brackets */}
-      <div className="relative rounded-xl overflow-hidden h-[104px] mb-2.5">
-        <img src={PEOPLE.beautyHeadshot} alt="" className="w-full h-full object-cover object-top" />
-        <span className="absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-[#A8874A]" />
-        <span className="absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-[#A8874A]" />
-        <span className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-[#A8874A]" />
-        <span className="absolute bottom-1.5 right-1.5 w-3 h-3 border-b border-r border-[#A8874A]" />
-        <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 bg-[#211C18]/85 backdrop-blur-sm rounded-full px-2.5 py-0.5 text-[8.5px] tracking-[0.12em] uppercase text-[#E7D3CB]">Analyzing…</span>
-      </div>
-      <div className="rounded-xl bg-white/70 border border-black/5 px-3 py-2">
-        <div className="flex items-baseline justify-between">
-          <div className="font-serif text-[15px] text-[#211C18] leading-tight">Soft Autumn</div>
-          <div className="text-[8.5px] tracking-[0.12em] uppercase text-[#A8874A]">Warm · Medium</div>
-        </div>
-      </div>
-      <div className="mt-2 text-[8.5px] tracking-[0.16em] uppercase text-[#8C7B6B] mb-1">Your best colors</div>
-      <div className="grid grid-cols-8 gap-1">
-        {best.map((c, i) => (
-          <span key={i} className="aspect-square rounded-md border border-black/5 transition-transform duration-500 group-hover:scale-105" style={{ background: c, transitionDelay: `${i * 30}ms` }} />
-        ))}
-      </div>
-    </Frame>
+    <div className="relative w-full h-full overflow-hidden">
+      <video
+        src="/video/color-analysis.mp4"
+        autoPlay muted loop playsInline
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.28), transparent 45%)' }} />
+      <span className="absolute top-3 left-3 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-2.5 py-1">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
+        <span className="text-[8.5px] tracking-[0.16em] uppercase text-[#E7D3CB]">AI Color Analysis</span>
+      </span>
+    </div>
   );
 }
 
