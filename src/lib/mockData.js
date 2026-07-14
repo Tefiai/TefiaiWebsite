@@ -115,11 +115,11 @@ export const CLOSET_GAPS = [
 ];
 
 export const TRYON_LOOKS = [
-  { name: 'Cream Power Suit', img: PEOPLE.creamSuit },
-  { name: 'Black Evening Dress', img: PEOPLE.blackEvening },
-  { name: 'White Shirt & Denim', img: PEOPLE.whiteShirtJeans },
-  { name: 'Trench Coat Look', img: PEOPLE.trench },
-  { name: 'Resort Dress', img: PEOPLE.blushMaxi },
+  // Official editorial photography (HD)
+  { name: 'The Mirror Moment', img: '/ui/tryon-1.jpg' },
+  { name: 'Three Ways to Wear It', img: '/ui/tryon-2.jpg' },
+  { name: 'Virtual Try-On', img: '/ui/tryon-3.jpg' },
+  { name: 'First Impression Power', img: '/ui/tryon-4.jpg' },
 ];
 
 export const PRICING_PLANS = [

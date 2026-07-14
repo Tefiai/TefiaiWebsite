@@ -1,13 +1,12 @@
 import React from 'react';
 import { Reveal, Btn } from './ui';
-import { IMG } from '@/lib/v2assets';
 
 export default function CTASection({
   title = 'Your Best Look is Data-Driven. Your Confidence is Real.',
   sub = 'Join the women building a personal image they trust — backed by color science, style intelligence, and AI try-on.',
   ctaLabel = 'Get Started',
   to = '/onboarding',
-  image = IMG.ctaPortrait,
+  image = '/ui/cta-closet.jpg',
   id = 'cta',
 }) {
   return (

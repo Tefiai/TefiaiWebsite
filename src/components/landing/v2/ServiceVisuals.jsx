@@ -103,9 +103,9 @@ export function TryOnMini() {
   ];
   return (
     <Frame label="Virtual Try-On">
-      {/* real try-on canvas: the model wearing the look */}
+      {/* real try-on canvas: the model wearing the look (HD editorial crop) */}
       <div className="relative rounded-xl overflow-hidden h-[108px] mb-2.5">
-        <img src={PEOPLE.tanWideleg} alt="" className="w-full h-full object-cover object-top" />
+        <img src="/ui/tryon-mini.jpg" alt="" className="w-full h-full object-cover" />
         <span className="absolute top-1.5 left-1.5 w-3 h-3 border-t border-l border-[#A8874A]" />
         <span className="absolute top-1.5 right-1.5 w-3 h-3 border-t border-r border-[#A8874A]" />
         <span className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b border-l border-[#A8874A]" />

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useLang } from '@/lib/LanguageContext';
-import { StyleAvatarCard } from './cards';
-import { STYLE_AVATARS } from '@/lib/mockData';
+import { Btn } from './ui';
 
 const copy = {
   en: { eyebrow: 'Define your aesthetic', title: 'Find Your Style Identity', sub: 'Six signature directions, each engineered around silhouette, palette, and intent. Choose your starting point — AgentTefi refines the rest.', cta: 'Build My Style Avatar' },
@@ -27,11 +26,7 @@ export default function StyleIdentitySection() {
           <img src="/ui/style-builder.jpg" alt="Style Avatar builder — Body & Fit, Lifestyle, Preferences, Style DNA" className="w-full h-auto" loading="lazy" />
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
-          {STYLE_AVATARS.map((avatar, i) => (
-            <StyleAvatarCard key={avatar.name} avatar={avatar} index={i} ctaLabel={t.cta} />
-          ))}
-        </div>
+        <div className="mt-10 text-center"><Btn to="/style-avatar">{t.cta}</Btn></div>
       </div>
     </section>
   );

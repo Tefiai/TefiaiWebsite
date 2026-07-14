@@ -32,12 +32,12 @@ export default function ClosetScannerSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          {/* The scan's payoff — the official Wardrobe Overview dashboard */}
+          {/* The scan, live — official editorial: AI recognizing every piece in a real closet */}
           <div className="relative rounded-[26px] overflow-hidden border border-[#2A2420]/10 shadow-[0_50px_90px_-36px_rgba(33,28,24,0.5)]">
-            <img src="/ui/wardrobe-dashboard.jpg" alt="Wardrobe Overview — 432 items, 128 outfits, style score" className="w-full h-auto" loading="lazy" />
+            <img src="/ui/closet-scan.jpg" alt="Wardrobe scan — 86 items recognized, 5 high-impact gaps" className="w-full h-auto" loading="lazy" />
             <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
-              <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">Your wardrobe, decoded</span>
+              <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">Scanning live</span>
             </span>
           </div>
         </Reveal>
