@@ -32,9 +32,10 @@ export default function ClosetScannerSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          {/* The scan, live — official editorial: AI recognizing every piece in a real closet */}
+          {/* The scan, live — official product video: AI recognizing every piece in a real closet */}
           <div className="relative rounded-[26px] overflow-hidden border border-[#2A2420]/10 shadow-[0_50px_90px_-36px_rgba(33,28,24,0.5)]">
-            <img src="/ui/closet-scan.jpg" alt="Wardrobe scan — 86 items recognized, 5 high-impact gaps" className="w-full h-auto" loading="lazy" />
+            <video src="/video/closet-scan.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline className="w-full h-auto" />
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.12), transparent 45%)' }} />
             <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
               <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">Scanning live</span>
