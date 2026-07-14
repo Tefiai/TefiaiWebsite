@@ -190,10 +190,11 @@ export const GENERATED_OUTFITS = [
 export const MARKET_BRANDS = ['THE ROW', 'TOTÊME', 'KHAITE', 'COS', 'ARKET', 'SÉZANE', 'MASSIMO DUTTI'];
 
 export const MARKET_PRODUCTS = [
-  { img: PEOPLE.tanWideleg, name: 'Pleated Wide Trouser', brand: 'Totême', price: '$320', match: 96, why: 'Completes 14 outfits' },
-  { img: PEOPLE.creamDuster, name: 'Longline Wool Coat', brand: 'The Row', price: '$540', match: 94, why: 'Your missing neutral layer' },
-  { img: PEOPLE.whiteShirtClassic, name: 'Silk Poplin Shirt', brand: 'COS', price: '$110', match: 92, why: 'Matches your palette' },
-  { img: PEOPLE.blackBag, name: 'Structured Leather Tote', brand: 'Khaite', price: '$390', match: 89, why: 'Anchors neutral looks' },
+  // Real product photography (sliced from the official garment-rail shot)
+  { img: '/ui/product-trouser.jpg', name: 'Pleated Wide Trouser', brand: 'Totême', price: '$320', match: 96, why: 'Completes 14 outfits' },
+  { img: '/ui/product-shirt.jpg', name: 'Silk Poplin Shirt', brand: 'COS', price: '$110', match: 94, why: 'Matches your palette' },
+  { img: '/ui/product-coat.jpg', name: 'Longline Wool Coat', brand: 'The Row', price: '$540', match: 92, why: 'Your missing neutral layer' },
+  { img: '/ui/product-dress.jpg', name: 'Draped Evening Dress', brand: 'Khaite', price: '$420', match: 89, why: 'Your evening gap' },
   { img: PEOPLE.blushMaxi, name: 'Bias Slip Dress', brand: 'Sézanne', price: '$180', match: 87, why: 'Soft Autumn evening' },
   { img: PEOPLE.offShoulderKnit, name: 'Merino Knit', brand: 'Arket', price: '$95', match: 85, why: 'Warm-neutral basic' },
 ];

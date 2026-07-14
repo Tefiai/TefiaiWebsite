@@ -4,8 +4,9 @@ import { Eyebrow, Btn, ease } from './ui';
 import ImageAnalysisOverlay from './ImageAnalysisOverlay';
 
 // Reusable product-page hero. `title` may include a `highlight` for the gold italic line.
+// Pass `video` (mp4 path) to show a playing product video instead of `image`.
 export default function PageHero({
-  eyebrow, title, highlight, sub, primary, secondary, image, labels, score, analysis = false,
+  eyebrow, title, highlight, sub, primary, secondary, image, video, labels, score, analysis = false,
 }) {
   return (
     <section className="relative bg-[#F4EFE8] overflow-hidden pt-32 sm:pt-36 pb-16 sm:pb-20 px-6 sm:px-10">
@@ -28,7 +29,9 @@ export default function PageHero({
 
         <motion.div initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease }} className="relative">
           <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-w-[470px] mx-auto lg:ml-auto shadow-[0_40px_80px_-30px_rgba(33,28,24,0.4)]">
-            <img src={image} alt="" className="w-full h-full object-cover" />
+            {video
+              ? <video src={video} poster={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+              : <img src={image} alt="" className="w-full h-full object-cover" />}
             {analysis && <ImageAnalysisOverlay labels={labels} score={score} />}
             {!analysis && <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.22), transparent 45%)' }} />}
           </div>

@@ -22,6 +22,11 @@ export default function StyleIdentitySection() {
           <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
         </div>
 
+        {/* How your identity is built — official 4-step builder UI */}
+        <div className="mt-12 rounded-[26px] overflow-hidden border border-[#2A2420]/8 shadow-[0_40px_80px_-36px_rgba(33,28,24,0.35)] bg-white">
+          <img src="/ui/style-builder.jpg" alt="Style Avatar builder — Body & Fit, Lifestyle, Preferences, Style DNA" className="w-full h-auto" loading="lazy" />
+        </div>
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
           {STYLE_AVATARS.map((avatar, i) => (
             <StyleAvatarCard key={avatar.name} avatar={avatar} index={i} ctaLabel={t.cta} />

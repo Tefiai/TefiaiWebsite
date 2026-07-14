@@ -2,7 +2,6 @@ import React from 'react';
 import { useLang } from '@/lib/LanguageContext';
 import { Reveal, Btn } from './ui';
 import { SCAN_STEPS } from '@/lib/mockData';
-import ClosetScanUI from './ClosetScanUI';
 
 const copy = {
   en: { eyebrow: 'Closet Scanner · AI-First', title: 'Scan your closet. Let AI do the understanding.', sub: 'AgentTefi recognizes every piece, organizes your wardrobe, and builds real outfits from what you already own — understanding first, styling second.', cta: 'Scan My Closet' },
@@ -33,7 +32,14 @@ export default function ClosetScannerSection() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ClosetScanUI />
+          {/* The scan's payoff — the official Wardrobe Overview dashboard */}
+          <div className="relative rounded-[26px] overflow-hidden border border-[#2A2420]/10 shadow-[0_50px_90px_-36px_rgba(33,28,24,0.5)]">
+            <img src="/ui/wardrobe-dashboard.jpg" alt="Wardrobe Overview — 432 items, 128 outfits, style score" className="w-full h-auto" loading="lazy" />
+            <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
+              <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">Your wardrobe, decoded</span>
+            </span>
+          </div>
         </Reveal>
       </div>
     </section>

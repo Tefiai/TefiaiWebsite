@@ -39,7 +39,7 @@ export default function ColorAnalysis() {
         sub="Discover the colors, metals, makeup tones, and outfit palettes that make you look naturally elevated — decoded from your skin, undertone, and contrast."
         primary={{ label: 'Discover My Colors', to: '/onboarding' }}
         secondary={{ label: 'See Pricing', to: '/pricing' }}
-        image={PEOPLE.beigeBlazer}
+        video="/video/color-analysis.mp4"
         analysis
         score={CA.matchScore}
         labels={[
