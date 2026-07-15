@@ -153,7 +153,7 @@ export function PricingCard({ plan, index = 0 }) {
       transition={{ duration: 0.7, ease, delay: index * 0.1 }}
       className={`relative rounded-3xl p-8 flex flex-col ${dark ? 'bg-[#17140F] text-white shadow-[0_40px_80px_-30px_rgba(33,28,24,0.6)] lg:-translate-y-4' : 'bg-white text-[#211C18] border border-[#2A2420]/8'}`}
     >
-      {dark && <span className="absolute top-6 right-6 text-[9px] tracking-[0.18em] uppercase bg-[#A8874A] text-[#17140F] px-3 py-1 rounded-full font-semibold">Most Popular</span>}
+      {dark && <span className="absolute top-6 right-6 text-[9px] tracking-[0.18em] uppercase bg-[#A8874A] text-[#17140F] px-3 py-1 rounded-full font-semibold">{plan.popular || 'Most Popular'}</span>}
       <h3 className="font-serif text-[1.6rem]">{plan.name}</h3>
       <div className="mt-4 flex items-end gap-1">
         <span className="font-serif text-[3rem] leading-none">{plan.price}</span>

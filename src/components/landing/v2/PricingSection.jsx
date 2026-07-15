@@ -2,7 +2,7 @@ import React from 'react';
 import { useLang } from '@/lib/LanguageContext';
 import { Reveal } from './ui';
 import { PricingCard } from './cards';
-import { PRICING_PLANS } from '@/lib/mockData';
+import { PRICING_PLANS_I18N } from '@/lib/mockData';
 
 const copy = {
   en: { eyebrow: 'Pricing', title: 'One Membership. Your Whole Image, Handled.', sub: 'Start free. Upgrade when you want the full intelligence.' },
@@ -13,6 +13,7 @@ const copy = {
 export default function PricingSection() {
   const { lang } = useLang();
   const t = copy[lang] || copy.en;
+  const PRICING_PLANS = PRICING_PLANS_I18N[lang] || PRICING_PLANS_I18N.en;
 
   return (
     <section id="pricing" className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">

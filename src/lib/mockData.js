@@ -140,6 +140,34 @@ export const PRICING_PLANS = [
   },
 ];
 
+// Trilingual pricing (single source for the Pricing page + home PricingSection)
+export const PRICING_PLANS_I18N = {
+  en: [
+    { name: 'Free', price: '$0', cadence: '/month', highlight: false, cta: 'Get Started', popular: 'Most Popular',
+      features: ['Basic style quiz', 'Limited color preview', '3 outfit recommendations', 'Basic trend feed'] },
+    { name: 'Premium', price: '$29', cadence: '/month', highlight: true, cta: 'Start Premium', popular: 'Most Popular',
+      features: ['Full color analysis', 'Style avatar', 'Virtual try-on', 'Wardrobe dashboard', 'Daily outfit recommendations', 'Trend match score', 'Shopping intelligence'] },
+    { name: 'Concierge', price: '$79', cadence: '/month', highlight: false, cta: 'Start Concierge', popular: 'Most Popular',
+      features: ['Everything in Premium', 'Human stylist review', 'Event styling', 'Travel packing', 'Monthly image report', 'Private style direction'] },
+  ],
+  es: [
+    { name: 'Gratis', price: '$0', cadence: '/mes', highlight: false, cta: 'Empezar', popular: 'Más Popular',
+      features: ['Quiz de estilo básico', 'Vista previa de color limitada', '3 recomendaciones de outfit', 'Feed de tendencias básico'] },
+    { name: 'Premium', price: '$29', cadence: '/mes', highlight: true, cta: 'Empezar Premium', popular: 'Más Popular',
+      features: ['Análisis de color completo', 'Avatar de estilo', 'Prueba virtual', 'Panel de guardarropa', 'Recomendaciones diarias de outfit', 'Puntaje de tendencia', 'Inteligencia de compras'] },
+    { name: 'Concierge', price: '$79', cadence: '/mes', highlight: false, cta: 'Empezar Concierge', popular: 'Más Popular',
+      features: ['Todo lo de Premium', 'Revisión de estilista humano', 'Estilo para eventos', 'Maleta de viaje', 'Reporte de imagen mensual', 'Dirección de estilo privada'] },
+  ],
+  pt: [
+    { name: 'Grátis', price: '$0', cadence: '/mês', highlight: false, cta: 'Começar', popular: 'Mais Popular',
+      features: ['Quiz de estilo básico', 'Prévia de cor limitada', '3 recomendações de look', 'Feed de tendências básico'] },
+    { name: 'Premium', price: '$29', cadence: '/mês', highlight: true, cta: 'Começar Premium', popular: 'Mais Popular',
+      features: ['Análise de cor completa', 'Avatar de estilo', 'Prova virtual', 'Painel de guarda-roupa', 'Recomendações diárias de look', 'Pontuação de tendência', 'Inteligência de compras'] },
+    { name: 'Concierge', price: '$79', cadence: '/mês', highlight: false, cta: 'Começar Concierge', popular: 'Mais Popular',
+      features: ['Tudo do Premium', 'Revisão de estilista humano', 'Estilo para eventos', 'Mala de viagem', 'Relatório de imagem mensal', 'Direção de estilo privada'] },
+  ],
+};
+
 export const TODAYS_LOOK = {
   items: ['Cream blazer', 'Silk camisole', 'Wide-leg trousers', 'Gold hoops', 'Black structured bag'],
   why: [
