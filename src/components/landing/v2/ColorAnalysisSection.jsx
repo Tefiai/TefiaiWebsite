@@ -26,8 +26,8 @@ export default function ColorAnalysisSection() {
   return (
     <section id="color" className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* video — premium framed, left for rhythm against the scanner section */}
-        <Reveal>
+        {/* video — desktop: left for rhythm. mobile: drops below the text (order) so two videos never stack together */}
+        <Reveal className="order-2 lg:order-1">
           <div className="relative">
             <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 45% 45%, rgba(168,135,74,0.2), transparent 72%)', filter: 'blur(26px)' }} />
             <div className="relative rounded-[26px] overflow-hidden ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
@@ -42,7 +42,7 @@ export default function ColorAnalysisSection() {
         </Reveal>
 
         {/* copy + palette */}
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="order-1 lg:order-2">
           <span className="inline-flex items-center gap-2.5 text-[11px] tracking-[0.3em] uppercase text-[#A8874A]"><span className="w-6 h-px bg-[#A8874A]" />{t.eyebrow}</span>
           <h2 className="font-serif text-[2rem] sm:text-[2.7rem] leading-[1.1] text-[#211C18] mt-4">{t.title}</h2>
           <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5 max-w-[460px]">{t.sub}</p>
