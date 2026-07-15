@@ -3,7 +3,6 @@ import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal, Btn } from '@/components/landing/v2/ui';
-import { IMG } from '@/lib/v2assets';
 import { STYLE_DNA, AVATAR_TYPES } from '@/lib/mockData';
 
 const TABS = {
@@ -47,7 +46,7 @@ export default function StyleAvatar() {
         sub="AgentTefi turns your taste, body, lifestyle, and goals into a personalized style identity — a digital twin that knows exactly what works on you."
         primary={{ label: 'Create My Avatar', to: '/onboarding' }}
         secondary={{ label: 'See How It Works', to: '/virtual-try-on' }}
-        image={IMG.firstImpression}
+        image="/ui/look-1.jpg"
       />
 
       {/* Builder */}
@@ -55,8 +54,20 @@ export default function StyleAvatar() {
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="The Builder" title="Your Style, Engineered" sub="Tune the inputs, and AgentTefi composes your Style DNA in real time." />
 
+          {/* the avatar, in motion */}
+          <Reveal>
+            <div className="mt-12 mx-auto max-w-[820px] relative rounded-[26px] overflow-hidden bg-[#17140F] ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/style-avatar-page.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.28), transparent 55%)' }} />
+              <span className="absolute bottom-4 left-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.4)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
+                <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Your digital twin</span>
+              </span>
+            </div>
+          </Reveal>
+
           {/* tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mt-10">
+          <div className="flex flex-wrap justify-center gap-2 mt-12">
             {tabKeys.map((k) => (
               <button
                 key={k}
@@ -70,7 +81,7 @@ export default function StyleAvatar() {
             ))}
           </div>
 
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr_0.9fr] gap-5 mt-10 items-start">
+          <div className="grid lg:grid-cols-2 gap-5 mt-10 items-start max-w-[1000px] mx-auto">
             {/* left: inputs */}
             <Reveal>
               <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7">
@@ -123,23 +134,6 @@ export default function StyleAvatar() {
                 </div>
               </div>
             </Reveal>
-
-            {/* right: preview */}
-            <Reveal delay={0.16}>
-              <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-4">
-                <div className="rounded-2xl overflow-hidden aspect-[3/4]">
-                  <img src={IMG.heroPortrait} alt="Avatar preview" className="w-full h-full object-cover" />
-                </div>
-                <div className="grid grid-cols-2 gap-3 mt-3">
-                  {[IMG.firstImpression, IMG.streetFashion].map((src, i) => (
-                    <div key={i} className="rounded-xl overflow-hidden aspect-square">
-                      <img src={src} alt="" className="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-                <p className="text-center text-[12px] text-[#8C7B6B] mt-4">Curated looks for your avatar</p>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -159,7 +153,7 @@ export default function StyleAvatar() {
         </div>
       </section>
 
-      <CTASection title="Meet the Most Confident Version of You." sub="Build your Style Avatar and let every outfit decision start from a place of certainty." ctaLabel="Create My Avatar" image={IMG.laughingDressed} />
+      <CTASection title="Meet the Most Confident Version of You." sub="Build your Style Avatar and let every outfit decision start from a place of certainty." ctaLabel="Create My Avatar" image="/ui/look-6.jpg" />
     </MarketingLayout>
   );
 }
