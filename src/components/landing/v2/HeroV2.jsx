@@ -104,9 +104,9 @@ export default function HeroV2() {
 
   return (
     <section className="relative overflow-hidden min-h-[94vh] flex items-center bg-[#17140F]">
-      {/* Background video — the cinematic full-bleed moment */}
-      <div className="absolute inset-0">
-        <video src="/video/hero-bg.mp4" autoPlay muted loop playsInline poster={IMG.heroPortrait} className="w-full h-full object-cover" />
+      {/* Background video — the cinematic full-bleed moment (no poster: avoids a still-image flash) */}
+      <div className="absolute inset-0 bg-[#17140F]">
+        <video src="/video/hero-bg.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
       </div>
       {/* Scrims: darken left for the headline, warm the depth, blend into the cream body below */}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(15,12,9,0.86) 0%, rgba(15,12,9,0.6) 42%, rgba(15,12,9,0.24) 78%, rgba(15,12,9,0.12) 100%)' }} />
@@ -165,8 +165,8 @@ export default function HeroV2() {
           {/* right — the original side video, framed over the background */}
           <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.25 }} className="hidden lg:block relative">
             <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.28), transparent 72%)', filter: 'blur(28px)' }} />
-            <div className="relative rounded-[24px] overflow-hidden ring-1 ring-white/20 border border-white/25 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+            <div className="relative rounded-[24px] overflow-hidden bg-[#211C18] ring-1 ring-white/20 border border-white/25 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.22), transparent 52%)' }} />
               <ImageAnalysisOverlay labels={t.labels} />
             </div>

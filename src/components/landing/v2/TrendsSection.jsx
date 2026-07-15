@@ -1,29 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import { Reveal, Btn } from './ui';
 
-// Real Fall/Winter 2026 trend intelligence — sourced from the six-trend board.
+// Real FW26 trend intelligence — sliced from the six-trend board.
 const TRENDS = [
-  { img: '/ui/trend-power.jpg',   name: 'Power Shoulder',  cat: 'Tailoring',  note: 'Structured shoulders return to the boardroom.', rising: '+34%', match: 92 },
-  { img: '/ui/trend-wideleg.jpg', name: 'Wide Leg',        cat: 'Silhouette', note: 'Floor-grazing trousers, fluid and unhurried.', rising: '+28%', match: 89 },
-  { img: '/ui/trend-brown.jpg',   name: 'Chocolate Brown', cat: 'Colour',     note: 'The season’s defining neutral, head to toe.', rising: '+41%', match: 94 },
-  { img: '/ui/trend-sheer.jpg',   name: 'Sheer Layers',    cat: 'Evening',    note: 'Quiet provocation for after dark.', rising: '+19%', match: 81 },
-  { img: '/ui/trend-ballet.jpg',  name: 'Ballet Flat',     cat: 'Footwear',   note: 'The off-duty shoe of the moment.', rising: '+23%', match: 86 },
-  { img: '/ui/trend-gold.jpg',    name: 'Minimal Gold',    cat: 'Jewellery',  note: 'One considered piece, nothing more.', rising: '+17%', match: 88 },
+  { img: '/ui/trend-power.jpg',   name: 'Power Shoulder',  cat: 'Tailoring',  group: 'Silhouette', rising: '+34%' },
+  { img: '/ui/trend-wideleg.jpg', name: 'Wide Leg',        cat: 'Silhouette', group: 'Silhouette', rising: '+28%' },
+  { img: '/ui/trend-brown.jpg',   name: 'Chocolate Brown', cat: 'Colour',     group: 'Colour',     rising: '+41%' },
+  { img: '/ui/trend-sheer.jpg',   name: 'Sheer Layers',    cat: 'Evening',    group: 'Details',    rising: '+19%' },
+  { img: '/ui/trend-ballet.jpg',  name: 'Ballet Flat',     cat: 'Footwear',   group: 'Details',    rising: '+23%' },
+  { img: '/ui/trend-gold.jpg',    name: 'Minimal Gold',    cat: 'Jewellery',  group: 'Details',    rising: '+17%' },
 ];
+const FILTERS = ['All', 'Silhouette', 'Colour', 'Details'];
 
 const copy = {
-  en: { eyebrow: 'Trend Intelligence', title: 'What’s Rising — Filtered to What Suits You', sub: 'Live runway and street signals, matched against your palette and body. You see only the trends worth your attention.', cta: 'See All Trends', rising: 'rising', match: 'you' },
-  es: { eyebrow: 'Inteligencia de Tendencias', title: 'Lo Que Sube — Filtrado a Lo Que Te Favorece', sub: 'Señales en vivo de pasarela y calle, cruzadas con tu paleta y cuerpo. Ves solo las tendencias que valen tu atención.', cta: 'Ver Todas las Tendencias', rising: 'subiendo', match: 'para ti' },
-  pt: { eyebrow: 'Inteligência de Tendências', title: 'O Que Está em Alta — Filtrado ao Que Combina', sub: 'Sinais ao vivo de passarela e rua, cruzados com sua paleta e corpo. Você vê só as tendências que valem sua atenção.', cta: 'Ver Todas as Tendências', rising: 'em alta', match: 'pra você' },
+  en: { eyebrow: 'Trend Intelligence', title: 'What’s Rising — Filtered to What Suits You', sub: 'Live runway and street signals, matched against your palette and body.', cta: 'See All Trends' },
+  es: { eyebrow: 'Inteligencia de Tendencias', title: 'Lo Que Sube — Filtrado a Lo Que Te Favorece', sub: 'Señales en vivo de pasarela y calle, cruzadas con tu paleta y cuerpo.', cta: 'Ver Todas las Tendencias' },
+  pt: { eyebrow: 'Inteligência de Tendências', title: 'O Que Está em Alta — Filtrado ao Que Combina', sub: 'Sinais ao vivo de passarela e rua, cruzados com sua paleta e corpo.', cta: 'Ver Todas as Tendências' },
 };
 
 export default function TrendsSection() {
   const { lang } = useLang();
   const t = copy[lang] || copy.en;
   const navigate = useNavigate();
+  const [f, setF] = useState('All');
+  const shown = f === 'All' ? TRENDS : TRENDS.filter((x) => x.group === f);
 
   return (
     <section id="trends" className="relative bg-[#17140F] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
@@ -35,9 +38,19 @@ export default function TrendsSection() {
           <p className="text-white/55 text-[15px] leading-[1.7] mt-5">{t.sub}</p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
-          {TRENDS.map((tr, i) => (
-            <Reveal key={tr.name} delay={i * 0.06}>
+        {/* interactive filter tabs */}
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
+          {FILTERS.map((x) => (
+            <button key={x} onClick={() => setF(x)}
+              className={`text-[12px] px-4 py-2 rounded-full border transition-all duration-200 ${f === x ? 'bg-[#E8D4A8] text-[#17140F] border-[#E8D4A8] font-semibold' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
+              {x}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+          {shown.map((tr, i) => (
+            <Reveal key={tr.name} delay={i * 0.05}>
               <div onClick={() => navigate('/trends')} className="group cursor-pointer rounded-3xl overflow-hidden bg-white/[0.04] border border-white/10 hover:border-[#A8874A]/40 hover:-translate-y-1.5 transition-all duration-300">
                 <div className="aspect-[4/5] overflow-hidden relative">
                   <img src={tr.img} alt={tr.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
