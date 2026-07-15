@@ -1,6 +1,7 @@
 import React from 'react';
 import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import HeroV2 from '@/components/landing/v2/HeroV2';
+import ConsultantShowcaseSection from '@/components/landing/v2/ConsultantShowcaseSection';
 import ClosetScannerSection from '@/components/landing/v2/ClosetScannerSection';
 import ColorAnalysisSection from '@/components/landing/v2/ColorAnalysisSection';
 import StyleAvatarSection from '@/components/landing/v2/StyleAvatarSection';
@@ -15,6 +16,7 @@ export default function HomeV2() {
   return (
     <MarketingLayout>
       <HeroV2 />
+      <Reveal variant="up"><ConsultantShowcaseSection /></Reveal>
       <Reveal variant="left"><ClosetScannerSection /></Reveal>
       <Reveal variant="right"><ColorAnalysisSection /></Reveal>
       <Reveal variant="up"><StyleAvatarSection /></Reveal>
