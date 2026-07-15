@@ -24,6 +24,19 @@ export default function ClosetScanner() {
       <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="The Workflow" title="Understanding First. Then Style." sub="AgentTefi doesn't just store your clothes — it understands them, so every outfit it builds is grounded in what you actually own." />
+
+          {/* The scan, live — official product video */}
+          <Reveal>
+            <div className="mt-12 mx-auto max-w-[840px] relative rounded-[26px] overflow-hidden bg-[#17140F] ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/closet-scan.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.2), transparent 55%)' }} />
+              <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
+                <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">Scanning live</span>
+              </span>
+            </div>
+          </Reveal>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {SCAN_STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.07}>

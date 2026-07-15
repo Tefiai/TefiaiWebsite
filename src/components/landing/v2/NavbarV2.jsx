@@ -8,9 +8,6 @@ const NAV = [
   { en: 'Color Analysis', es: 'Análisis de Color', pt: 'Análise de Cor', href: '/color-analysis' },
   { en: 'Style Avatar', es: 'Avatar de Estilo', pt: 'Avatar de Estilo', href: '/style-avatar' },
   { en: 'Closet Scanner', es: 'Escáner de Clóset', pt: 'Scanner de Closet', href: '/closet-scanner' },
-  { en: 'Try-On', es: 'Prueba Virtual', pt: 'Prova Virtual', href: '/virtual-try-on' },
-  { en: 'Trends', es: 'Tendencias', pt: 'Tendências', href: '/trends' },
-  { en: 'Marketplace', es: 'Marketplace', pt: 'Marketplace', href: '/marketplace' },
   { en: 'Pricing', es: 'Precios', pt: 'Preços', href: '/pricing' },
 ];
 
