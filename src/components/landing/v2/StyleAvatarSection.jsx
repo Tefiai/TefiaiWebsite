@@ -55,7 +55,7 @@ export default function StyleAvatarSection() {
         <div className="relative">
           <div className="absolute -inset-6 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 40%, rgba(168,135,74,0.2), transparent 72%)', filter: 'blur(26px)' }} />
           <div className="relative rounded-[26px] overflow-hidden bg-[#17140F] ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
-            <video src="/video/style-avatar.mp4" autoPlay muted loop playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover" />
+            <video src="/video/style-avatar.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.3), transparent 55%)' }} />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <span className="font-serif text-[1.15rem] text-white">{a.name}</span>

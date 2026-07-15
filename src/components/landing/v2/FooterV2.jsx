@@ -44,7 +44,7 @@ export default function FooterV2() {
           <div>
             <div className="flex flex-col leading-none">
               <span className="font-serif text-[1.4rem] tracking-[0.2em] uppercase">Agent Tefi</span>
-              <span className="text-[8px] tracking-[0.4em] text-[#B89A6B] uppercase mt-1.5">Personal Image Intelligence</span>
+              <span className="text-[9.5px] tracking-[0.36em] text-white uppercase mt-1.5">Personal Image Intelligence</span>
             </div>
             <p className="text-white/45 text-[13.5px] leading-[1.7] mt-5 max-w-[280px]">
               Your AI personal image consultant — colors, style, trends, and try-on, all backed by data.

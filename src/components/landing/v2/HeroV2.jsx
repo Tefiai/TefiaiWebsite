@@ -166,7 +166,7 @@ export default function HeroV2() {
           <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.25 }} className="hidden lg:block relative">
             <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.28), transparent 72%)', filter: 'blur(28px)' }} />
             <div className="relative rounded-[24px] overflow-hidden bg-[#211C18] ring-1 ring-white/20 border border-white/25 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
+              <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.22), transparent 52%)' }} />
               <ImageAnalysisOverlay labels={t.labels} />
             </div>

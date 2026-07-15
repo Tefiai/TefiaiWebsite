@@ -34,7 +34,7 @@ export default function ClosetScannerSection() {
         <Reveal delay={0.1}>
           {/* The scan, live — official product video: AI recognizing every piece in a real closet */}
           <div className="relative rounded-[26px] overflow-hidden border border-[#2A2420]/10 shadow-[0_50px_90px_-36px_rgba(33,28,24,0.5)]">
-            <video src="/video/closet-scan.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline className="w-full h-auto" />
+            <video src="/video/closet-scan.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-auto" />
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.12), transparent 45%)' }} />
             <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />

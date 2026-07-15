@@ -31,7 +31,7 @@ export default function ColorAnalysisSection() {
           <div className="relative">
             <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 45% 45%, rgba(168,135,74,0.2), transparent 72%)', filter: 'blur(26px)' }} />
             <div className="relative rounded-[26px] overflow-hidden ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/color-analysis.mp4" autoPlay muted loop playsInline className="w-full h-full object-cover" />
+              <video src="/video/color-analysis.mp4" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.16), transparent 52%)' }} />
               <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
