@@ -144,9 +144,6 @@ export default function HeroV2() {
             <button onClick={() => navigate('/onboarding')} className="inline-flex items-center gap-2 rounded-full bg-white text-[#211C18] text-[12px] tracking-[0.14em] uppercase font-semibold px-8 py-4 hover:bg-[#E8D4A8] hover:-translate-y-0.5 transition-all duration-200">
               {t.cta} <ArrowRight size={15} />
             </button>
-            <button onClick={seeHow} className="inline-flex items-center rounded-full border border-white/35 text-white text-[12px] tracking-[0.14em] uppercase font-medium px-7 py-4 hover:bg-white/10 transition-all duration-200">
-              {t.how}
-            </button>
           </motion.div>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-10 flex items-center gap-4">
