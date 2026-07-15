@@ -103,85 +103,72 @@ export default function HeroV2() {
   const onPortraitLeave = () => { mx.set(0); my.set(0); };
 
   return (
-    <section className="relative bg-[#F4EFE8] overflow-hidden pt-28 sm:pt-32 pb-16">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 55% 45% at 82% 18%, rgba(168,135,74,0.10), transparent 70%)' }} />
+    <section className="relative overflow-hidden min-h-[94vh] flex items-center bg-[#17140F]">
+      {/* Background video — the cinematic full-bleed moment */}
+      <div className="absolute inset-0">
+        <video src="/video/hero-bg.mp4" autoPlay muted loop playsInline poster={IMG.heroPortrait} className="w-full h-full object-cover" />
+      </div>
+      {/* Scrims: darken left for the headline, warm the depth, blend into the cream body below */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(15,12,9,0.86) 0%, rgba(15,12,9,0.6) 42%, rgba(15,12,9,0.24) 78%, rgba(15,12,9,0.12) 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(15,12,9,0.7), transparent 42%)' }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 60% 50% at 78% 28%, rgba(168,135,74,0.18), transparent 70%)' }} />
+      <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#F4EFE8] to-transparent pointer-events-none" />
+      {/* fine film grain */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")", backgroundSize: '220px 220px' }} />
 
-      <div className="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_740px] gap-10 lg:gap-12 items-center">
-          {/* HEADLINE */}
-          <div>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-5">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-[#A8874A]/35 bg-[#A8874A]/[0.08] px-4 py-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
-                <span className="text-[10px] tracking-[0.3em] uppercase text-[#8C6D35] font-medium">{t.launch}</span>
-              </span>
-            </motion.div>
+      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 pt-32 pb-28">
+        <div className="max-w-[720px]">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-6">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-[#C9A76A]/40 bg-white/[0.06] backdrop-blur-sm px-4 py-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9B978] animate-pulse-dot" />
+              <span className="text-[10px] tracking-[0.3em] uppercase text-[#E8D4A8] font-medium">{t.launch}</span>
+            </span>
+          </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.08 }} className="inline-flex items-center gap-2 mb-7">
-              <span className="w-6 h-px bg-[#A8874A]" />
-              <span className="text-[11px] tracking-[0.28em] uppercase text-[#A8874A] font-medium">{t.eyebrow}</span>
-            </motion.div>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.08 }} className="inline-flex items-center gap-2 mb-7">
+            <span className="w-6 h-px bg-[#C9A76A]" />
+            <span className="text-[11px] tracking-[0.28em] uppercase text-[#C9A76A] font-medium">{t.eyebrow}</span>
+          </motion.div>
 
-            <h1 className="font-serif display text-[3rem] sm:text-[3.9rem] lg:text-[4.7rem] leading-[1.0] text-[#211C18]">
-              {[t.title1, t.title2].map((line, i) => (
-                <motion.span key={i} className="block" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.1 + i * 0.1 }}>{line}</motion.span>
-              ))}
-              <motion.span className="block italic text-gold-sweep" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.32 }}>{t.title3}</motion.span>
-            </h1>
+          <h1 className="font-serif display text-[3.1rem] sm:text-[4.2rem] lg:text-[5rem] leading-[0.98] text-white">
+            {[t.title1, t.title2].map((line, i) => (
+              <motion.span key={i} className="block" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.1 + i * 0.1 }}>{line}</motion.span>
+            ))}
+            <motion.span className="block italic text-[#E8D4A8]" initial={{ opacity: 0, y: 28, letterSpacing: '0.08em' }} animate={{ opacity: 1, y: 0, letterSpacing: '-0.028em' }} transition={{ duration: 0.9, ease, delay: 0.32 }}>{t.title3}</motion.span>
+          </h1>
 
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-7 max-w-[470px] text-[15px] sm:text-[16px] leading-[1.75] text-[#5A5249]">{t.sub}</motion.p>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }} className="mt-7 max-w-[520px] text-[15px] sm:text-[16.5px] leading-[1.75] text-white/70">{t.sub}</motion.p>
 
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62 }} className="mt-9 flex flex-wrap items-center gap-4">
-              <button onClick={() => navigate('/onboarding')} className="inline-flex items-center gap-2 rounded-full bg-[#211C18] text-white text-[12px] tracking-[0.14em] uppercase font-medium px-8 py-4 hover:bg-[#3a322a] hover:-translate-y-0.5 transition-all duration-200">
-                {t.cta} <ArrowRight size={15} />
-              </button>
-              <button onClick={seeHow} className="inline-flex items-center rounded-full border border-[#211C18]/30 text-[#211C18] text-[12px] tracking-[0.14em] uppercase font-medium px-7 py-4 hover:bg-[#211C18] hover:text-white transition-all duration-200">
-                {t.how}
-              </button>
-            </motion.div>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.62 }} className="mt-9 flex flex-wrap items-center gap-4">
+            <button onClick={() => navigate('/onboarding')} className="inline-flex items-center gap-2 rounded-full bg-white text-[#211C18] text-[12px] tracking-[0.14em] uppercase font-semibold px-8 py-4 hover:bg-[#E8D4A8] hover:-translate-y-0.5 transition-all duration-200">
+              {t.cta} <ArrowRight size={15} />
+            </button>
+            <button onClick={seeHow} className="inline-flex items-center rounded-full border border-white/35 text-white text-[12px] tracking-[0.14em] uppercase font-medium px-7 py-4 hover:bg-white/10 transition-all duration-200">
+              {t.how}
+            </button>
+          </motion.div>
 
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-10 flex items-center gap-4">
-              <div className="flex -space-x-3">
-                {AVATARS.map((src, i) => <img key={i} src={src} alt="" className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#F4EFE8]" />)}
-              </div>
-              <div>
-                <div className="flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className="text-[#A8874A]" fill="currentColor" />)}
-                </div>
-                <p className="text-[11px] text-[#5A5249] mt-1">{t.rated}</p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* BIG side video — premium framed: ambient glow + layered frame + live analysis chips.
-              740px column stays under the source's native 864px, so it's large AND crisp. */}
-          <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.2 }} className="w-full relative">
-            {/* ambient gold glow */}
-            <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.22), transparent 72%)', filter: 'blur(26px)' }} />
-            {/* soft blush accent */}
-            <div className="absolute -bottom-10 -left-8 w-40 h-40 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(231,211,203,0.5), transparent 70%)', filter: 'blur(30px)' }} />
-            <div className="relative rounded-[26px] overflow-hidden ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
-              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.16), transparent 52%)' }} />
-              <div className="absolute inset-0 pointer-events-none rounded-[26px]" style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
-              <ImageAnalysisOverlay labels={t.labels} />
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }} className="mt-10 flex items-center gap-4">
+            <div className="flex -space-x-3">
+              {AVATARS.map((src, i) => <img key={i} src={src} alt="" className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#17140F]" />)}
             </div>
-            {/* floating status chip */}
-            <div className="absolute -bottom-4 right-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#211C18]/8 px-4 py-2 shadow-[0_14px_30px_-12px_rgba(33,28,24,0.4)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1F9E6B] animate-pulse-dot" />
-              <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Live analysis</span>
+            <div>
+              <div className="flex items-center gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className="text-[#E8D4A8]" fill="currentColor" />)}
+              </div>
+              <p className="text-[11px] text-white/70 mt-1">{t.rated}</p>
             </div>
           </motion.div>
         </div>
 
-        {/* trust bar */}
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.0 }} className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* trust bar — glassy on the dark hero */}
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.0 }} className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-[1000px]">
           {t.chips.map(({ icon: Icon, label, sub }) => (
-            <div key={label} className="flex items-center gap-3.5 rounded-2xl bg-white/55 border border-[#2A2420]/6 px-5 py-4 backdrop-blur-sm">
-              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#211C18] text-[#E7D3CB] flex-shrink-0"><Icon size={18} /></span>
+            <div key={label} className="flex items-center gap-3.5 rounded-2xl bg-white/[0.07] border border-white/10 px-5 py-4 backdrop-blur-md">
+              <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#E8D4A8] text-[#211C18] flex-shrink-0"><Icon size={18} /></span>
               <div className="min-w-0">
-                <p className="text-[13px] font-medium text-[#211C18] leading-tight">{label}</p>
-                <p className="text-[11px] text-[#8C7B6B] leading-tight mt-0.5">{sub}</p>
+                <p className="text-[13px] font-medium text-white leading-tight">{label}</p>
+                <p className="text-[11px] text-white/55 leading-tight mt-0.5">{sub}</p>
               </div>
             </div>
           ))}

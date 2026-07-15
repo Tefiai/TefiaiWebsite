@@ -5,10 +5,21 @@ import { Reveal, Btn } from './ui';
 import { MARKET_PRODUCTS } from '@/lib/mockData';
 import { ShoppingBag } from 'lucide-react';
 
+// Real retail partners — each opens the brand's actual store in a new tab.
+const BRAND_PARTNERS = [
+  { name: 'The Row', url: 'https://www.therow.com' },
+  { name: 'Totême', url: 'https://toteme-studio.com' },
+  { name: 'COS', url: 'https://www.cos.com' },
+  { name: 'Khaite', url: 'https://khaite.com' },
+  { name: 'Max Mara', url: 'https://www.maxmara.com' },
+  { name: 'Sézane', url: 'https://www.sezane.com' },
+  { name: 'Arket', url: 'https://www.arket.com' },
+];
+
 const copy = {
-  en: { eyebrow: 'Shopping Intelligence', title: 'A Marketplace That Knows What Fits You', sub: 'Shop pieces matched to your colors, body, and style — and only the ones that genuinely complete your wardrobe.', cta: 'Shop My Matches' },
-  es: { eyebrow: 'Inteligencia de Compras', title: 'Un Marketplace Que Sabe Qué Te Queda', sub: 'Compra prendas según tus colores, cuerpo y estilo — solo las que realmente completan tu guardarropa.', cta: 'Ver Mis Coincidencias' },
-  pt: { eyebrow: 'Inteligência de Compras', title: 'Um Marketplace Que Sabe o Que Combina', sub: 'Compre peças combinadas com suas cores, corpo e estilo — só as que realmente completam seu guarda-roupa.', cta: 'Ver Minhas Combinações' },
+  en: { eyebrow: 'Shopping Intelligence', title: 'A Marketplace That Knows What Fits You', sub: 'Shop pieces matched to your colors, body, and style — and only the ones that genuinely complete your wardrobe.', cta: 'Shop My Matches', partners: 'In partnership with' },
+  es: { eyebrow: 'Inteligencia de Compras', title: 'Un Marketplace Que Sabe Qué Te Queda', sub: 'Compra prendas según tus colores, cuerpo y estilo — solo las que realmente completan tu guardarropa.', cta: 'Ver Mis Coincidencias', partners: 'En alianza con' },
+  pt: { eyebrow: 'Inteligência de Compras', title: 'Um Marketplace Que Sabe o Que Combina', sub: 'Compre peças combinadas com suas cores, corpo e estilo — só as que realmente completam seu guarda-roupa.', cta: 'Ver Minhas Combinações', partners: 'Em parceria com' },
 };
 
 export default function MarketplaceSection() {
@@ -24,10 +35,14 @@ export default function MarketplaceSection() {
           <span className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow}</span>
           <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#211C18] mt-4">{t.title}</h2>
           <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
-          {/* curated brands line */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            {['Totême', 'The Row', 'COS', 'Khaite', 'Max Mara', 'Sézanne', 'Arket'].map((b) => (
-              <span key={b} className="font-serif italic text-[15px] text-[#8C7B6B] tracking-wide">{b}</span>
+          {/* real brand-partner row — opens each brand's actual store */}
+          <p className="mt-8 text-[10px] tracking-[0.24em] uppercase text-[#A8874A]">{t.partners}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
+            {BRAND_PARTNERS.map((b) => (
+              <a key={b.name} href={b.url} target="_blank" rel="noopener noreferrer"
+                 className="font-serif italic text-[16px] text-[#8C7B6B] tracking-wide hover:text-[#211C18] transition-colors duration-200">
+                {b.name}
+              </a>
             ))}
           </div>
         </div>
