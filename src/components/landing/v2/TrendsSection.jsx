@@ -43,17 +43,17 @@ export default function TrendsSection() {
                   <img src={tr.img} alt={tr.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.85), transparent 55%)' }} />
                   <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#A8874A]/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#17140F]">
-                    <TrendingUp size={11} /> {tr.rising} {t.rising}
+                    <TrendingUp size={11} /> {tr.rising}
                   </span>
-                  <span className="absolute top-3.5 right-3.5 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#17140F]">{tr.match}% {t.match}</span>
-                  <div className="absolute bottom-0 inset-x-0 p-4">
-                    <p className="text-[10px] tracking-[0.16em] uppercase text-[#E8D4A8]">{tr.cat}</p>
-                    <h3 className="font-serif text-[1.3rem] text-white leading-tight mt-0.5">{tr.name}</h3>
-                    <p className="text-[12px] text-white/60 leading-[1.5] mt-1.5 max-w-[92%]">{tr.note}</p>
+                  <div className="absolute bottom-0 inset-x-0 p-4 flex items-end justify-between">
+                    <div>
+                      <p className="text-[10px] tracking-[0.16em] uppercase text-[#E8D4A8]">{tr.cat}</p>
+                      <h3 className="font-serif text-[1.3rem] text-white leading-tight mt-0.5">{tr.name}</h3>
+                    </div>
+                    <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm text-white opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+                      <ArrowUpRight size={16} />
+                    </span>
                   </div>
-                  <span className="absolute bottom-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm text-white opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-                    <ArrowUpRight size={16} />
-                  </span>
                 </div>
               </div>
             </Reveal>

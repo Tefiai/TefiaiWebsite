@@ -47,11 +47,6 @@ export default function MarketplaceSection() {
           </div>
         </div>
 
-        {/* Shopping intelligence, in real life — official editorial with the Trend Match card */}
-        <div className="mt-12 rounded-[26px] overflow-hidden border border-[#2A2420]/8 shadow-[0_40px_80px_-36px_rgba(33,28,24,0.35)]">
-          <img src="/ui/trend-match.jpg" alt="Trend Match — 91% you · missing piece: leather bag · shop the gap" className="w-full h-auto" loading="lazy" />
-        </div>
-
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
           {products.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.07}>
