@@ -4,7 +4,7 @@ import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal, Btn } from '@/components/landing/v2/ui';
-import { Palette, Sparkles, ScanLine, Shirt, TrendingUp, ArrowUpRight, Check } from 'lucide-react';
+import { Palette, Sparkles, ScanLine, Shirt, TrendingUp, ArrowUpRight, Check, Sun, Luggage, CalendarDays, Briefcase, Plane } from 'lucide-react';
 
 // AgentTefi's flagship: the AI Image Consultant is the umbrella intelligence
 // that orchestrates colour, style, closet, try-on and trends into one verdict.
@@ -24,6 +24,16 @@ const STEPS = [
 ];
 
 const PROMISE = ['Face & colour analysis', 'Body & fit mapping', 'Daily outfit direction', 'Shopping that completes gaps', 'Event & travel styling', 'Trend-matched to you'];
+
+// It knows trends and style, and organises your image for every part of life.
+const OCCASIONS = [
+  { icon: Sun, title: 'Everyday Style', desc: "The morning 'what do I wear' — answered before your coffee, every single day." },
+  { icon: Luggage, title: 'Travel & Packing', desc: 'A capsule packing list built for your trip, climate and itinerary — nothing forgotten, nothing extra.' },
+  { icon: CalendarDays, title: 'Events & Occasions', desc: 'Weddings, galas, dinners, dates — dressed exactly right for the moment and the room.' },
+  { icon: Briefcase, title: 'Work & Interviews', desc: 'Show up with authority. Polished looks tuned to your role, industry and the impression you need.' },
+  { icon: TrendingUp, title: 'Trend Radar', desc: "What's rising this season — filtered to only what genuinely suits you." },
+  { icon: Plane, title: 'Life & Seasons', desc: 'New city, new job, new season, new you — your image plan evolves as your life does.' },
+];
 
 export default function AIImageConsultant() {
   const navigate = useNavigate();
@@ -63,6 +73,25 @@ export default function AIImageConsultant() {
               <span className="text-[13.5px] text-white/80">{p}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* For every occasion — the breadth */}
+      <section className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
+        <div className="max-w-[1320px] mx-auto">
+          <SectionHeading eyebrow="Whatever the occasion" title="It Organises Your Whole Image — For Life" sub="It knows trends and it knows your style, then organises it for every moment you dress for: the everyday, the trip, the event, the room, the season." />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+            {OCCASIONS.map((o, i) => (
+              <Reveal key={o.title} delay={i * 0.05}>
+                <div className="h-full rounded-3xl bg-white border border-[#2A2420]/6 p-7 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300">
+                  <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#A8874A]/12 text-[#8C6D35]"><o.icon size={20} /></span>
+                  <h3 className="font-serif text-[1.3rem] text-[#211C18] mt-5">{o.title}</h3>
+                  <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{o.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="text-center text-[13px] text-[#8C7B6B] mt-10 italic">Daily life, travel, work, events, seasons — one consultant, every occasion you need.</p>
         </div>
       </section>
 
