@@ -11,6 +11,7 @@ import { LanguageProvider } from '@/lib/LanguageContext';
 import ScrollToTop from '@/components/ScrollToTop';
 import Home from './pages/Home.jsx';
 import HomeV2 from './pages/HomeV2.jsx';
+import AIImageConsultant from './pages/AIImageConsultant.jsx';
 import ColorAnalysis from './pages/ColorAnalysis.jsx';
 import StyleAvatar from './pages/StyleAvatar.jsx';
 import VirtualTryOn from './pages/VirtualTryOn.jsx';
@@ -55,6 +56,7 @@ const AuthenticatedApp = () => {
       <PageTransition key={location.pathname}>
         <Routes location={location}>
           <Route path="/" element={<HomeV2 />} />
+          <Route path="/ai-image-consultant" element={<AIImageConsultant />} />
           <Route path="/color-analysis" element={<ColorAnalysis />} />
           <Route path="/style-avatar" element={<StyleAvatar />} />
           <Route path="/virtual-try-on" element={<VirtualTryOn />} />

@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 
 const NAV = [
+  { en: 'AI Image Consultant', es: 'Consultor de Imagen IA', pt: 'Consultor de Imagem IA', href: '/ai-image-consultant' },
   { en: 'Color Analysis', es: 'Análisis de Color', pt: 'Análise de Cor', href: '/color-analysis' },
   { en: 'Style Avatar', es: 'Avatar de Estilo', pt: 'Avatar de Estilo', href: '/style-avatar' },
   { en: 'Closet Scanner', es: 'Escáner de Clóset', pt: 'Scanner de Closet', href: '/closet-scanner' },

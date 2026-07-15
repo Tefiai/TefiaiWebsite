@@ -7,6 +7,7 @@ const COLS = [
   {
     title: 'Product',
     links: [
+      { label: 'AI Image Consultant', href: '/ai-image-consultant' },
       { label: 'Color Analysis', href: '/color-analysis' },
       { label: 'Style Avatar', href: '/style-avatar' },
       { label: 'Closet Scanner', href: '/closet-scanner' },
