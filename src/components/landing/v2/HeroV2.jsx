@@ -117,7 +117,8 @@ export default function HeroV2() {
       <div className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")", backgroundSize: '220px 220px' }} />
 
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 pt-32 pb-28">
-        <div className="max-w-[720px]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_600px] gap-10 lg:gap-14 items-center">
+          <div className="max-w-[620px]">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="mb-6">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-[#C9A76A]/40 bg-white/[0.06] backdrop-blur-sm px-4 py-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D9B978] animate-pulse-dot" />
@@ -157,6 +158,21 @@ export default function HeroV2() {
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className="text-[#E8D4A8]" fill="currentColor" />)}
               </div>
               <p className="text-[11px] text-white/70 mt-1">{t.rated}</p>
+            </div>
+          </motion.div>
+          </div>
+
+          {/* right — the original side video, framed over the background */}
+          <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.25 }} className="hidden lg:block relative">
+            <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.28), transparent 72%)', filter: 'blur(28px)' }} />
+            <div className="relative rounded-[24px] overflow-hidden ring-1 ring-white/20 border border-white/25 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/hero.mp4" poster={IMG.heroPortrait} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.22), transparent 52%)' }} />
+              <ImageAnalysisOverlay labels={t.labels} />
+            </div>
+            <div className="absolute -bottom-4 right-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm border border-[#211C18]/8 px-4 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.5)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1F9E6B] animate-pulse-dot" />
+              <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Live analysis</span>
             </div>
           </motion.div>
         </div>
