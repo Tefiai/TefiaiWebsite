@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, Upload, Check, Sparkles, Lock } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Check, Sparkles, Lock } from 'lucide-react';
 import { IMG } from '@/lib/v2assets';
 import { COLOR_ANALYSIS as CA, STYLE_DNA } from '@/lib/mockData';
 import { base44 } from '@/api/base44Client';
@@ -10,7 +10,7 @@ import { useLang } from '@/lib/LanguageContext';
 
 const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-const STEPS = ['Welcome', 'Photo', 'Goals', 'Body & Fit', 'Colors', 'Style', 'Results'];
+const STEPS = ['Welcome', 'Goals', 'Body & Fit', 'Colors', 'Style', 'Results'];
 
 const GOALS = ['Look more polished', 'Dress better for work', 'Improve dating style', 'Build confidence', 'Buy smarter', 'Pack better', 'Find my style identity'];
 const STYLES = ['Minimal', 'Feminine', 'Classic', 'Trendy', 'Edgy', 'Elegant', 'Casual', 'Corporate', 'Resort'];
@@ -102,18 +102,6 @@ export default function Onboarding() {
               )}
 
               {step === 1 && (
-                <div className="text-center">
-                  <h2 className="font-serif text-[2rem]">Upload Your Photo</h2>
-                  <p className="text-[#5A5249] text-[14.5px] mt-3">For face, skin tone, and try-on analysis.</p>
-                  <label className="mt-7 block rounded-3xl border-2 border-dashed border-[#2A2420]/15 py-14 cursor-pointer hover:border-[#A8874A] hover:bg-[#F4EFE8] transition-colors">
-                    <Upload size={28} className="mx-auto text-[#A8874A]" />
-                    <p className="text-[14px] text-[#211C18] mt-3">Drag a photo here, or tap to upload</p>
-                    <p className="text-[11px] text-[#8C7B6B] mt-1">JPG or PNG · your photo stays private</p>
-                  </label>
-                </div>
-              )}
-
-              {step === 2 && (
                 <div>
                   <h2 className="font-serif text-[2rem]">Your Goals</h2>
                   <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">What do you want AgentTefi to help you achieve?</p>
@@ -121,7 +109,7 @@ export default function Onboarding() {
                 </div>
               )}
 
-              {step === 3 && (
+              {step === 2 && (
                 <div>
                   <h2 className="font-serif text-[2rem]">Body & Fit</h2>
                   <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">So every recommendation flatters your shape.</p>
@@ -136,7 +124,7 @@ export default function Onboarding() {
                 </div>
               )}
 
-              {step === 4 && (
+              {step === 3 && (
                 <div>
                   <h2 className="font-serif text-[2rem]">Color Preferences</h2>
                   <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">Colors you love (we'll confirm what flatters you).</p>
@@ -144,7 +132,7 @@ export default function Onboarding() {
                 </div>
               )}
 
-              {step === 5 && (
+              {step === 4 && (
                 <div>
                   <h2 className="font-serif text-[2rem]">Style Preferences</h2>
                   <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">Pick the aesthetics that feel like you.</p>
@@ -152,7 +140,7 @@ export default function Onboarding() {
                 </div>
               )}
 
-              {step === 6 && (
+              {step === 5 && (
                 <div>
                   <div className="text-center mb-7">
                     <span className="text-[11px] tracking-[0.22em] uppercase text-[#A8874A]">Your Results</span>
