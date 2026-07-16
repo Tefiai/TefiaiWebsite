@@ -8,7 +8,9 @@ import { useLang } from '@/lib/LanguageContext';
 import { Palette, Sparkles, ScanLine, Shirt, TrendingUp, ArrowUpRight, Check, Sun, Luggage, CalendarDays, Briefcase, Plane } from 'lucide-react';
 
 const PILLAR_ICONS = [Palette, Sparkles, ScanLine, Shirt, TrendingUp];
-const PILLAR_LINKS = ['/color-analysis', '/style-avatar', '/closet-scanner', '/virtual-try-on', '/trends'];
+// Color/Style/Closet are live menu pages → clickable. Try-On & Trends are
+// included capabilities without a standalone polished page yet → descriptive only.
+const PILLAR_LINKS = ['/color-analysis', '/style-avatar', '/closet-scanner', null, null];
 const OCC_ICONS = [Sun, Luggage, CalendarDays, Briefcase, TrendingUp, Plane];
 
 const copy = {
@@ -204,12 +206,13 @@ export default function AIImageConsultant() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
             {t.pillars.map((p, i) => {
               const Icon = PILLAR_ICONS[i];
+              const link = PILLAR_LINKS[i];
               return (
                 <Reveal key={p.t} delay={i * 0.06}>
-                  <div onClick={() => navigate(PILLAR_LINKS[i])} className="group cursor-pointer h-full rounded-3xl bg-white border border-[#2A2420]/6 p-7 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300">
+                  <div {...(link ? { onClick: () => navigate(link) } : {})} className={`group h-full rounded-3xl bg-white border border-[#2A2420]/6 p-7 transition-all duration-300 ${link ? 'cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)]' : ''}`}>
                     <div className="flex items-center justify-between">
                       <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#211C18] text-[#E8D4A8]"><Icon size={20} /></span>
-                      <ArrowUpRight size={18} className="text-[#A8874A] opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-300" />
+                      {link && <ArrowUpRight size={18} className="text-[#A8874A] opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-300" />}
                     </div>
                     <h3 className="font-serif text-[1.4rem] text-[#211C18] mt-5">{p.t}</h3>
                     <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{p.d}</p>

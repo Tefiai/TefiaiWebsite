@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-// lucide has no Pinterest mark; TikTok approximated with Music2
-import { Instagram as IG, Music2 } from 'lucide-react';
 
 const COLS = [
   {
@@ -14,20 +12,20 @@ const COLS = [
     ],
   },
   {
-    title: 'Company',
+    title: 'Get Started',
     links: [
+      { label: 'AI Image Consultant', href: '/ai-image-consultant' },
       { label: 'Pricing', href: '/pricing' },
-      { label: 'Dashboard', href: '/dashboard' },
-      { label: 'Your Profile', href: '/profile' },
-      { label: 'Get Started', href: '/onboarding' },
+      { label: 'Build My Profile', href: '/onboarding' },
     ],
   },
   {
     title: 'Promise',
+    static: true,
     links: [
-      { label: 'Privacy First', href: '/' },
-      { label: 'Science Backed', href: '/' },
-      { label: 'Style Focused', href: '/' },
+      { label: 'Privacy First' },
+      { label: 'Science Backed' },
+      { label: 'Style Focused' },
     ],
   },
 ];
@@ -60,7 +58,9 @@ export default function FooterV2() {
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.href} className="text-[13.5px] text-white/55 hover:text-white transition-colors">{l.label}</Link>
+                    {col.static
+                      ? <span className="text-[13.5px] text-white/45">{l.label}</span>
+                      : <Link to={l.href} className="text-[13.5px] text-white/55 hover:text-white transition-colors">{l.label}</Link>}
                   </li>
                 ))}
               </ul>
@@ -70,26 +70,13 @@ export default function FooterV2() {
 
         <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
           <p className="text-[12px] text-white/35">© 2026 AgentTefi. All rights reserved. · <Link to="/admin" className="text-white/35 hover:text-[#B89A6B] transition-colors">Admin</Link></p>
-          <div className="flex items-center gap-3">
-            {[
-              { Icon: IG, label: 'Instagram' },
-              { Icon: Music2, label: 'TikTok' },
-              { Icon: PinIcon, label: 'Pinterest' },
-            ].map(({ Icon, label }) => (
-              <a key={label} href="#" aria-label={label} className="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-white/60 hover:text-white hover:border-white/40 transition-colors">
-                <Icon size={15} />
-              </a>
-            ))}
-          </div>
+          <button
+            onClick={() => document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' }) || navigate('/onboarding')}
+            className="text-[12px] tracking-[0.12em] uppercase text-[#B89A6B] hover:text-white transition-colors">
+            Join the Waitlist →
+          </button>
         </div>
       </div>
     </footer>
-  );
-}
-
-// Simple Pinterest "P" glyph since lucide lacks a Pinterest icon
-function PinIcon({ size = 15 }) {
-  return (
-    <span style={{ fontSize: size, lineHeight: 1, fontWeight: 700, fontFamily: 'Georgia, serif' }}>P</span>
   );
 }
