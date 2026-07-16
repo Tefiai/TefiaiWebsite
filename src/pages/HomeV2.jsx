@@ -7,6 +7,7 @@ import ColorAnalysisSection from '@/components/landing/v2/ColorAnalysisSection';
 import StyleAvatarSection from '@/components/landing/v2/StyleAvatarSection';
 import PricingSection from '@/components/landing/v2/PricingSection';
 import CTASection from '@/components/landing/v2/CTASection';
+import WaitlistSection from '@/components/landing/v2/WaitlistSection';
 import Reveal from '@/components/landing/v2/Reveal';
 
 // Lean home: hero + the three flagship features (Closet, Colour, Avatar),
@@ -22,6 +23,7 @@ export default function HomeV2() {
       <Reveal variant="up"><StyleAvatarSection /></Reveal>
       <Reveal variant="up"><PricingSection /></Reveal>
       <Reveal variant="up"><CTASection /></Reveal>
+      <Reveal variant="up"><WaitlistSection /></Reveal>
     </MarketingLayout>
   );
 }
