@@ -69,7 +69,7 @@ export default function FooterV2() {
         </div>
 
         <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <p className="text-[12px] text-white/35">© 2026 AgentTefi. All rights reserved.</p>
+          <p className="text-[12px] text-white/35">© 2026 AgentTefi. All rights reserved. · <Link to="/admin" className="text-white/35 hover:text-[#B89A6B] transition-colors">Admin</Link></p>
           <div className="flex items-center gap-3">
             {[
               { Icon: IG, label: 'Instagram' },
