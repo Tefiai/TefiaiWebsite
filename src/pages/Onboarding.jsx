@@ -16,6 +16,7 @@ const SHAPES = ['Hourglass', 'Pear', 'Apple', 'Rectangle', 'Inverted Triangle'];
 const FITS = ['Tailored & structured', 'Relaxed & flowy', 'Balanced mix'];
 
 const WARM = ['Cream', 'Camel', 'Espresso', 'Olive', 'Burgundy', 'Blush'];
+const HEARD = ['Instagram', 'TikTok', 'Friend / Referral', 'Google Search', 'Newsletter / Email', 'Other'];
 const SHAPE_GUIDE = {
   Hourglass: 'Define your waist — fitted silhouettes, wrap dresses and belted coats flatter you most.',
   Pear: 'Balance with structured shoulders and A-line bottoms; draw the eye upward with detail on top.',
@@ -55,7 +56,7 @@ export default function Onboarding() {
   const [fit, setFit] = useState('Tailored & structured');
   const [colors, setColors] = useState(['Cream', 'Camel', 'Black']);
   const [styles, setStyles] = useState(['Minimal', 'Classic']);
-  const [form, setForm] = useState({ full_name: '', email: '' });
+  const [form, setForm] = useState({ full_name: '', email: '', referral_source: '' });
   const [err, setErr] = useState({});
   const [loading, setLoading] = useState(false);
   const [joined, setJoined] = useState(false);
@@ -85,6 +86,7 @@ export default function Onboarding() {
       const payload = {
         full_name: form.full_name,
         email: form.email,
+        referral_source: form.referral_source,
         tags: [...goals, ...styles].join(', '),
         admin_notes: `Height: ${height} · Shape: ${shape} · Fit: ${fit} · Colors: ${colors.join(', ')} · Season: ${pal.season} · Goals: ${goals.join(', ')}`,
       };
@@ -124,10 +126,11 @@ export default function Onboarding() {
             className="rounded-3xl bg-white border border-[#2A2420]/6 p-8 sm:p-10">
 
             {step === 0 && (
-              <div className="text-center">
-                <span className="flex items-center justify-center w-14 h-14 rounded-full bg-[#211C18] text-[#E7D3CB] mx-auto mb-6"><Sparkles size={22} /></span>
-                <h2 className="font-serif text-[2.2rem] leading-tight">Let's build your image profile.</h2>
-                <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-4 max-w-md mx-auto">Answer a few questions and AgentTefi composes a comprehensive analysis — your colors, style identity, fit guidance, and first outfit.</p>
+              <div className="text-center py-6 sm:py-10">
+                <span className="flex items-center justify-center w-20 h-20 rounded-full bg-[#211C18] text-[#E7D3CB] mx-auto mb-8"><Sparkles size={32} /></span>
+                <p className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A] mb-4">Welcome to AgentTefi</p>
+                <h2 className="font-serif text-[2.7rem] sm:text-[3.6rem] leading-[1.03]">Let's build your<br /><span className="italic text-[#A8874A]">image profile.</span></h2>
+                <p className="text-[#5A5249] text-[16px] sm:text-[17px] leading-[1.75] mt-7 max-w-lg mx-auto">Answer a few quick questions and AgentTefi composes a comprehensive analysis — your colors, style identity, fit guidance, and first outfit, personalized entirely to you. Takes about a minute.</p>
               </div>
             )}
 
@@ -235,6 +238,11 @@ export default function Onboarding() {
                           {err.email && <p className="text-red-500 text-[11px] mt-1">{err.email}</p>}
                         </div>
                       </div>
+                      <select value={form.referral_source} onChange={(e) => setForm((f) => ({ ...f, referral_source: e.target.value }))}
+                        className="w-full rounded-xl bg-white border border-[#2A2420]/15 focus:border-[#A8874A] px-4 py-3 text-[14px] mt-3 focus:outline-none text-[#211C18] appearance-none">
+                        <option value="">How did you hear about us?</option>
+                        {HEARD.map((o) => <option key={o} value={o}>{o}</option>)}
+                      </select>
                       <button onClick={joinWaitlist} disabled={loading}
                         className="mt-3 w-full rounded-full bg-[#211C18] text-white text-[12px] tracking-[0.12em] uppercase font-medium py-3.5 hover:bg-[#3a322a] transition-colors disabled:opacity-50">
                         {loading ? 'Joining…' : 'Join the Waitlist'}
