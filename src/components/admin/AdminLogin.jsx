@@ -47,8 +47,9 @@ export default function AdminLogin({ onAuth }) {
               onChange={e => setPw(e.target.value)}
               placeholder="Enter admin password"
               autoFocus
-              className={`w-full pl-11 pr-5 py-4 bg-white/8 border text-sm text-white placeholder:text-white/30 focus:outline-none transition-all duration-300 rounded-sm min-h-[52px] ${
-                error ? 'border-red-400/50' : 'border-white/12 focus:border-[#C4A882]/50'
+              style={{ backgroundColor: '#1B1712', color: '#ffffff', caretColor: '#C4A882' }}
+              className={`w-full pl-11 pr-5 py-4 border text-sm placeholder:text-white/40 focus:outline-none transition-all duration-300 rounded-sm min-h-[52px] ${
+                error ? 'border-red-400/50' : 'border-white/20 focus:border-[#C4A882]/70'
               }`}
             />
           </div>

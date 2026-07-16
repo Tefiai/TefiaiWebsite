@@ -20,6 +20,37 @@ export function getUtmParams() {
   };
 }
 
+import { appParams } from '@/lib/app-params';
+
+// Direct write to the Base44 entity via the same-origin /api proxy.
+// The Base44 SDK's .create() fails on the static Vercel deploy (it targets
+// the base44 host directly and gets blocked); the /api proxy rewrite works,
+// so we POST there instead. Works in dev (vite proxy) and prod (vercel rewrite).
+const ENTITY_URL = () => `/api/apps/${appParams.appId}/entities/WaitlistSignup`;
+
+export async function createWaitlistSignup(payload) {
+  const res = await fetch(ENTITY_URL(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Signup failed (${res.status})`);
+  return res.json();
+}
+
+// Lightweight count for the live waitlist counter (ids only — no emails exposed).
+export async function getWaitlistCount() {
+  try {
+    const res = await fetch(`${ENTITY_URL()}?fields=id&limit=100000`);
+    if (!res.ok) return null;
+    const rows = await res.json();
+    const arr = Array.isArray(rows) ? rows : rows.data || [];
+    return arr.length;
+  } catch {
+    return null;
+  }
+}
+
 export function buildSignupPayload(formData, lang, section) {
   return {
     ...formData,

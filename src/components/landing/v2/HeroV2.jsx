@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import { IMG, PEOPLE } from '@/lib/v2assets';
 import ImageAnalysisOverlay from './ImageAnalysisOverlay';
+import WaitlistCounter from './WaitlistCounter';
 
 const copy = {
   en: {
@@ -16,7 +17,7 @@ const copy = {
     sub: 'AgentTefi analyzes your face, skin tone, body, style, and goals to deliver personalized image intelligence that transforms how you show up.',
     cta: 'Get Started',
     how: 'See How It Works',
-    rated: 'Rated 4.9 by 2,000+ early members',
+    rated: 'Rated 4.9 by early members',
     labels: [
       { k: 'Skin Tone', v: 'Warm Neutral', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Undertone', v: 'Golden', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -39,7 +40,7 @@ const copy = {
     sub: 'AgentTefi analiza tu rostro, tono de piel, cuerpo, estilo y objetivos para darte inteligencia de imagen personalizada que transforma cómo te presentas.',
     cta: 'Comenzar',
     how: 'Cómo Funciona',
-    rated: 'Calificada 4.9 por +2,000 miembros',
+    rated: 'Calificada 4.9 por miembros iniciales',
     labels: [
       { k: 'Tono', v: 'Neutro Cálido', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtono', v: 'Dorado', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -62,7 +63,7 @@ const copy = {
     sub: 'A AgentTefi analisa seu rosto, tom de pele, corpo, estilo e objetivos para entregar inteligência de imagem personalizada que transforma como você se apresenta.',
     cta: 'Começar',
     how: 'Como Funciona',
-    rated: 'Avaliada 4.9 por +2.000 membros',
+    rated: 'Avaliada 4.9 por membros iniciais',
     labels: [
       { k: 'Tom', v: 'Neutro Quente', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtom', v: 'Dourado', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -157,6 +158,8 @@ export default function HeroV2() {
               <p className="text-[11px] text-white/70 mt-1">{t.rated}</p>
             </div>
           </motion.div>
+
+          <WaitlistCounter />
           </div>
 
           {/* right — the original side video, framed over the background */}

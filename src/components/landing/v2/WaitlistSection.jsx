@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Lock, Check } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
-import { buildSignupPayload } from '@/lib/signupUtils';
+import { createWaitlistSignup, buildSignupPayload } from '@/lib/signupUtils';
 import { useLang } from '@/lib/LanguageContext';
 
 const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
@@ -62,7 +61,7 @@ export default function WaitlistSection() {
     if (Object.keys(e).length) return;
     setLoading(true);
     try {
-      await base44.entities.WaitlistSignup.create(buildSignupPayload(form, lang, 'home_waitlist'));
+      await createWaitlistSignup(buildSignupPayload(form, lang, 'home_waitlist'));
       setJoined(true);
     } catch {
       setErr({ submit: t.errSubmit });

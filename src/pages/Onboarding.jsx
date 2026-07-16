@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, Check, Sparkles, Lock } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
-import { buildSignupPayload } from '@/lib/signupUtils';
+import { createWaitlistSignup, buildSignupPayload } from '@/lib/signupUtils';
 
 const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
@@ -89,7 +88,7 @@ export default function Onboarding() {
         tags: [...goals, ...styles].join(', '),
         admin_notes: `Height: ${height} · Shape: ${shape} · Fit: ${fit} · Colors: ${colors.join(', ')} · Season: ${pal.season} · Goals: ${goals.join(', ')}`,
       };
-      await base44.entities.WaitlistSignup.create(buildSignupPayload(payload, 'en', 'onboarding'));
+      await createWaitlistSignup(buildSignupPayload(payload, 'en', 'onboarding'));
       setJoined(true);
     } catch {
       setErr({ submit: 'Something went wrong. Please try again.' });
