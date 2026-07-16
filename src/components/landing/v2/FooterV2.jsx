@@ -32,6 +32,12 @@ const COLS = [
 
 export default function FooterV2() {
   const navigate = useNavigate();
+  // Scroll to the on-page waitlist form if it exists; otherwise go to onboarding.
+  const goWaitlist = () => {
+    const el = document.getElementById('waitlist');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/onboarding');
+  };
   return (
     <footer className="bg-[#14110D] text-white">
       <div className="max-w-[1340px] mx-auto px-6 sm:px-10 py-16">
@@ -45,7 +51,7 @@ export default function FooterV2() {
               Your AI personal image consultant — colors, style, trends, and try-on, all backed by data.
             </p>
             <button
-              onClick={() => document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' }) || navigate('/onboarding')}
+              onClick={goWaitlist}
               className="mt-6 inline-flex rounded-full bg-[#A8874A] text-[#14110D] text-[11px] tracking-[0.14em] uppercase font-semibold px-6 py-3 hover:bg-[#c0a063] transition-colors"
             >
               Join the Waitlist
@@ -71,7 +77,7 @@ export default function FooterV2() {
         <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
           <p className="text-[12px] text-white/35">© 2026 AgentTefi. All rights reserved. · <Link to="/admin" className="text-white/35 hover:text-[#B89A6B] transition-colors">Admin</Link></p>
           <button
-            onClick={() => document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' }) || navigate('/onboarding')}
+            onClick={goWaitlist}
             className="text-[12px] tracking-[0.12em] uppercase text-[#B89A6B] hover:text-white transition-colors">
             Join the Waitlist →
           </button>
