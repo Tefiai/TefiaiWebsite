@@ -44,7 +44,8 @@ export default function OverviewTab({ signups }) {
   const topReferrer = useMemo(() => {
     const sorted = [...signups].sort((a, b) => (b.referral_count || 0) - (a.referral_count || 0));
     const top = sorted[0];
-    return top ? (top.full_name || top.email || '—') : '—';
+    // only name a top referrer if they actually referred someone
+    return top && (top.referral_count || 0) > 0 ? (top.full_name || top.email || '—') : '—';
   }, [signups]);
   const totalReferrals = signups.reduce((s, u) => s + (u.referral_count || 0), 0);
 
