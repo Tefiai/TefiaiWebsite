@@ -17,7 +17,7 @@ const copy = {
     sub: 'AgentTefi analyzes your face, skin tone, body, style, and goals to deliver personalized image intelligence that transforms how you show up.',
     cta: 'Get Started',
     how: 'See How It Works',
-    rated: 'Early access is limited — reserve your place',
+    rated: 'Join the waitlist for early access',
     labels: [
       { k: 'Skin Tone', v: 'Warm Neutral', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Undertone', v: 'Golden', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -40,7 +40,7 @@ const copy = {
     sub: 'AgentTefi analiza tu rostro, tono de piel, cuerpo, estilo y objetivos para darte inteligencia de imagen personalizada que transforma cómo te presentas.',
     cta: 'Comenzar',
     how: 'Cómo Funciona',
-    rated: 'El acceso anticipado es limitado — reserva tu lugar',
+    rated: 'Únete a la lista para el acceso anticipado',
     labels: [
       { k: 'Tono', v: 'Neutro Cálido', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtono', v: 'Dorado', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -63,7 +63,7 @@ const copy = {
     sub: 'A AgentTefi analisa seu rosto, tom de pele, corpo, estilo e objetivos para entregar inteligência de imagem personalizada que transforma como você se apresenta.',
     cta: 'Começar',
     how: 'Como Funciona',
-    rated: 'O acesso antecipado é limitado — reserve seu lugar',
+    rated: 'Entre na lista para o acesso antecipado',
     labels: [
       { k: 'Tom', v: 'Neutro Quente', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtom', v: 'Dourado', pos: 'top-[40%] -right-3 sm:right-2' },
