@@ -4,6 +4,10 @@ import { useLang } from '@/lib/LanguageContext';
 
 const LABEL = { en: 'joined the waitlist', es: 'ya en la lista de espera', pt: 'já na lista de espera' };
 
+// A live number is social proof only once it is a crowd. Below this it does the
+// opposite — the pill stays hidden until the real count clears it.
+const SHOW_FROM = 100;
+
 // Live count of real signups, animated up. Reads the true backend number
 // (ids only — no emails). Renders nothing until the count loads.
 export default function WaitlistCounter() {
@@ -32,7 +36,7 @@ export default function WaitlistCounter() {
     return () => { cancelAnimationFrame(raf); clearTimeout(done); };
   }, [target]);
 
-  if (target == null) return null;
+  if (target == null || target < SHOW_FROM) return null;
 
   return (
     <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#C9A76A]/40 bg-white/[0.06] backdrop-blur-sm px-5 py-3">

@@ -1,15 +1,15 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Palette, Sparkles, TrendingUp, Shirt, Star, ArrowRight } from 'lucide-react';
+import { Palette, Sparkles, TrendingUp, Shirt, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
-import { IMG, PEOPLE } from '@/lib/v2assets';
+import { PEOPLE } from '@/lib/v2assets';
 import ImageAnalysisOverlay from './ImageAnalysisOverlay';
 import WaitlistCounter from './WaitlistCounter';
 
 const copy = {
   en: {
-    launch: 'Launching August 2026',
+    launch: 'Early access is open',
     eyebrow: 'AI Personal Image Consultant',
     title1: 'Personal Image',
     title2: 'Intelligence,',
@@ -17,7 +17,7 @@ const copy = {
     sub: 'AgentTefi analyzes your face, skin tone, body, style, and goals to deliver personalized image intelligence that transforms how you show up.',
     cta: 'Get Started',
     how: 'See How It Works',
-    rated: 'Rated 4.9 by early members',
+    rated: 'Early access is limited — reserve your place',
     labels: [
       { k: 'Skin Tone', v: 'Warm Neutral', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Undertone', v: 'Golden', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -32,7 +32,7 @@ const copy = {
     ],
   },
   es: {
-    launch: 'Lanzamiento Agosto 2026',
+    launch: 'Acceso anticipado abierto',
     eyebrow: 'Consultor de Imagen con IA',
     title1: 'Inteligencia de',
     title2: 'Imagen Personal,',
@@ -40,7 +40,7 @@ const copy = {
     sub: 'AgentTefi analiza tu rostro, tono de piel, cuerpo, estilo y objetivos para darte inteligencia de imagen personalizada que transforma cómo te presentas.',
     cta: 'Comenzar',
     how: 'Cómo Funciona',
-    rated: 'Calificada 4.9 por miembros iniciales',
+    rated: 'El acceso anticipado es limitado — reserva tu lugar',
     labels: [
       { k: 'Tono', v: 'Neutro Cálido', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtono', v: 'Dorado', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -55,7 +55,7 @@ const copy = {
     ],
   },
   pt: {
-    launch: 'Lançamento Agosto 2026',
+    launch: 'Acesso antecipado aberto',
     eyebrow: 'Consultor de Imagem com IA',
     title1: 'Inteligência de',
     title2: 'Imagem Pessoal,',
@@ -63,7 +63,7 @@ const copy = {
     sub: 'A AgentTefi analisa seu rosto, tom de pele, corpo, estilo e objetivos para entregar inteligência de imagem personalizada que transforma como você se apresenta.',
     cta: 'Começar',
     how: 'Como Funciona',
-    rated: 'Avaliada 4.9 por membros iniciais',
+    rated: 'O acesso antecipado é limitado — reserve seu lugar',
     labels: [
       { k: 'Tom', v: 'Neutro Quente', pos: 'top-[14%] -left-3 sm:left-3' },
       { k: 'Subtom', v: 'Dourado', pos: 'top-[40%] -right-3 sm:right-2' },
@@ -82,10 +82,24 @@ const copy = {
 const AVATARS = [PEOPLE.beautyHeadshot, PEOPLE.heroWhiteBlazer, PEOPLE.beigeBlazer, PEOPLE.blackBlazerShades];
 const ease = [0.16, 1, 0.3, 1];
 
+// The framed side video only exists at lg and up; below that it was display:none
+// but still downloaded (~0.8 MB) on every phone. Mount it only when it can show.
+function useDesktop() {
+  const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const on = (e) => setDesktop(e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return desktop;
+}
+
 export default function HeroV2() {
   const { lang } = useLang();
   const t = copy[lang] || copy.en;
   const navigate = useNavigate();
+  const desktop = useDesktop();
 
   const seeHow = () => document.getElementById('advantage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -105,9 +119,11 @@ export default function HeroV2() {
 
   return (
     <section className="relative overflow-hidden min-h-[94vh] flex items-center bg-[#17140F]">
-      {/* Background video — the cinematic full-bleed moment (no poster: avoids a still-image flash) */}
-      <div className="absolute inset-0 bg-[#17140F]">
-        <video src="/video/hero-bg.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
+      {/* Background video — the cinematic full-bleed moment (no poster: avoids a still-image flash).
+          The source is 864×496 and covers up to ~1900px wide, so a whisper of blur + scale hides the
+          upscaling instead of showing it; the framed video on the right stays sharp at native size. */}
+      <div className="absolute inset-0 bg-[#17140F] overflow-hidden">
+        <video src="/video/hero-bg.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" className="w-full h-full object-cover" style={{ filter: 'blur(1.4px) saturate(1.05)', transform: 'scale(1.04)' }} />
       </div>
       {/* Scrims: darken left for the headline, warm the depth, blend into the cream body below */}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(15,12,9,0.86) 0%, rgba(15,12,9,0.6) 42%, rgba(15,12,9,0.24) 78%, rgba(15,12,9,0.12) 100%)' }} />
@@ -151,22 +167,17 @@ export default function HeroV2() {
             <div className="flex -space-x-3">
               {AVATARS.map((src, i) => <img key={i} src={src} alt="" className="w-9 h-9 rounded-full object-cover object-top border-2 border-[#17140F]" />)}
             </div>
-            <div>
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className="text-[#E8D4A8]" fill="currentColor" />)}
-              </div>
-              <p className="text-[11px] text-white/70 mt-1">{t.rated}</p>
-            </div>
+            <p className="text-[11.5px] text-white/70 max-w-[220px] leading-snug">{t.rated}</p>
           </motion.div>
 
           <WaitlistCounter />
           </div>
 
-          {/* right — the original side video, framed over the background */}
-          <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.25 }} className="hidden lg:block relative">
+          {/* right — the original side video, framed over the background (desktop only, see useDesktop) */}
+          {desktop && <motion.div initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease, delay: 0.25 }} className="relative">
             <div className="absolute -inset-8 rounded-[40px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 65% at 55% 45%, rgba(168,135,74,0.28), transparent 72%)', filter: 'blur(28px)' }} />
             <div className="relative rounded-[24px] overflow-hidden bg-[#211C18] ring-1 ring-white/20 border border-white/25 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
+              <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.22), transparent 52%)' }} />
               <ImageAnalysisOverlay labels={t.labels} />
             </div>
@@ -174,7 +185,7 @@ export default function HeroV2() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#1F9E6B] animate-pulse-dot" />
               <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">Live analysis</span>
             </div>
-          </motion.div>
+          </motion.div>}
         </div>
 
         {/* trust bar — glassy on the dark hero */}

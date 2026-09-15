@@ -53,6 +53,7 @@ export default function NavbarV2() {
             <Link
               key={l.href}
               to={l.href}
+              aria-current={location.pathname === l.href ? 'page' : undefined}
               className={`track-hover text-[11px] tracking-[0.13em] uppercase ${
                 location.pathname === l.href ? 'text-[#A8874A]' : 'text-[#2A2420]/65 hover:text-[#211C18]'
               }`}
@@ -92,8 +93,14 @@ export default function NavbarV2() {
           className="xl:hidden bg-[#F4EFE8] border-t border-[#2A2420]/8 px-6 py-6 flex flex-col gap-4 max-h-[80vh] overflow-y-auto"
         >
           {NAV.map((l) => (
-            <Link key={l.href} to={l.href} className="text-[12px] tracking-[0.16em] uppercase text-[#2A2420]/75">{label(l)}</Link>
+            <Link key={l.href} to={l.href} aria-current={location.pathname === l.href ? 'page' : undefined} className={`text-[12px] tracking-[0.16em] uppercase ${location.pathname === l.href ? 'text-[#A8874A]' : 'text-[#2A2420]/75'}`}>{label(l)}</Link>
           ))}
+          {/* Language switch — the header one is hidden below sm, so phones need it here */}
+          <div className="flex items-center gap-3 pt-2 text-[11px] font-medium text-[#2A2420]/50">
+            {['en', 'es', 'pt'].map((l) => (
+              <button key={l} onClick={() => setLang(l)} className={`uppercase tracking-[0.16em] transition-opacity ${lang === l ? 'text-[#A8874A]' : 'opacity-60'}`}>{l}</button>
+            ))}
+          </div>
           <button onClick={() => navigate('/onboarding')} className="mt-2 rounded-full bg-[#211C18] text-white text-[11px] tracking-[0.12em] uppercase px-6 py-3">{CTA[lang] || CTA.en}</button>
         </motion.div>
       )}

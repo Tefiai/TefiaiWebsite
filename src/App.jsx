@@ -1,34 +1,52 @@
 import { Toaster } from "@/components/ui/toaster"
+import { Suspense, lazy } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageTransition from '@/components/landing/v2/PageTransition';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import ScrollToTop from '@/components/ScrollToTop';
-import Home from './pages/Home.jsx';
+import Seo from '@/lib/seo';
 import HomeV2 from './pages/HomeV2.jsx';
-import AIImageConsultant from './pages/AIImageConsultant.jsx';
-import ColorAnalysis from './pages/ColorAnalysis.jsx';
-import StyleAvatar from './pages/StyleAvatar.jsx';
-import VirtualTryOn from './pages/VirtualTryOn.jsx';
-import Trends from './pages/Trends.jsx';
-import Wardrobe from './pages/Wardrobe.jsx';
-import ClosetScanner from './pages/ClosetScanner.jsx';
-import Marketplace from './pages/Marketplace.jsx';
-import DashboardV2 from './pages/DashboardV2.jsx';
-import Pricing from './pages/Pricing.jsx';
-import Onboarding from './pages/Onboarding.jsx';
-import Profile from './pages/Profile.jsx';
-import Experience from './pages/Experience.jsx';
-import HowItWorks from './pages/HowItWorks.jsx';
-import Community from './pages/Community.jsx';
-import EarlyAccess from './pages/EarlyAccess.jsx';
-import Admin from './pages/Admin.jsx';
-import Vision from './pages/Vision.jsx';
+
+// Home ships in the main bundle (it is the landing page); every other route is
+// code-split so a first visit does not download the whole site.
+const AIImageConsultant = lazy(() => import('./pages/AIImageConsultant.jsx'));
+const ColorAnalysis = lazy(() => import('./pages/ColorAnalysis.jsx'));
+const StyleAvatar = lazy(() => import('./pages/StyleAvatar.jsx'));
+const VirtualTryOn = lazy(() => import('./pages/VirtualTryOn.jsx'));
+const Trends = lazy(() => import('./pages/Trends.jsx'));
+const Wardrobe = lazy(() => import('./pages/Wardrobe.jsx'));
+const ClosetScanner = lazy(() => import('./pages/ClosetScanner.jsx'));
+const Marketplace = lazy(() => import('./pages/Marketplace.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
+const Onboarding = lazy(() => import('./pages/Onboarding.jsx'));
+const Admin = lazy(() => import('./pages/Admin.jsx'));
+
+// Retired routes → where they live now. Resolved BEFORE the presence tree renders:
+// a <Navigate> inside AnimatePresence mode="wait" removes a child mid-enter and the
+// exit never completes, leaving a blank page. The pre-rebuild site (/legacy and its
+// subpages) and /early-access post through the SDK path that fails on the static
+// deploy; the logged-in mock screens are not part of the teaser.
+const REDIRECTS = {
+  '/legacy': '/',
+  '/experience': '/ai-image-consultant',
+  '/how-it-works': '/closet-scanner',
+  '/community': '/',
+  '/vision': '/',
+  '/early-access': { to: '/', state: { scrollTo: 'waitlist' } },
+  '/dashboard': '/onboarding',
+  '/profile': '/onboarding',
+};
+
+const Spinner = () => (
+  <div className="fixed inset-0 flex items-center justify-center bg-[#F4EFE8]">
+    <div className="w-6 h-6 border-2 border-[#A8874A]/30 border-t-[#A8874A] rounded-full animate-spin" />
+  </div>
+);
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -51,34 +69,39 @@ const AuthenticatedApp = () => {
     }
   }
 
+  const redirect = REDIRECTS[location.pathname.replace(/\/+$/, '') || '/'];
+  if (redirect) return typeof redirect === 'string'
+    ? <Navigate to={redirect} replace />
+    : <Navigate to={redirect.to} state={redirect.state} replace />;
+
+  // PageTransition is keyed by pathname so every route change re-runs its
+  // enter animation; there is deliberately no exit-gated AnimatePresence here
+  // (see PageTransition.jsx for why).
   return (
-    <AnimatePresence mode="wait">
-      <PageTransition key={location.pathname}>
-        <Routes location={location}>
-          <Route path="/" element={<HomeV2 />} />
-          <Route path="/ai-image-consultant" element={<AIImageConsultant />} />
-          <Route path="/color-analysis" element={<ColorAnalysis />} />
-          <Route path="/style-avatar" element={<StyleAvatar />} />
-          <Route path="/virtual-try-on" element={<VirtualTryOn />} />
-          <Route path="/trends" element={<Trends />} />
-          <Route path="/wardrobe" element={<Wardrobe />} />
-          <Route path="/closet-scanner" element={<ClosetScanner />} />
-          <Route path="/marketplace" element={<Marketplace />} />
-          <Route path="/dashboard" element={<DashboardV2 />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/onboarding" element={<Onboarding />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/legacy" element={<Home />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/community" element={<Community />} />
-          <Route path="/early-access" element={<EarlyAccess />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/vision" element={<Vision />} />
-          <Route path="*" element={<PageNotFound />} />
-        </Routes>
-      </PageTransition>
-    </AnimatePresence>
+    <>
+      <Seo />
+      <Suspense fallback={<Spinner />}>
+          <PageTransition key={location.pathname}>
+            <Routes location={location}>
+              <Route path="/" element={<HomeV2 />} />
+              <Route path="/ai-image-consultant" element={<AIImageConsultant />} />
+              <Route path="/color-analysis" element={<ColorAnalysis />} />
+              <Route path="/style-avatar" element={<StyleAvatar />} />
+              <Route path="/closet-scanner" element={<ClosetScanner />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/onboarding" element={<Onboarding />} />
+              {/* Teaser product pages — reachable by link, not in the menu */}
+              <Route path="/virtual-try-on" element={<VirtualTryOn />} />
+              <Route path="/trends" element={<Trends />} />
+              <Route path="/marketplace" element={<Marketplace />} />
+              <Route path="/wardrobe" element={<Wardrobe />} />
+              <Route path="/admin" element={<Admin />} />
+              {/* retired routes are redirected above, before the presence tree */}
+              <Route path="*" element={<PageNotFound />} />
+            </Routes>
+          </PageTransition>
+      </Suspense>
+    </>
   );
 };
 
