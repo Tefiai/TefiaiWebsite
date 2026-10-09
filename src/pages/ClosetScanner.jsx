@@ -14,9 +14,9 @@ const OUTFIT_IMGS = ['/ui/look-1.jpg', '/ui/look-2.jpg', '/ui/look-3.jpg', '/ui/
 const copy = {
   en: {
     heroEyebrow: 'Closet Scanner · AI-First', heroTitle: 'Your Closet,', heroHighlight: 'Understood by AI',
-    heroSub: 'Scan your wardrobe once. AgentTefi recognizes every piece, organizes your closet, and builds real outfits from what you already own — understanding first, styling second.',
+    heroSub: 'Scan your wardrobe once. Tefi recognizes every piece, organizes your closet, and builds real outfits from what you already own — understanding first, styling second.',
     scan: 'Scan My Closet', seeHow: 'See How It Works', scanningLive: 'Scanning live', scanned: 'Scanned',
-    wfEyebrow: 'The Workflow', wfTitle: 'Understanding First. Then Style.', wfSub: "AgentTefi doesn't just store your clothes — it understands them, so every outfit it builds is grounded in what you actually own.",
+    wfEyebrow: 'The Workflow', wfTitle: 'Understanding First. Then Style.', wfSub: "Tefi doesn't just store your clothes — it understands them, so every outfit it builds is grounded in what you actually own.",
     steps: [
       { n: '01', t: 'Snap or upload', d: 'Photograph your closet or drop in a few shots — one piece or a full rail.' },
       { n: '02', t: 'AI recognizes & tags', d: 'Every piece is identified and tagged by color, fabric, category, fit, and season.' },
@@ -30,16 +30,16 @@ const copy = {
       { name: 'Longline Wool Coat', tags: ['Camel', 'Wool', 'Outerwear', 'All-season'] },
       { name: 'Draped Evening Dress', tags: ['Black', 'Crepe', 'Dress', 'Evening'] },
     ],
-    payEyebrow: 'The Payoff', payTitle: 'From Your Closet, Real Outfits', paySub: 'AgentTefi assembles complete looks from pieces you already own — styled for the moment, not the storefront.',
+    payEyebrow: 'The Payoff', payTitle: 'From Your Closet, Real Outfits', paySub: 'Tefi assembles complete looks from pieces you already own — styled for the moment, not the storefront.',
     outfits: [{ name: 'Boardroom', p: 6 }, { name: 'Dinner Date', p: 4 }, { name: 'Off-Duty', p: 5 }, { name: 'Evening', p: 3 }],
     pieces: (n) => `${n} pieces you own`,
-    ctaTitle: 'Stop Owning Clothes You Forget.', ctaSub: "Scan once and let AgentTefi turn your closet into outfits you'll actually wear.",
+    ctaTitle: 'Stop Owning Clothes You Forget.', ctaSub: "Scan once and let Tefi turn your closet into outfits you'll actually wear.",
   },
   es: {
     heroEyebrow: 'Escáner de Clóset · IA Primero', heroTitle: 'Tu Clóset,', heroHighlight: 'Entendido por la IA',
-    heroSub: 'Escanea tu guardarropa una vez. AgentTefi reconoce cada prenda, organiza tu clóset y crea outfits reales con lo que ya tienes — primero entender, luego estilizar.',
+    heroSub: 'Escanea tu guardarropa una vez. Tefi reconoce cada prenda, organiza tu clóset y crea outfits reales con lo que ya tienes — primero entender, luego estilizar.',
     scan: 'Escanear Mi Clóset', seeHow: 'Ver Cómo Funciona', scanningLive: 'Escaneando en vivo', scanned: 'Escaneado',
-    wfEyebrow: 'El Proceso', wfTitle: 'Primero Entender. Luego Estilo.', wfSub: 'AgentTefi no solo guarda tu ropa — la entiende, para que cada outfit que arma se base en lo que realmente tienes.',
+    wfEyebrow: 'El Proceso', wfTitle: 'Primero Entender. Luego Estilo.', wfSub: 'Tefi no solo guarda tu ropa — la entiende, para que cada outfit que arma se base en lo que realmente tienes.',
     steps: [
       { n: '01', t: 'Fotografía o sube', d: 'Fotografía tu clóset o sube algunas tomas — una prenda o un perchero completo.' },
       { n: '02', t: 'La IA reconoce y etiqueta', d: 'Cada prenda se identifica y etiqueta por color, tela, categoría, ajuste y temporada.' },
@@ -53,16 +53,16 @@ const copy = {
       { name: 'Abrigo Largo de Lana', tags: ['Camel', 'Lana', 'Abrigo', 'Todas las estaciones'] },
       { name: 'Vestido de Noche Drapeado', tags: ['Negro', 'Crepé', 'Vestido', 'Noche'] },
     ],
-    payEyebrow: 'El Resultado', payTitle: 'De Tu Clóset, Outfits Reales', paySub: 'AgentTefi arma looks completos con prendas que ya tienes — pensados para el momento, no para la tienda.',
+    payEyebrow: 'El Resultado', payTitle: 'De Tu Clóset, Outfits Reales', paySub: 'Tefi arma looks completos con prendas que ya tienes — pensados para el momento, no para la tienda.',
     outfits: [{ name: 'Sala de Juntas', p: 6 }, { name: 'Cena', p: 4 }, { name: 'Día Libre', p: 5 }, { name: 'Noche', p: 3 }],
     pieces: (n) => `${n} prendas que ya tienes`,
-    ctaTitle: 'Deja de Tener Ropa Que Olvidas.', ctaSub: 'Escanea una vez y deja que AgentTefi convierta tu clóset en outfits que sí usarás.',
+    ctaTitle: 'Deja de Tener Ropa Que Olvidas.', ctaSub: 'Escanea una vez y deja que Tefi convierta tu clóset en outfits que sí usarás.',
   },
   pt: {
     heroEyebrow: 'Scanner de Closet · IA', heroTitle: 'Seu Closet,', heroHighlight: 'Entendido pela IA',
-    heroSub: 'Escaneie seu guarda-roupa uma vez. A AgentTefi reconhece cada peça, organiza seu closet e cria looks reais com o que você já tem — primeiro entender, depois estilizar.',
+    heroSub: 'Escaneie seu guarda-roupa uma vez. A Tefi reconhece cada peça, organiza seu closet e cria looks reais com o que você já tem — primeiro entender, depois estilizar.',
     scan: 'Escanear Meu Closet', seeHow: 'Ver Como Funciona', scanningLive: 'Escaneando ao vivo', scanned: 'Escaneado',
-    wfEyebrow: 'O Processo', wfTitle: 'Primeiro Entender. Depois o Estilo.', wfSub: 'A AgentTefi não só guarda suas roupas — ela as entende, para que cada look que monta se baseie no que você realmente tem.',
+    wfEyebrow: 'O Processo', wfTitle: 'Primeiro Entender. Depois o Estilo.', wfSub: 'A Tefi não só guarda suas roupas — ela as entende, para que cada look que monta se baseie no que você realmente tem.',
     steps: [
       { n: '01', t: 'Fotografe ou envie', d: 'Fotografe seu closet ou envie algumas fotos — uma peça ou uma arara inteira.' },
       { n: '02', t: 'A IA reconhece e etiqueta', d: 'Cada peça é identificada e etiquetada por cor, tecido, categoria, caimento e estação.' },
@@ -76,10 +76,10 @@ const copy = {
       { name: 'Casaco Longo de Lã', tags: ['Camel', 'Lã', 'Casaco', 'Todas as estações'] },
       { name: 'Vestido de Noite Drapeado', tags: ['Preto', 'Crepe', 'Vestido', 'Noite'] },
     ],
-    payEyebrow: 'O Resultado', payTitle: 'Do Seu Closet, Looks Reais', paySub: 'A AgentTefi monta looks completos com peças que você já tem — pensados para o momento, não para a vitrine.',
+    payEyebrow: 'O Resultado', payTitle: 'Do Seu Closet, Looks Reais', paySub: 'A Tefi monta looks completos com peças que você já tem — pensados para o momento, não para a vitrine.',
     outfits: [{ name: 'Sala de Reunião', p: 6 }, { name: 'Jantar', p: 4 }, { name: 'Dia de Folga', p: 5 }, { name: 'Noite', p: 3 }],
     pieces: (n) => `${n} peças que você já tem`,
-    ctaTitle: 'Pare de Ter Roupas Que Esquece.', ctaSub: 'Escaneie uma vez e deixe a AgentTefi transformar seu closet em looks que você realmente vai usar.',
+    ctaTitle: 'Pare de Ter Roupas Que Esquece.', ctaSub: 'Escaneie uma vez e deixe a Tefi transformar seu closet em looks que você realmente vai usar.',
   },
 };
 

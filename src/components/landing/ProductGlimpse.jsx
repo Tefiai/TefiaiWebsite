@@ -43,7 +43,7 @@ export default function ProductGlimpse() {
         >
           <motion.img
             src={PHONE_IMG}
-            alt="AgentTefi — outfit recommendation in action"
+            alt="Tefi — outfit recommendation in action"
             className="absolute inset-0 w-full h-full object-cover object-center"
             loading="eager"
             decoding="async"

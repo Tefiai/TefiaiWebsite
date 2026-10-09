@@ -25,7 +25,7 @@ export default function Footer() {
             {['Privacy Policy', 'Terms', 'Contact'].map((item, i) => (
               <a
                 key={i}
-                href={item === 'Contact' ? 'mailto:hello@agenttefi.com' : '#'}
+                href={item === 'Contact' ? 'mailto:hello@tefiai.com' : '#'}
                 className="text-white/30 text-[11px] tracking-wide hover:text-white/60 transition-colors duration-300"
               >
                 {item}
@@ -52,7 +52,7 @@ export default function Footer() {
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <p className="text-white/22 text-[11px] tracking-wide">© 2026 AgentTefi. All rights reserved.</p>
+          <p className="text-white/22 text-[11px] tracking-wide">© 2026 Tefi. All rights reserved.</p>
           <p className="text-white/15 text-[10px] tracking-[0.1em]">Built with care by Diego Quintero & Stephanie Saade</p>
         </div>
 

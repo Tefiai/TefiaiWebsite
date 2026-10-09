@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const testimonials = [
   {
-    quote: "I've tried every styling app. None of them actually know my closet. AgentTefi is the first one that feels like it gets me.",
+    quote: "I've tried every styling app. None of them actually know my closet. Tefi is the first one that feels like it gets me.",
     author: 'Valentina R.',
     location: 'Miami',
   },

@@ -61,8 +61,8 @@ export default function ScienceSection() {
             </h2>
             <p className="text-white/38 text-base leading-relaxed">
               {lang === 'en'
-                ? "AgentTefi is built on the methodology of Stephanie Saade — world authority in Closet Technology and Ultra-Luxury Styling. Her 23-module master framework covers advanced color theory, body psychology, and luxury fashion intelligence."
-                : "AgentTefi está construido sobre la metodología de Stephanie Saade — autoridad mundial en Tecnología de Clóset y Estilismo Ultra-Lux. Su marco maestro de 23 módulos cubre teoría avanzada del color, psicología corporal e inteligencia de moda de lujo."}
+                ? "Tefi is built on the methodology of Stephanie Saade — world authority in Closet Technology and Ultra-Luxury Styling. Her 23-module master framework covers advanced color theory, body psychology, and luxury fashion intelligence."
+                : "Tefi está construido sobre la metodología de Stephanie Saade — autoridad mundial en Tecnología de Clóset y Estilismo Ultra-Lux. Su marco maestro de 23 módulos cubre teoría avanzada del color, psicología corporal e inteligencia de moda de lujo."}
             </p>
           </div>
         </motion.div>
@@ -79,7 +79,7 @@ export default function ScienceSection() {
       >
         <img
           src={PALETTE_IMG}
-          alt="AgentTefi 12-Season Color Analysis — Winter palette"
+          alt="Tefi 12-Season Color Analysis — Winter palette"
           className="w-full h-[55vh] sm:h-[70vh] object-cover object-center"
           loading="eager"
           decoding="async"
@@ -139,16 +139,16 @@ export default function ScienceSection() {
           </h3>
           <p className="text-white/38 text-sm leading-relaxed max-w-md">
             {lang === 'en'
-              ? 'AgentTefi tracks what is relevant in fashion — and tells you only what works for your body, your colors, and your life.'
+              ? 'Tefi tracks what is relevant in fashion — and tells you only what works for your body, your colors, and your life.'
               : lang === 'es'
-              ? 'AgentTefi rastrea lo que es relevante en moda — y te dice solo lo que funciona para tu cuerpo, tus colores y tu vida.'
-              : 'O AgentTefi acompanha o que é relevante na moda — e te diz apenas o que funciona para seu corpo, suas cores e sua vida.'}
+              ? 'Tefi rastrea lo que es relevante en moda — y te dice solo lo que funciona para tu cuerpo, tus colores y tu vida.'
+              : 'O Tefi acompanha o que é relevante na moda — e te diz apenas o que funciona para seu corpo, suas cores e sua vida.'}
           </p>
         </div>
         <div className="flex-1 flex justify-center">
           <img
             src={TRENDS_IMG}
-            alt="AgentTefi Trend Intelligence — What Is Now"
+            alt="Tefi Trend Intelligence — What Is Now"
             className="w-full max-w-sm rounded-sm object-cover"
             style={{ maxHeight: '420px' }}
             loading="eager"

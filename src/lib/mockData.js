@@ -1,4 +1,4 @@
-// ── Mock data for the AgentTefi product UI ───────────────────────────────
+// ── Mock data for the Tefi product UI ───────────────────────────────
 import { IMG, PEOPLE } from '@/lib/v2assets';
 
 export const STYLE_AVATARS = [

@@ -188,7 +188,7 @@ export default function HeroSection() {
           <motion.img
             key={imgIndex}
             src={HERO_IMGS[imgIndex].src}
-            alt="AgentTefi hero"
+            alt="Tefi hero"
             className={`absolute inset-0 w-full h-full object-cover ${HERO_IMGS[imgIndex].pos}`}
             style={{ y: imgY }}
             loading="eager"

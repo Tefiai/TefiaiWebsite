@@ -5,9 +5,9 @@ import { useLang } from '@/lib/LanguageContext';
 const copy = {
   label: { en: 'Intelligence', es: 'Inteligencia', pt: 'Inteligência' },
   heading: {
-    en: 'AgentTefi learns you.',
-    es: 'AgentTefi te aprende.',
-    pt: 'O AgentTefi aprende você.',
+    en: 'Tefi learns you.',
+    es: 'Tefi te aprende.',
+    pt: 'O Tefi aprende você.',
   },
   bullets: {
     en: [
@@ -87,7 +87,7 @@ export default function IntelligenceSection() {
           >
             <img
               src={AI_IMG}
-              alt="AgentTefi intelligence — virtual try-on"
+              alt="Tefi intelligence — virtual try-on"
               className="w-full aspect-[3/4] object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/30 to-transparent" />

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/lib/LanguageContext';
 
-// Real AgentTefi AI imagery
+// Real Tefi AI imagery
 const APP_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/fa5c64d31_image_04_suitcase_packing.png';
 const CLOSET_IMG = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/74d88ed9d_img6d_community_woman_morning.jpg';
 
@@ -47,8 +47,8 @@ export default function MysterySection() {
             </h2>
             <p className="text-white/38 text-base leading-relaxed max-w-md">
               {lang === 'en'
-                ? 'AgentTefi sees your entire wardrobe and tells you exactly what to wear — for every moment of your day.'
-                : 'AgentTefi ve tu guardarropa completo y te dice exactamente qué ponerte — para cada momento de tu día.'}
+                ? 'Tefi sees your entire wardrobe and tells you exactly what to wear — for every moment of your day.'
+                : 'Tefi ve tu guardarropa completo y te dice exactamente qué ponerte — para cada momento de tu día.'}
             </p>
           </motion.div>
         </div>
@@ -66,7 +66,7 @@ export default function MysterySection() {
         >
           <motion.img
             src={APP_IMG}
-            alt="AgentTefi AI virtual try-on — closet intelligence"
+            alt="Tefi AI virtual try-on — closet intelligence"
             className="absolute inset-0 w-full h-full object-cover object-center"
             initial={{ scale: 1.04 }}
             whileInView={{ scale: 1 }}
@@ -97,8 +97,8 @@ export default function MysterySection() {
             </h3>
             <p className="text-white/38 text-sm leading-relaxed mb-10">
               {lang === 'en'
-                ? 'AgentTefi visualizes full outfits from your wardrobe — styled to your body, your colors, and your moment. No guessing. No waste.'
-                : 'AgentTefi visualiza outfits completos de tu guardarropa — estilizados para tu cuerpo, tus colores y tu momento.'}
+                ? 'Tefi visualizes full outfits from your wardrobe — styled to your body, your colors, and your moment. No guessing. No waste.'
+                : 'Tefi visualiza outfits completos de tu guardarropa — estilizados para tu cuerpo, tus colores y tu momento.'}
             </p>
 
             {/* Mini feature list */}

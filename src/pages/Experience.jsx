@@ -35,8 +35,8 @@ const chapters = [
     es_label: 'La Claridad',
     en_h: 'You open the app.\nYou know in seconds.',
     es_h: 'Abres la app.\nEn segundos, lo sabes.',
-    en_p: 'AgentTefi has already thought about it. The weather, the occasion, your colors. The perfect choice — from your own closet.',
-    es_p: 'AgentTefi ya lo pensó. El clima, la ocasión, tus colores. La elección perfecta — de tu propio clóset.',
+    en_p: 'Tefi has already thought about it. The weather, the occasion, your colors. The perfect choice — from your own closet.',
+    es_p: 'Tefi ya lo pensó. El clima, la ocasión, tus colores. La elección perfecta — de tu propio clóset.',
     side: 'left',
   },
 ];

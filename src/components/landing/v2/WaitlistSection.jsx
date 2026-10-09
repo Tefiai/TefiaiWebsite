@@ -8,7 +8,7 @@ const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 const copy = {
   en: {
     eyebrow: 'Join the Waitlist', title: 'Be First to Meet Your AI Image Consultant.',
-    sub: 'AgentTefi launches soon. Reserve early access — and tell us what you need most.',
+    sub: 'Tefi launches soon. Reserve early access — and tell us what you need most.',
     name: 'Full name', email: 'Email address',
     heardLabel: 'How did you hear about us?', heardOpts: ['Instagram', 'TikTok', 'Friend / Referral', 'Google Search', 'Newsletter / Email', 'Other'],
     struggleLabel: 'Your biggest closet struggle', struggleOpts: ['I have nothing to wear', 'Too much clutter', "I don't know what suits me", 'My colors never match', 'I keep making shopping mistakes', 'Packing for travel', 'Other'],
@@ -19,7 +19,7 @@ const copy = {
   },
   es: {
     eyebrow: 'Únete a la Lista', title: 'Sé la Primera en Conocer Tu Consultor de Imagen IA.',
-    sub: 'AgentTefi se lanza pronto. Reserva acceso anticipado — y cuéntanos qué necesitas más.',
+    sub: 'Tefi se lanza pronto. Reserva acceso anticipado — y cuéntanos qué necesitas más.',
     name: 'Nombre completo', email: 'Correo electrónico',
     heardLabel: '¿Cómo te enteraste de nosotros?', heardOpts: ['Instagram', 'TikTok', 'Amigo / Referido', 'Búsqueda en Google', 'Newsletter / Email', 'Otro'],
     struggleLabel: 'Tu mayor problema con el clóset', struggleOpts: ['No tengo qué ponerme', 'Demasiado desorden', 'No sé qué me favorece', 'Mis colores nunca combinan', 'Cometo errores al comprar', 'Empacar para viajar', 'Otro'],
@@ -30,7 +30,7 @@ const copy = {
   },
   pt: {
     eyebrow: 'Entre na Lista', title: 'Seja a Primeira a Conhecer Seu Consultor de Imagem IA.',
-    sub: 'A AgentTefi lança em breve. Reserve acesso antecipado — e conte o que você mais precisa.',
+    sub: 'A Tefi lança em breve. Reserve acesso antecipado — e conte o que você mais precisa.',
     name: 'Nome completo', email: 'Endereço de e-mail',
     heardLabel: 'Como você nos conheceu?', heardOpts: ['Instagram', 'TikTok', 'Amigo / Indicação', 'Busca no Google', 'Newsletter / E-mail', 'Outro'],
     struggleLabel: 'Sua maior dificuldade com o closet', struggleOpts: ['Não tenho o que vestir', 'Muita bagunça', 'Não sei o que combina comigo', 'Minhas cores nunca combinam', 'Erro nas compras', 'Fazer mala para viagem', 'Outro'],

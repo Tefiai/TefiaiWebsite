@@ -6,7 +6,7 @@ const copy = {
   en: {
     label: 'The Vision',
     dim: 'You have a closet full of clothes.\nSo why does getting dressed still feel impossible?',
-    bright: 'AgentTefi is the AI styling intelligence built to help people look better, feel better, and make smarter fashion decisions every day. It understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
+    bright: 'Tefi is the AI styling intelligence built to help people look better, feel better, and make smarter fashion decisions every day. It understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
     lines: [
       'From work mornings to dinner nights.',
       'From airports to weekends away.',
@@ -18,7 +18,7 @@ const copy = {
   es: {
     label: 'La Visión',
     dim: 'Tienes el clóset lleno de ropa.\n¿Por qué vestirte sigue sintiéndose imposible?',
-    bright: 'AgentTefi es la inteligencia de estilo creada para ayudar a las personas a verse mejor, sentirse mejor y tomar decisiones de moda más inteligentes cada día.',
+    bright: 'Tefi es la inteligencia de estilo creada para ayudar a las personas a verse mejor, sentirse mejor y tomar decisiones de moda más inteligentes cada día.',
     tag: 'Inteligencia de estilo que se mueve contigo.',
     lines: [
       'Del trabajo a la cena.',
@@ -30,7 +30,7 @@ const copy = {
   pt: {
     label: 'A Visão',
     dim: 'Você tem um guarda-roupa cheio de roupas.\nEntão por que se vestir ainda parece impossível?',
-    bright: 'AgentTefi é a inteligência de estilo criada para ajudar pessoas a se vestir melhor, se sentir melhor e tomar decisões de moda mais inteligentes todos os dias.',
+    bright: 'Tefi é a inteligência de estilo criada para ajudar pessoas a se vestir melhor, se sentir melhor e tomar decisões de moda mais inteligentes todos os dias.',
     tag: 'Inteligência de estilo que acompanha você.',
     lines: [
       'Das manhãs de trabalho às noites de jantar.',

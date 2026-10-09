@@ -43,7 +43,7 @@ export default function NavbarV2() {
       <div className="max-w-[1340px] mx-auto px-5 sm:px-9 h-[72px] flex items-center justify-between gap-4">
         {/* Wordmark */}
         <Link to="/" className="flex flex-col items-start leading-none shrink-0">
-          <span className="font-serif text-[1.1rem] sm:text-[1.2rem] tracking-[0.2em] text-[#211C18] uppercase">Agent Tefi</span>
+          <span className="font-serif text-[1.4rem] sm:text-[1.55rem] tracking-[0.42em] text-[#211C18] uppercase">Tefi</span>
           <span className="text-[7.5px] sm:text-[8px] tracking-[0.38em] text-[#A8874A] uppercase mt-1">Personal Image Intelligence</span>
         </Link>
 

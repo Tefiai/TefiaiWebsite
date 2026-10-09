@@ -9,9 +9,9 @@ import { STYLE_DNA } from '@/lib/mockData';
 const copy = {
   en: {
     heroEyebrow: 'Style Avatar', heroTitle: 'Build Your', heroHighlight: 'Style Avatar',
-    heroSub: 'AgentTefi turns your taste, body, lifestyle, and goals into a personalized style identity — a digital twin that knows exactly what works on you.',
+    heroSub: 'Tefi turns your taste, body, lifestyle, and goals into a personalized style identity — a digital twin that knows exactly what works on you.',
     create: 'Create My Avatar', seeHow: 'See How It Works',
-    builderEyebrow: 'The Builder', builderTitle: 'Your Style, Engineered', builderSub: 'Tune the inputs, and AgentTefi composes your Style DNA in real time.',
+    builderEyebrow: 'The Builder', builderTitle: 'Your Style, Engineered', builderSub: 'Tune the inputs, and Tefi composes your Style DNA in real time.',
     twin: 'Your digital twin',
     tabs: {
       'Body & Fit': [['Body shape', 'Hourglass'], ['Height', "5'6\""], ['Fit preference', 'Tailored & structured'], ['Highlight', 'Waist'], ['Balance', 'Shoulders']],
@@ -21,15 +21,15 @@ const copy = {
     dnaTitle: 'Your Style DNA', primary: 'Primary', secondary: 'Secondary', accent: 'Accent',
     confidence: 'Confidence Score', silhouettesL: 'Best Silhouettes', colorsL: 'Signature Colors',
     dna: { primary: 'Minimal Luxury', secondary: 'Modern Classic', accent: 'Soft Feminine', silhouettes: ['Tailored', 'Structured', 'Clean lines'], keywords: ['Elegant', 'Timeless', 'Refined', 'Polished'] },
-    typesEyebrow: 'Starting points', typesTitle: 'Choose Your Avatar Direction', typesSub: 'Ten signature identities to begin with — AgentTefi blends and refines from here.',
+    typesEyebrow: 'Starting points', typesTitle: 'Choose Your Avatar Direction', typesSub: 'Ten signature identities to begin with — Tefi blends and refines from here.',
     types: ['Minimal Luxury', 'Soft Feminine', 'Old Money', 'Street Chic', 'Corporate Elegant', 'Resort Muse', 'Romantic Classic', 'Clean Girl', 'Creative Director', 'Elevated Casual'],
     ctaTitle: 'Meet the Most Confident Version of You.', ctaSub: 'Build your Style Avatar and let every outfit decision start from a place of certainty.',
   },
   es: {
     heroEyebrow: 'Avatar de Estilo', heroTitle: 'Crea Tu', heroHighlight: 'Avatar de Estilo',
-    heroSub: 'AgentTefi convierte tu gusto, cuerpo, estilo de vida y objetivos en una identidad de estilo personalizada — un gemelo digital que sabe exactamente qué te favorece.',
+    heroSub: 'Tefi convierte tu gusto, cuerpo, estilo de vida y objetivos en una identidad de estilo personalizada — un gemelo digital que sabe exactamente qué te favorece.',
     create: 'Crear Mi Avatar', seeHow: 'Ver Cómo Funciona',
-    builderEyebrow: 'El Constructor', builderTitle: 'Tu Estilo, Diseñado', builderSub: 'Ajusta los datos y AgentTefi compone tu ADN de Estilo en tiempo real.',
+    builderEyebrow: 'El Constructor', builderTitle: 'Tu Estilo, Diseñado', builderSub: 'Ajusta los datos y Tefi compone tu ADN de Estilo en tiempo real.',
     twin: 'Tu gemelo digital',
     tabs: {
       'Cuerpo y Talla': [['Forma del cuerpo', 'Reloj de arena'], ['Altura', '1,68 m'], ['Preferencia de ajuste', 'A medida y estructurado'], ['Resaltar', 'Cintura'], ['Equilibrar', 'Hombros']],
@@ -39,15 +39,15 @@ const copy = {
     dnaTitle: 'Tu ADN de Estilo', primary: 'Primario', secondary: 'Secundario', accent: 'Acento',
     confidence: 'Puntaje de Confianza', silhouettesL: 'Mejores Siluetas', colorsL: 'Colores Firma',
     dna: { primary: 'Lujo Minimalista', secondary: 'Clásico Moderno', accent: 'Femenino Suave', silhouettes: ['A medida', 'Estructurado', 'Líneas limpias'], keywords: ['Elegante', 'Atemporal', 'Refinado', 'Pulido'] },
-    typesEyebrow: 'Puntos de partida', typesTitle: 'Elige la Dirección de Tu Avatar', typesSub: 'Diez identidades distintivas para empezar — AgentTefi mezcla y refina desde aquí.',
+    typesEyebrow: 'Puntos de partida', typesTitle: 'Elige la Dirección de Tu Avatar', typesSub: 'Diez identidades distintivas para empezar — Tefi mezcla y refina desde aquí.',
     types: ['Lujo Minimalista', 'Femenino Suave', 'Old Money', 'Street Chic', 'Elegante Corporativo', 'Musa Resort', 'Clásico Romántico', 'Clean Girl', 'Directora Creativa', 'Casual Elevado'],
     ctaTitle: 'Conoce la Versión Más Segura de Ti.', ctaSub: 'Crea tu Avatar de Estilo y deja que cada decisión de outfit parta de la certeza.',
   },
   pt: {
     heroEyebrow: 'Avatar de Estilo', heroTitle: 'Crie Seu', heroHighlight: 'Avatar de Estilo',
-    heroSub: 'A AgentTefi transforma seu gosto, corpo, estilo de vida e objetivos em uma identidade de estilo personalizada — um gêmeo digital que sabe exatamente o que combina com você.',
+    heroSub: 'A Tefi transforma seu gosto, corpo, estilo de vida e objetivos em uma identidade de estilo personalizada — um gêmeo digital que sabe exatamente o que combina com você.',
     create: 'Criar Meu Avatar', seeHow: 'Ver Como Funciona',
-    builderEyebrow: 'O Construtor', builderTitle: 'Seu Estilo, Projetado', builderSub: 'Ajuste os dados e a AgentTefi compõe seu DNA de Estilo em tempo real.',
+    builderEyebrow: 'O Construtor', builderTitle: 'Seu Estilo, Projetado', builderSub: 'Ajuste os dados e a Tefi compõe seu DNA de Estilo em tempo real.',
     twin: 'Seu gêmeo digital',
     tabs: {
       'Corpo e Caimento': [['Formato do corpo', 'Ampulheta'], ['Altura', '1,68 m'], ['Preferência de caimento', 'Sob medida e estruturado'], ['Destacar', 'Cintura'], ['Equilibrar', 'Ombros']],
@@ -57,7 +57,7 @@ const copy = {
     dnaTitle: 'Seu DNA de Estilo', primary: 'Primário', secondary: 'Secundário', accent: 'Acento',
     confidence: 'Pontuação de Confiança', silhouettesL: 'Melhores Silhuetas', colorsL: 'Cores Assinatura',
     dna: { primary: 'Luxo Minimalista', secondary: 'Clássico Moderno', accent: 'Feminino Suave', silhouettes: ['Sob medida', 'Estruturado', 'Linhas limpas'], keywords: ['Elegante', 'Atemporal', 'Refinado', 'Polido'] },
-    typesEyebrow: 'Pontos de partida', typesTitle: 'Escolha a Direção do Seu Avatar', typesSub: 'Dez identidades marcantes para começar — a AgentTefi mistura e refina a partir daqui.',
+    typesEyebrow: 'Pontos de partida', typesTitle: 'Escolha a Direção do Seu Avatar', typesSub: 'Dez identidades marcantes para começar — a Tefi mistura e refina a partir daqui.',
     types: ['Luxo Minimalista', 'Feminino Suave', 'Old Money', 'Street Chic', 'Elegante Corporativo', 'Musa Resort', 'Clássico Romântico', 'Clean Girl', 'Diretora Criativa', 'Casual Elevado'],
     ctaTitle: 'Conheça a Versão Mais Confiante de Você.', ctaSub: 'Crie seu Avatar de Estilo e deixe cada decisão de look partir da certeza.',
   },

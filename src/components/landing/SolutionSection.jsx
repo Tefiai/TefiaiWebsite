@@ -27,7 +27,7 @@ export default function SolutionSection() {
               <span className="italic text-white/38">It lives in your closet.</span>
             </h2>
             <p className="text-white/42 text-base leading-relaxed mb-12 max-w-md">
-              AgentTefi digitizes your wardrobe, learns your style, reads your calendar, and tells you exactly what to wear — for every moment of your life.
+              Tefi digitizes your wardrobe, learns your style, reads your calendar, and tells you exactly what to wear — for every moment of your life.
             </p>
             <div className="space-y-7">
               {features.map((f, i) => (

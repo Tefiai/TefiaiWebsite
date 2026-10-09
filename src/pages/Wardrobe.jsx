@@ -74,7 +74,7 @@ export default function Wardrobe() {
                 <div className="relative">
                   <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/8 text-[#B89A6B] mb-5"><ScanLine size={20} /></span>
                   <h3 className="font-serif text-[1.6rem]">Closet Scan</h3>
-                  <p className="text-white/55 text-[14px] leading-[1.7] mt-2">Upload or photograph your clothing — AgentTefi catalogs each piece by color, fabric, occasion, and season in minutes.</p>
+                  <p className="text-white/55 text-[14px] leading-[1.7] mt-2">Upload or photograph your clothing — Tefi catalogs each piece by color, fabric, occasion, and season in minutes.</p>
                   <button className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#A8874A] text-[#17140F] text-[12px] tracking-[0.1em] uppercase font-semibold px-5 py-3"><Camera size={15} /> Scan My Closet</button>
                 </div>
               </div>
@@ -98,7 +98,7 @@ export default function Wardrobe() {
       {/* Least worn */}
       <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
-          <SectionHeading eyebrow="Hidden value" title="Least Worn Items" sub="Pieces earning their keep the least — AgentTefi shows you how to restyle them." />
+          <SectionHeading eyebrow="Hidden value" title="Least Worn Items" sub="Pieces earning their keep the least — Tefi shows you how to restyle them." />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
             {LEAST_WORN.map((it, i) => (
               <Reveal key={it.name} delay={i * 0.06}>

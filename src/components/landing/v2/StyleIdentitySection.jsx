@@ -3,9 +3,9 @@ import { useLang } from '@/lib/LanguageContext';
 import { Btn } from './ui';
 
 const copy = {
-  en: { eyebrow: 'Define your aesthetic', title: 'Find Your Style Identity', sub: 'Six signature directions, each engineered around silhouette, palette, and intent. Choose your starting point — AgentTefi refines the rest.', cta: 'Build My Style Avatar' },
-  es: { eyebrow: 'Define tu estética', title: 'Encuentra Tu Identidad de Estilo', sub: 'Seis direcciones distintivas, cada una con su silueta, paleta e intención. Elige tu punto de partida — AgentTefi afina el resto.', cta: 'Crear Mi Avatar' },
-  pt: { eyebrow: 'Defina sua estética', title: 'Encontre Sua Identidade de Estilo', sub: 'Seis direções marcantes, cada uma com silhueta, paleta e intenção. Escolha seu ponto de partida — a AgentTefi refina o resto.', cta: 'Criar Meu Avatar' },
+  en: { eyebrow: 'Define your aesthetic', title: 'Find Your Style Identity', sub: 'Six signature directions, each engineered around silhouette, palette, and intent. Choose your starting point — Tefi refines the rest.', cta: 'Build My Style Avatar' },
+  es: { eyebrow: 'Define tu estética', title: 'Encuentra Tu Identidad de Estilo', sub: 'Seis direcciones distintivas, cada una con su silueta, paleta e intención. Elige tu punto de partida — Tefi afina el resto.', cta: 'Crear Mi Avatar' },
+  pt: { eyebrow: 'Defina sua estética', title: 'Encontre Sua Identidade de Estilo', sub: 'Seis direções marcantes, cada uma com silhueta, paleta e intenção. Escolha seu ponto de partida — a Tefi refina o resto.', cta: 'Criar Meu Avatar' },
 };
 
 export default function StyleIdentitySection() {

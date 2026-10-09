@@ -4,9 +4,9 @@ import { Reveal, Btn } from './ui';
 import { SCAN_STEPS } from '@/lib/mockData';
 
 const copy = {
-  en: { eyebrow: 'Closet Scanner · AI-First', title: 'Scan your closet. Let AI do the understanding.', sub: 'AgentTefi recognizes every piece, organizes your wardrobe, and builds real outfits from what you already own — understanding first, styling second.', cta: 'Scan My Closet' },
-  es: { eyebrow: 'Escáner de Clóset · IA Primero', title: 'Escanea tu clóset. Deja que la IA lo entienda.', sub: 'AgentTefi reconoce cada prenda, organiza tu guardarropa y crea outfits reales con lo que ya tienes — primero entender, luego estilizar.', cta: 'Escanear Mi Clóset' },
-  pt: { eyebrow: 'Scanner de Guarda-Roupa · IA', title: 'Escaneie seu closet. A IA entende o resto.', sub: 'A AgentTefi reconhece cada peça, organiza seu guarda-roupa e monta looks reais com o que você já tem — entender primeiro, estilizar depois.', cta: 'Escanear Meu Closet' },
+  en: { eyebrow: 'Closet Scanner · AI-First', title: 'Scan your closet. Let AI do the understanding.', sub: 'Tefi recognizes every piece, organizes your wardrobe, and builds real outfits from what you already own — understanding first, styling second.', cta: 'Scan My Closet' },
+  es: { eyebrow: 'Escáner de Clóset · IA Primero', title: 'Escanea tu clóset. Deja que la IA lo entienda.', sub: 'Tefi reconoce cada prenda, organiza tu guardarropa y crea outfits reales con lo que ya tienes — primero entender, luego estilizar.', cta: 'Escanear Mi Clóset' },
+  pt: { eyebrow: 'Scanner de Guarda-Roupa · IA', title: 'Escaneie seu closet. A IA entende o resto.', sub: 'A Tefi reconhece cada peça, organiza seu guarda-roupa e monta looks reais com o que você já tem — entender primeiro, estilizar depois.', cta: 'Escanear Meu Closet' },
 };
 
 export default function ClosetScannerSection() {

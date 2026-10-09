@@ -60,7 +60,7 @@ export default function Marketplace() {
       {/* Shop by gap */}
       <section className="bg-[#EDE6DB] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
-          <SectionHeading eyebrow="Smart Shopping" title="Shop the Gaps, Not the Hype" sub="AgentTefi only recommends pieces that unlock new outfits from clothes you already own." />
+          <SectionHeading eyebrow="Smart Shopping" title="Shop the Gaps, Not the Hype" sub="Tefi only recommends pieces that unlock new outfits from clothes you already own." />
           <div className="grid sm:grid-cols-3 gap-5 mt-14">
             {MARKET_GAPS.map((g, i) => (
               <Reveal key={g.label} delay={i * 0.08}>
@@ -76,7 +76,7 @@ export default function Marketplace() {
         </div>
       </section>
 
-      <CTASection title="Buy Less. Wear Everything." sub="Let AgentTefi do the shopping intelligence so every purchase earns its place in your closet." ctaLabel="Shop My Matches" image={PEOPLE.creamSuit} />
+      <CTASection title="Buy Less. Wear Everything." sub="Let Tefi do the shopping intelligence so every purchase earns its place in your closet." ctaLabel="Shop My Matches" image={PEOPLE.creamSuit} />
     </MarketingLayout>
   );
 }

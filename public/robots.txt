@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /dashboard
 Disallow: /profile
 
-Sitemap: https://www.agenttefi.com/sitemap.xml
+Sitemap: https://tefiai.com/sitemap.xml

@@ -118,14 +118,14 @@ export default function VirtualTryOn() {
             <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-9 h-full">
               <span className="flex items-center justify-center w-12 h-12 rounded-full bg-[#211C18] text-[#E7D3CB] mb-6"><Sparkles size={20} /></span>
               <h3 className="font-serif text-[1.7rem] text-[#211C18]">Try Before You Buy</h3>
-              <p className="text-[14.5px] text-[#5A5249] leading-[1.7] mt-3">Before you check out, AgentTefi shows exactly how an item fits your style, your colors, your body, and the wardrobe you already own — so you only buy pieces you'll actually wear.</p>
+              <p className="text-[14.5px] text-[#5A5249] leading-[1.7] mt-3">Before you check out, Tefi shows exactly how an item fits your style, your colors, your body, and the wardrobe you already own — so you only buy pieces you'll actually wear.</p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-9 h-full">
               <span className="flex items-center justify-center w-12 h-12 rounded-full bg-[#211C18] text-[#E7D3CB] mb-6"><Upload size={20} /></span>
               <h3 className="font-serif text-[1.7rem] text-[#211C18]">Recreate Inspiration Looks</h3>
-              <p className="text-[14.5px] text-[#5A5249] leading-[1.7] mt-3">Upload a look you love from Pinterest, TikTok, or Instagram — AgentTefi recreates it from your closet, then shows you exactly how it looks on you.</p>
+              <p className="text-[14.5px] text-[#5A5249] leading-[1.7] mt-3">Upload a look you love from Pinterest, TikTok, or Instagram — Tefi recreates it from your closet, then shows you exactly how it looks on you.</p>
               <button className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#2A2420]/15 px-5 py-3 text-[12px] tracking-[0.1em] uppercase text-[#211C18] hover:bg-[#211C18] hover:text-white transition-colors"><Upload size={14} /> Upload Inspiration</button>
             </div>
           </Reveal>

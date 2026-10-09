@@ -17,9 +17,9 @@ const ROW_B = ['m25', 'm26', 'm27', 'm28', 'm31', 'm32', 'm33', 'm34', 'm35', 'm
 const SEASONS = ['Soft Autumn', 'True Winter', 'Warm Spring', 'Cool Summer', 'Deep Winter', 'Light Spring'];
 
 const copy = {
-  en: { eyebrow: 'The Runway Never Stops', t1: 'Every face.', t2: 'Every palette.', sub: 'AgentTefi reads skin tone, contrast, and style identity across every kind of beauty — and dresses each one perfectly.' },
-  es: { eyebrow: 'La Pasarela No Se Detiene', t1: 'Cada rostro.', t2: 'Cada paleta.', sub: 'AgentTefi lee el tono de piel, el contraste y la identidad de estilo en todo tipo de belleza — y viste a cada una perfectamente.' },
-  pt: { eyebrow: 'A Passarela Não Para', t1: 'Cada rosto.', t2: 'Cada paleta.', sub: 'A AgentTefi lê o tom de pele, o contraste e a identidade de estilo em todo tipo de beleza — e veste cada uma perfeitamente.' },
+  en: { eyebrow: 'The Runway Never Stops', t1: 'Every face.', t2: 'Every palette.', sub: 'Tefi reads skin tone, contrast, and style identity across every kind of beauty — and dresses each one perfectly.' },
+  es: { eyebrow: 'La Pasarela No Se Detiene', t1: 'Cada rostro.', t2: 'Cada paleta.', sub: 'Tefi lee el tono de piel, el contraste y la identidad de estilo en todo tipo de belleza — y viste a cada una perfectamente.' },
+  pt: { eyebrow: 'A Passarela Não Para', t1: 'Cada rosto.', t2: 'Cada paleta.', sub: 'A Tefi lê o tom de pele, o contraste e a identidade de estilo em todo tipo de beleza — e veste cada uma perfeitamente.' },
 };
 
 function Tile({ id, index }) {

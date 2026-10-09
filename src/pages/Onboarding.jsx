@@ -103,7 +103,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-[#F4EFE8] font-sans text-[#211C18] antialiased flex flex-col">
       <header className="px-6 sm:px-10 h-[72px] flex items-center justify-between border-b border-[#2A2420]/8">
         <button onClick={() => navigate('/')} className="flex flex-col items-start leading-none">
-          <span className="font-serif text-[1.1rem] tracking-[0.2em] uppercase">Agent Tefi</span>
+          <span className="font-serif text-[1.4rem] tracking-[0.42em] uppercase">Tefi</span>
           <span className="text-[8px] tracking-[0.38em] text-[#A8874A] uppercase mt-1">Personal Image Intelligence</span>
         </button>
         <button onClick={() => navigate('/')} className="text-[11px] tracking-[0.12em] uppercase text-[#8C7B6B] hover:text-[#211C18]">Save & Exit</button>
@@ -128,16 +128,16 @@ export default function Onboarding() {
             {step === 0 && (
               <div className="text-center py-6 sm:py-10">
                 <span className="flex items-center justify-center w-20 h-20 rounded-full bg-[#211C18] text-[#E7D3CB] mx-auto mb-8"><Sparkles size={32} /></span>
-                <p className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A] mb-4">Welcome to AgentTefi</p>
+                <p className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A] mb-4">Welcome to Tefi</p>
                 <h2 className="font-serif text-[2.7rem] sm:text-[3.6rem] leading-[1.03]">Let's build your<br /><span className="italic text-[#A8874A]">image profile.</span></h2>
-                <p className="text-[#5A5249] text-[16px] sm:text-[17px] leading-[1.75] mt-7 max-w-lg mx-auto">Answer a few quick questions and AgentTefi composes a comprehensive analysis — your colors, style identity, fit guidance, and first outfit, personalized entirely to you. Takes about a minute.</p>
+                <p className="text-[#5A5249] text-[16px] sm:text-[17px] leading-[1.75] mt-7 max-w-lg mx-auto">Answer a few quick questions and Tefi composes a comprehensive analysis — your colors, style identity, fit guidance, and first outfit, personalized entirely to you. Takes about a minute.</p>
               </div>
             )}
 
             {step === 1 && (
               <div>
                 <h2 className="font-serif text-[2rem]">Your Goals</h2>
-                <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">What do you want AgentTefi to help you achieve? (Pick all that apply.)</p>
+                <p className="text-[#5A5249] text-[14.5px] mt-2 mb-6">What do you want Tefi to help you achieve? (Pick all that apply.)</p>
                 <Chips options={GOALS} selected={goals} onToggle={toggleMulti(setGoals, goals)} cols="sm:grid-cols-2" />
               </div>
             )}
@@ -225,7 +225,7 @@ export default function Onboarding() {
                   {!joined ? (
                     <>
                       <p className="font-serif text-[1.4rem] text-[#211C18]">Save your analysis & get early access</p>
-                      <p className="text-[13.5px] text-[#5A5249] mt-1">AgentTefi launches soon. Join the waitlist to lock in your full image intelligence.</p>
+                      <p className="text-[13.5px] text-[#5A5249] mt-1">Tefi launches soon. Join the waitlist to lock in your full image intelligence.</p>
                       <div className="grid sm:grid-cols-2 gap-3 mt-4">
                         <div>
                           <input value={form.full_name} onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))} placeholder="Full name"

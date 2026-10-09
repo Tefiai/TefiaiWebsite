@@ -19,7 +19,7 @@ export default function PageNotFound() {
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 50% 40% at 70% 20%, rgba(168,135,74,0.12), transparent 70%)' }} />
       <div className="relative max-w-[560px] text-center">
         <Link to="/" className="inline-flex flex-col items-center leading-none mb-12">
-          <span className="font-serif text-[1.2rem] tracking-[0.2em] uppercase">Agent Tefi</span>
+          <span className="font-serif text-[1.55rem] tracking-[0.42em] mr-[-0.42em] uppercase">Tefi</span>
           <span className="text-[8px] tracking-[0.38em] text-[#A8874A] uppercase mt-1">Personal Image Intelligence</span>
         </Link>
         <span className="block text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow} · 404</span>

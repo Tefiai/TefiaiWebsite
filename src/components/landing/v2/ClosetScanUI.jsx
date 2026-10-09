@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ScanLine, Check, Sparkles } from 'lucide-react';
 
 /*
- * ClosetScanUI — a live product-interface panel (not a photo): AgentTefi's
+ * ClosetScanUI — a live product-interface panel (not a photo): Tefi's
  * closet scan + organization UI. Animated scan sweep, category breakdown bars
  * that fill on view, a detected color palette, and item chips. Brand-styled,
  * screenshot-safe (mount-triggered CSS transitions).

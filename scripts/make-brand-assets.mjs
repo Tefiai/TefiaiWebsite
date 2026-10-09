@@ -37,14 +37,14 @@ const overlay = `
   </defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
   <rect width="${W}" height="${H}" fill="url(#b)"/>
-  <text x="80" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="9" fill="${CREAM}">AGENT TEFI</text>
+  <text x="80" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="38" letter-spacing="16" fill="${CREAM}">TEFI</text>
   <text x="80" y="186" font-family="'DM Sans', Arial, sans-serif" font-size="14" letter-spacing="6" fill="${GOLD}">PERSONAL IMAGE INTELLIGENCE</text>
   <text x="80" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="74" fill="${CREAM}">Your closet,</text>
   <text x="80" y="412" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-style="italic" fill="#E8D4A8">understood by AI.</text>
   <text x="80" y="480" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="${CREAM}" fill-opacity="0.82">Colour analysis · Style avatar · Closet scanner · AI image consultant</text>
   <rect x="80" y="538" width="330" height="46" rx="23" fill="${CREAM}"/>
   <text x="245" y="568" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="15" letter-spacing="3" font-weight="600" fill="${INK}">JOIN THE WAITLIST</text>
-  <text x="${W - 80}" y="${H - 44}" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="16" letter-spacing="2" fill="${CREAM}" fill-opacity="0.7">agenttefi.com</text>
+  <text x="${W - 80}" y="${H - 44}" text-anchor="end" font-family="'DM Sans', Arial, sans-serif" font-size="16" letter-spacing="2" fill="${CREAM}" fill-opacity="0.7">tefiai.com</text>
 </svg>`;
 await sharp(photo).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 86, mozjpeg: true }).toFile('public/og-image.jpg');
 

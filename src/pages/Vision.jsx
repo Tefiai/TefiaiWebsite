@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 const copy = {
   en: {
     label: 'The Vision',
-    overline: 'Why AgentTefi exists',
+    overline: 'Why Tefi exists',
     dim: 'You have a closet full of clothes.\nSo why does getting dressed still feel impossible?',
-    bright: 'AgentTefi is the AI styling intelligence built to help people look better, feel better, and make smarter fashion decisions every day. It understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
+    bright: 'Tefi is the AI styling intelligence built to help people look better, feel better, and make smarter fashion decisions every day. It understands your wardrobe, your lifestyle, your body, your schedule — and the version of yourself you want the world to see.',
     lines: [
       'From work mornings to dinner nights.',
       'From airports to weekends away.',
@@ -27,7 +27,7 @@ const copy = {
       {
         num: '02',
         title: 'Life Awareness',
-        desc: 'Your calendar, your climate, your commitments. AgentTefi adapts your style to your real, changing life.',
+        desc: 'Your calendar, your climate, your commitments. Tefi adapts your style to your real, changing life.',
       },
       {
         num: '03',
@@ -40,9 +40,9 @@ const copy = {
   },
   es: {
     label: 'La Visión',
-    overline: 'Por qué existe AgentTefi',
+    overline: 'Por qué existe Tefi',
     dim: 'Tienes el clóset lleno de ropa.\n¿Por qué vestirte sigue sintiéndose imposible?',
-    bright: 'AgentTefi es la inteligencia de estilo creada para ayudar a las personas a verse mejor, sentirse mejor y tomar decisiones de moda más inteligentes cada día. Entiende tu guardarropa, tu estilo de vida, tu cuerpo, tu agenda — y la versión de ti mismo que quieres mostrar al mundo.',
+    bright: 'Tefi es la inteligencia de estilo creada para ayudar a las personas a verse mejor, sentirse mejor y tomar decisiones de moda más inteligentes cada día. Entiende tu guardarropa, tu estilo de vida, tu cuerpo, tu agenda — y la versión de ti mismo que quieres mostrar al mundo.',
     lines: [
       'Del trabajo a la cena.',
       'Del aeropuerto al fin de semana.',
@@ -52,7 +52,7 @@ const copy = {
     tag: 'Inteligencia de estilo que se mueve contigo.',
     pillars: [
       { num: '01', title: 'Inteligencia de Clóset', desc: 'Cada prenda catalogada, comprendida y lista para usar. IA que conoce tu ropa mejor que tú.' },
-      { num: '02', title: 'Conciencia de Vida', desc: 'Tu agenda, tu clima, tus compromisos. AgentTefi adapta tu estilo a tu vida real y cambiante.' },
+      { num: '02', title: 'Conciencia de Vida', desc: 'Tu agenda, tu clima, tus compromisos. Tefi adapta tu estilo a tu vida real y cambiante.' },
       { num: '03', title: 'Ciencia de Cuerpo y Color', desc: 'Análisis de temporada de color, proporciones corporales — para que cada outfit sea diseñado para ti.' },
     ],
     cta: 'Unirse a la Lista de Espera',
@@ -60,9 +60,9 @@ const copy = {
   },
   pt: {
     label: 'A Visão',
-    overline: 'Por que o AgentTefi existe',
+    overline: 'Por que o Tefi existe',
     dim: 'Você tem um guarda-roupa cheio de roupas.\nEntão por que se vestir ainda parece impossível?',
-    bright: 'AgentTefi é a inteligência de estilo criada para ajudar pessoas a se vestir melhor, se sentir melhor e tomar decisões de moda mais inteligentes todos os dias.',
+    bright: 'Tefi é a inteligência de estilo criada para ajudar pessoas a se vestir melhor, se sentir melhor e tomar decisões de moda mais inteligentes todos os dias.',
     lines: [
       'Das manhãs de trabalho às noites de jantar.',
       'Dos aeroportos aos finais de semana.',
@@ -72,7 +72,7 @@ const copy = {
     tag: 'Inteligência de estilo que acompanha você.',
     pillars: [
       { num: '01', title: 'Inteligência de Guarda-Roupa', desc: 'Cada peça catalogada, compreendida e pronta para usar.' },
-      { num: '02', title: 'Consciência de Vida', desc: 'Sua agenda, clima, compromissos. AgentTefi adapta seu estilo à sua vida real.' },
+      { num: '02', title: 'Consciência de Vida', desc: 'Sua agenda, clima, compromissos. Tefi adapta seu estilo à sua vida real.' },
       { num: '03', title: 'Ciência de Corpo e Cor', desc: 'Análise de estação de cor e proporções corporais — para que cada look seja desenhado para você.' },
     ],
     cta: 'Entrar na Lista de Espera',
@@ -97,7 +97,7 @@ export default function Vision() {
         <div className="absolute inset-0">
           <img
             src={MORNING_IMAGE}
-            alt="AgentTefi vision"
+            alt="Tefi vision"
             className="w-full h-full object-cover object-center"
             loading="eager"
           />
@@ -181,7 +181,7 @@ export default function Vision() {
               <div className="relative overflow-hidden rounded-2xl border border-white/8">
                 <img
                   src={UI_IMAGE}
-                  alt="AgentTefi AI scanning wardrobe"
+                  alt="Tefi AI scanning wardrobe"
                   className="w-full object-contain"
                   style={{ background: '#0A0907' }}
                   loading="lazy"

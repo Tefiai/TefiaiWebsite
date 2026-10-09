@@ -16,14 +16,14 @@ const steps = [
   {
     num: '02',
     title: 'Tell It Your Life',
-    desc: 'Connect your calendar. Set your style profile. AgentTefi learns what you need for every occasion.',
+    desc: 'Connect your calendar. Set your style profile. Tefi learns what you need for every occasion.',
     img: IMG_B,
     alt: 'Luxury walk-in closet — personalizing your wardrobe AI',
   },
   {
     num: '03',
     title: 'Get Dressed With Confidence',
-    desc: 'Every morning, AgentTefi tells you what to wear. Date night, board meeting, weekend brunch — it knows the difference.',
+    desc: 'Every morning, Tefi tells you what to wear. Date night, board meeting, weekend brunch — it knows the difference.',
     img: IMG_C,
     alt: 'Organised wardrobe — clarity achieved every morning',
   },

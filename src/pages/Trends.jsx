@@ -15,7 +15,7 @@ export default function Trends() {
         eyebrow="Trend Intelligence"
         title="What's Trending,"
         highlight="Personalized for You"
-        sub="AgentTefi tracks global fashion trends and filters them through your style avatar, body, colors, and wardrobe — so you only follow what flatters you."
+        sub="Tefi tracks global fashion trends and filters them through your style avatar, body, colors, and wardrobe — so you only follow what flatters you."
         primary={{ label: 'View My Trend Forecast', to: '/onboarding' }}
         secondary={{ label: 'Build My Avatar', to: '/style-avatar' }}
         image={PEOPLE.creamDuster}
@@ -34,7 +34,7 @@ export default function Trends() {
       {/* For you vs not */}
       <section className="bg-[#EDE6DB] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
-          <SectionHeading eyebrow="The filter" title="For You vs Not For You" sub="AgentTefi separates signal from noise — championing what works, screening out what doesn't." />
+          <SectionHeading eyebrow="The filter" title="For You vs Not For You" sub="Tefi separates signal from noise — championing what works, screening out what doesn't." />
           <div className="grid md:grid-cols-2 gap-5 mt-12">
             <Reveal>
               <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-8 h-full">

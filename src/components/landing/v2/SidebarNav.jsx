@@ -22,7 +22,7 @@ export default function SidebarNav() {
   return (
     <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#100D0A] border-r border-white/8 px-5 py-7 flex flex-col">
       <button onClick={() => navigate('/')} className="flex flex-col items-start leading-none mb-9 px-2">
-        <span className="font-serif text-[1.15rem] tracking-[0.2em] uppercase text-white">Agent Tefi</span>
+        <span className="font-serif text-[1.45rem] tracking-[0.42em] uppercase text-white">Tefi</span>
         <span className="text-[7.5px] tracking-[0.36em] text-[#B89A6B] uppercase mt-1">Personal Image Intelligence</span>
       </button>
 

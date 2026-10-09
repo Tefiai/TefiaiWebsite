@@ -16,7 +16,7 @@ const OCC_ICONS = [Sun, Luggage, CalendarDays, Briefcase, TrendingUp, Plane];
 const copy = {
   en: {
     heroEyebrow: 'AI Image Consultant · Flagship', heroTitle: 'Your Personal', heroHighlight: 'Image Consultant',
-    heroSub: "The one intelligence that ties it all together — face, colour, body, style, and goals — into a single, confident verdict on how you present to the world. This is AgentTefi's flagship.",
+    heroSub: "The one intelligence that ties it all together — face, colour, body, style, and goals — into a single, confident verdict on how you present to the world. This is Tefi's flagship.",
     getStarted: 'Get Started', seeSuite: 'See the Suite',
     consEyebrow: 'The Consultation', consTitle: 'One Consultant. Your Entire Image.',
     consSub: 'Not five tools you juggle — one consultant that sees the whole picture and gives you the answer. Colour, cut, closet, and trend, resolved together.',
@@ -56,7 +56,7 @@ const copy = {
   },
   es: {
     heroEyebrow: 'Consultor de Imagen IA · Insignia', heroTitle: 'Tu Consultor de', heroHighlight: 'Imagen Personal',
-    heroSub: 'La inteligencia que lo une todo — rostro, color, cuerpo, estilo y objetivos — en un veredicto único y seguro sobre cómo te presentas al mundo. Este es el producto insignia de AgentTefi.',
+    heroSub: 'La inteligencia que lo une todo — rostro, color, cuerpo, estilo y objetivos — en un veredicto único y seguro sobre cómo te presentas al mundo. Este es el producto insignia de Tefi.',
     getStarted: 'Empezar', seeSuite: 'Ver la Suite',
     consEyebrow: 'La Consulta', consTitle: 'Un Consultor. Toda Tu Imagen.',
     consSub: 'No cinco herramientas que malabareas — un consultor que ve todo el panorama y te da la respuesta. Color, corte, clóset y tendencia, resueltos juntos.',
@@ -96,7 +96,7 @@ const copy = {
   },
   pt: {
     heroEyebrow: 'Consultor de Imagem IA · Destaque', heroTitle: 'Seu Consultor de', heroHighlight: 'Imagem Pessoal',
-    heroSub: 'A inteligência que une tudo — rosto, cor, corpo, estilo e objetivos — em um veredito único e seguro sobre como você se apresenta ao mundo. Este é o carro-chefe da AgentTefi.',
+    heroSub: 'A inteligência que une tudo — rosto, cor, corpo, estilo e objetivos — em um veredito único e seguro sobre como você se apresenta ao mundo. Este é o carro-chefe da Tefi.',
     getStarted: 'Começar', seeSuite: 'Ver a Suíte',
     consEyebrow: 'A Consultoria', consTitle: 'Um Consultor. Toda a Sua Imagem.',
     consSub: 'Não cinco ferramentas para equilibrar — um consultor que vê o quadro completo e te dá a resposta. Cor, corte, closet e tendência, resolvidos juntos.',

@@ -28,7 +28,7 @@ const stories = [
     img: 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942/52da4e199_b5_01_man_closet_crisis.jpg',
     role_en: 'The Entrepreneur',
     role_es: 'La Emprendedora',
-    en_story: '"I want to show up to every meeting looking intentional. I know my style — I just don\'t have the time or system to execute it consistently. That\'s what I need AgentTefi for."',
+    en_story: '"I want to show up to every meeting looking intentional. I know my style — I just don\'t have the time or system to execute it consistently. That\'s what I need Tefi for."',
     es_story: '"Quiero llegar a cada reunión con una imagen intencional. Sé mi estilo — simplemente no tengo el tiempo ni el sistema para ejecutarlo consistentemente."',
     tag_en: 'Style Consistency',
     tag_es: 'Consistencia de estilo',

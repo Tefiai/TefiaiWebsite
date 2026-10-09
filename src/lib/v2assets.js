@@ -1,4 +1,4 @@
-// Curated image library for the AgentTefi teaser.
+// Curated image library for the Tefi teaser.
 // People imagery = brand model tiles cut from the contact sheet (public/models).
 // Texture / product / palette shots reuse the original project media.
 const M = 'https://media.base44.com/images/public/69f18d47a5c6e730b3218942';

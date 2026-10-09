@@ -49,7 +49,7 @@ export default function DecisionSection() {
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          You're not indecisive. You're unsupported. There's a difference — and AgentTefi fixes it.
+          You're not indecisive. You're unsupported. There's a difference — and Tefi fixes it.
         </motion.p>
       </div>
     </section>
