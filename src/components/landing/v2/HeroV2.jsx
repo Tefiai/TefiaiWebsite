@@ -4,6 +4,8 @@ import { Palette, Sparkles, TrendingUp, Shirt, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import WaitlistCounter from './WaitlistCounter';
+import LazyVideo from './LazyVideo';
+import { Caption } from './ui';
 
 const copy = {
   en: {
@@ -15,6 +17,8 @@ const copy = {
     sub: 'Tefi analyzes your face, skin tone, body, style, and goals to deliver personalized image intelligence that transforms how you show up.',
     cta: 'Get Started',
     how: 'See it work',
+    line: 'Style, connected beautifully.',
+    film: 'The Tefi film',
     chips: [
       { icon: Palette, label: 'Color Science', sub: 'Precision' },
       { icon: Sparkles, label: 'Style Intelligence', sub: 'Personalized' },
@@ -31,6 +35,8 @@ const copy = {
     sub: 'Tefi analiza tu rostro, tono de piel, cuerpo, estilo y objetivos para darte inteligencia de imagen personalizada que transforma cómo te presentas.',
     cta: 'Comenzar',
     how: 'Míralo en acción',
+    line: 'Estilo, conectado con belleza.',
+    film: 'La película Tefi',
     chips: [
       { icon: Palette, label: 'Ciencia del Color', sub: 'Precisión' },
       { icon: Sparkles, label: 'Inteligencia de Estilo', sub: 'Personalizada' },
@@ -47,6 +53,8 @@ const copy = {
     sub: 'A Tefi analisa seu rosto, tom de pele, corpo, estilo e objetivos para entregar inteligência de imagem personalizada que transforma como você se apresenta.',
     cta: 'Começar',
     how: 'Veja funcionando',
+    line: 'Estilo, conectado com beleza.',
+    film: 'O filme Tefi',
     chips: [
       { icon: Palette, label: 'Ciência da Cor', sub: 'Precisão' },
       { icon: Sparkles, label: 'Inteligência de Estilo', sub: 'Personalizada' },
@@ -143,6 +151,19 @@ export default function HeroV2() {
           ))}
         </div>
       </motion.div>
+
+      {/* Phone: the Tefi film as its own band, edge to edge, before the edit.
+          A lanczos-upscaled cut (1168×672) so it stays crisp on 3× screens. */}
+      {!desktop && (
+        <div className="relative pt-10 pb-2">
+          <div className="relative overflow-hidden bg-[#EFEAE2]" style={{ aspectRatio: '1168 / 672' }}>
+            <LazyVideo src="/video/hero-film-m.mp4" poster="/video/poster-hero-film-m.jpg" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(14,14,14,0.42), rgba(14,14,14,0) 52%)' }} />
+            <p className="absolute left-6 right-6 bottom-4 font-serif italic font-normal text-[1.45rem] leading-tight text-[#F7F3EC]">{t.line}</p>
+          </div>
+          <div className="px-6"><Caption n="Fig. 00">{t.film}</Caption></div>
+        </div>
+      )}
     </section>
   );
 }
