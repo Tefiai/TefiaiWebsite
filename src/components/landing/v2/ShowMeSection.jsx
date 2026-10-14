@@ -19,13 +19,12 @@ export default function ShowMeSection() {
   const go = (d) => setActive((a) => (a + d + looks.length) % looks.length);
 
   return (
-    <section id="try-on" className="bg-[#F4EFE8] px-4 sm:px-8 py-12 sm:py-16">
-      <div className="max-w-[1320px] mx-auto rounded-[2rem] sm:rounded-[2.6rem] bg-[#17140F] overflow-hidden relative">
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 50% 50% at 15% 10%, rgba(168,135,74,0.16), transparent 70%)' }} />
+    <section id="try-on" className="bg-[#F7F3EC] px-4 sm:px-8 py-12 sm:py-16">
+      <div className="max-w-[1320px] mx-auto rounded-[6px]  bg-[#121211] overflow-hidden relative">
         <div className="relative grid lg:grid-cols-2 gap-10 items-center px-7 sm:px-14 py-14 sm:py-16">
           {/* text */}
           <div>
-            <span className="inline-flex items-center gap-2.5 text-[11px] tracking-[0.3em] uppercase text-[#B89A6B]"><span className="w-6 h-px bg-[#B89A6B]" />{t.eyebrow}</span>
+            <span className="inline-flex items-center gap-2.5 text-[11px] tracking-[0.3em] uppercase text-[#B5AC9F]"><span className="w-6 h-px bg-[#B5AC9F]" />{t.eyebrow}</span>
             <h2 className="font-serif text-[2.2rem] sm:text-[3rem] leading-[1.08] text-white mt-5">{t.title}</h2>
             <p className="text-white/55 text-[15px] leading-[1.7] mt-5 max-w-[420px]">{t.sub}</p>
             <div className="mt-8 flex items-center gap-4">
@@ -39,7 +38,7 @@ export default function ShowMeSection() {
 
           {/* carousel */}
           <div>
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/5] max-w-[420px] mx-auto">
+            <div className="relative rounded-[6px] overflow-hidden aspect-[4/5] max-w-[420px] mx-auto">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={active}
@@ -50,15 +49,15 @@ export default function ShowMeSection() {
                   transition={{ duration: 0.6 }}
                 />
               </AnimatePresence>
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(12,9,6,0.7), transparent 50%)' }} />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(12,12,11,0.7), transparent 50%)' }} />
               <div className="absolute bottom-5 left-5">
-                <span className="text-[10px] tracking-[0.16em] uppercase text-[#B89A6B]">Look {String(active + 1).padStart(2, '0')}</span>
+                <span className="text-[10px] tracking-[0.16em] uppercase text-[#B5AC9F]">Look {String(active + 1).padStart(2, '0')}</span>
                 <p className="font-serif text-xl text-white">{looks[active].name}</p>
               </div>
             </div>
             <div className="flex justify-center gap-2.5 mt-5">
               {looks.map((l, i) => (
-                <button key={i} onClick={() => setActive(i)} className={`rounded-xl overflow-hidden w-14 h-16 border-2 transition-all ${i === active ? 'border-[#A8874A]' : 'border-transparent opacity-50 hover:opacity-90'}`}>
+                <button key={i} onClick={() => setActive(i)} className={`rounded-[3px] overflow-hidden w-14 h-16 border-2 transition-all ${i === active ? 'border-[#6E6457]' : 'border-transparent opacity-50 hover:opacity-90'}`}>
                   <img src={l.img} alt="" className="w-full h-full object-cover" />
                 </button>
               ))}

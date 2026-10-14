@@ -84,18 +84,18 @@ export default function StyleAvatar() {
       />
 
       {/* Builder */}
-      <section className="bg-[#EDE6DB] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.builderEyebrow} title={t.builderTitle} sub={t.builderSub} />
 
           {/* the avatar, in motion */}
           <Reveal>
-            <div className="mt-12 mx-auto max-w-[820px] relative rounded-[26px] overflow-hidden bg-[#17140F] ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
+            <div className="mt-12 mx-auto max-w-[820px] relative rounded-[6px] overflow-hidden bg-[#121211] ring-1 ring-[#0E0E0E]/10 border border-white/50 shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)]" style={{ aspectRatio: '864 / 496' }}>
               <video src="/video/style-avatar-page.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.28), transparent 55%)' }} />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.28), transparent 55%)' }} />
               <span className="absolute bottom-4 left-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.4)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
-                <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#3a322a] font-medium">{t.twin}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A89784]" />
+                <span className="text-[10.5px] tracking-[0.16em] uppercase text-[#2E2D2A] font-medium">{t.twin}</span>
               </span>
             </div>
           </Reveal>
@@ -107,7 +107,7 @@ export default function StyleAvatar() {
                 key={k}
                 onClick={() => setTabIdx(i)}
                 className={`rounded-full px-5 py-2.5 text-[12px] tracking-[0.08em] uppercase transition-colors duration-200 ${
-                  i === tabIdx ? 'bg-[#211C18] text-white' : 'bg-white text-[#5A5249] border border-[#2A2420]/10 hover:border-[#2A2420]/30'
+                  i === tabIdx ? 'bg-[#0E0E0E] text-white' : 'bg-white text-[#5E5A54] border border-[#1A1918]/10 hover:border-[#1A1918]/30'
                 }`}
               >
                 {k}
@@ -118,13 +118,13 @@ export default function StyleAvatar() {
           <div className="grid lg:grid-cols-2 gap-5 mt-10 items-start max-w-[1000px] mx-auto">
             {/* left: inputs */}
             <Reveal>
-              <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7">
-                <p className="text-[11px] tracking-[0.16em] uppercase text-[#A8874A] mb-5">{activeKey}</p>
+              <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7">
+                <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E6457] mb-5">{activeKey}</p>
                 <div className="space-y-4">
                   {TABS[activeKey].map(([k, v]) => (
-                    <div key={k} className="flex items-center justify-between gap-4 pb-4 border-b border-[#2A2420]/8 last:border-0 last:pb-0">
-                      <span className="text-[13px] text-[#8C7B6B]">{k}</span>
-                      <span className="text-[14px] text-[#211C18] font-medium text-right">{v}</span>
+                    <div key={k} className="flex items-center justify-between gap-4 pb-4 border-b border-[#1A1918]/8 last:border-0 last:pb-0">
+                      <span className="text-[13px] text-[#807A71]">{k}</span>
+                      <span className="text-[14px] text-[#0E0E0E] font-medium text-right">{v}</span>
                     </div>
                   ))}
                 </div>
@@ -133,13 +133,12 @@ export default function StyleAvatar() {
 
             {/* center: Style DNA */}
             <Reveal delay={0.08}>
-              <div className="rounded-3xl bg-[#17140F] text-white p-8 relative overflow-hidden">
-                <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(168,135,74,0.18), transparent 70%)' }} />
+              <div className="rounded-[6px] bg-[#121211] text-white p-8 relative overflow-hidden">
                 <div className="relative">
-                  <p className="text-[11px] tracking-[0.22em] uppercase text-[#B89A6B]">{t.dnaTitle}</p>
+                  <p className="text-[11px] tracking-[0.22em] uppercase text-[#B5AC9F]">{t.dnaTitle}</p>
                   <div className="mt-5 grid grid-cols-3 gap-3 text-center">
                     {[[t.primary, t.dna.primary], [t.secondary, t.dna.secondary], [t.accent, t.dna.accent]].map(([l, v]) => (
-                      <div key={l} className="rounded-2xl bg-white/[0.05] border border-white/8 py-4 px-2">
+                      <div key={l} className="rounded-[4px] bg-white/[0.05] border border-white/8 py-4 px-2">
                         <p className="text-[9px] tracking-[0.14em] uppercase text-white/40">{l}</p>
                         <p className="font-serif text-[15px] mt-1.5 leading-tight">{v}</p>
                       </div>
@@ -148,10 +147,10 @@ export default function StyleAvatar() {
 
                   <div className="mt-6 flex items-center justify-between">
                     <span className="text-[12px] text-white/55">{t.confidence}</span>
-                    <span className="font-serif text-3xl text-[#E7D3CB]">{STYLE_DNA.confidence}%</span>
+                    <span className="font-serif text-3xl text-[#E6E0D7]">{STYLE_DNA.confidence}%</span>
                   </div>
                   <div className="mt-2 h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div className="h-full rounded-full bg-[#A8874A]" style={{ width: `${STYLE_DNA.confidence}%` }} />
+                    <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${STYLE_DNA.confidence}%` }} />
                   </div>
 
                   <p className="text-[11px] tracking-[0.14em] uppercase text-white/40 mt-7 mb-2">{t.silhouettesL}</p>
@@ -173,12 +172,12 @@ export default function StyleAvatar() {
       </section>
 
       {/* Avatar types */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto text-center">
           <SectionHeading eyebrow={t.typesEyebrow} title={t.typesTitle} sub={t.typesSub} />
           <div className="flex flex-wrap justify-center gap-3 mt-12">
             {t.types.map((name) => (
-              <span key={name} className="rounded-full bg-white border border-[#2A2420]/10 px-6 py-3.5 text-[14px] text-[#211C18] hover:border-[#A8874A] hover:text-[#A8874A] transition-colors cursor-default">
+              <span key={name} className="rounded-full bg-white border border-[#1A1918]/10 px-6 py-3.5 text-[14px] text-[#0E0E0E] hover:border-[#6E6457] hover:text-[#6E6457] transition-colors cursor-default">
                 {name}
               </span>
             ))}

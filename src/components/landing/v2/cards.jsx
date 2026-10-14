@@ -14,12 +14,12 @@ export function FeatureCard({ img, visual, icon: Icon, title, desc, to, index = 
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease, delay: index * 0.08 }}
       onClick={() => to && navigate(to)}
-      className={`group bg-white rounded-3xl overflow-hidden border border-[#2A2420]/6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] ${to ? 'cursor-pointer' : ''}`}
+      className={`group bg-white rounded-[6px] overflow-hidden border border-[#1A1918]/6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] ${to ? 'cursor-pointer' : ''}`}
     >
       {visual && (
-        <div className="aspect-[4/5] overflow-hidden relative border-b border-[#2A2420]/6">
+        <div className="aspect-[4/5] overflow-hidden relative border-b border-[#1A1918]/6">
           {visual}
-          <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#211C18] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
+          <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#0E0E0E] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 z-10">
             <ArrowUpRight size={16} />
           </span>
         </div>
@@ -27,17 +27,17 @@ export function FeatureCard({ img, visual, icon: Icon, title, desc, to, index = 
       {img && !visual && (
         <div className="aspect-[4/5] overflow-hidden relative">
           <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-          <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#211C18] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+          <span className="absolute top-4 right-4 flex items-center justify-center w-9 h-9 rounded-full bg-white/85 text-[#0E0E0E] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
             <ArrowUpRight size={16} />
           </span>
         </div>
       )}
       <div className="p-6">
         {Icon && !img && (
-          <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#211C18] text-[#E7D3CB] mb-4"><Icon size={18} /></span>
+          <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#0E0E0E] text-[#E6E0D7] mb-4"><Icon size={18} /></span>
         )}
-        <h3 className="font-serif text-[1.35rem] text-[#211C18]">{title}</h3>
-        <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2.5">{desc}</p>
+        <h3 className="font-serif text-[1.35rem] text-[#0E0E0E]">{title}</h3>
+        <p className="text-[13.5px] text-[#5E5A54] leading-[1.65] mt-2.5">{desc}</p>
       </div>
     </motion.div>
   );
@@ -47,15 +47,15 @@ export function FeatureCard({ img, visual, icon: Icon, title, desc, to, index = 
 export function ColorPalette({ title, colors, muted = false, swatch = 44 }) {
   return (
     <div>
-      {title && <p className="text-[11px] tracking-[0.16em] uppercase text-[#8C7B6B] mb-3">{title}</p>}
+      {title && <p className="text-[11px] tracking-[0.16em] uppercase text-[#807A71] mb-3">{title}</p>}
       <div className="flex flex-wrap gap-2.5">
         {colors.map((c, i) => (
           <div key={`${c}-${i}`} className="flex flex-col items-center gap-1.5">
             <span
-              className={`rounded-xl border border-black/5 ${muted ? 'opacity-50' : ''}`}
+              className={`rounded-[3px] border border-black/5 ${muted ? 'opacity-50' : ''}`}
               style={{ width: swatch, height: swatch, background: c }}
             />
-            <span className="text-[9px] text-[#8C7B6B] uppercase tracking-wide">{c.replace('#', '')}</span>
+            <span className="text-[9px] text-[#807A71] uppercase tracking-wide">{c.replace('#', '')}</span>
           </div>
         ))}
       </div>
@@ -72,20 +72,20 @@ export function StyleAvatarCard({ avatar, index = 0, ctaLabel = 'Build My Style 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease, delay: index * 0.07 }}
-      className="group bg-white rounded-3xl overflow-hidden border border-[#2A2420]/6 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300 flex flex-col"
+      className="group bg-white rounded-[6px] overflow-hidden border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300 flex flex-col"
     >
       <div className="aspect-[4/5] overflow-hidden">
         <img src={avatar.img} alt={avatar.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
       </div>
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-serif text-[1.3rem] text-[#211C18]">{avatar.name}</h3>
-        <p className="text-[13px] text-[#5A5249] leading-[1.6] mt-2 flex-1">{avatar.description}</p>
+        <h3 className="font-serif text-[1.3rem] text-[#0E0E0E]">{avatar.name}</h3>
+        <p className="text-[13px] text-[#5E5A54] leading-[1.6] mt-2 flex-1">{avatar.description}</p>
         <div className="flex gap-1.5 mt-4">
           {avatar.palette.map((c, i) => <span key={i} className="w-5 h-5 rounded-full border border-black/5" style={{ background: c }} />)}
         </div>
         <button
           onClick={() => navigate(to)}
-          className="mt-5 w-full rounded-full border border-[#211C18]/20 text-[11px] tracking-[0.12em] uppercase text-[#211C18] py-3 hover:bg-[#211C18] hover:text-white transition-colors duration-200"
+          className="mt-5 w-full rounded-full border border-[#0E0E0E]/20 text-[11px] tracking-[0.12em] uppercase text-[#0E0E0E] py-3 hover:bg-[#0E0E0E] hover:text-white transition-colors duration-200"
         >
           {ctaLabel}
         </button>
@@ -102,24 +102,24 @@ export function TrendCard({ trend, index = 0, detailed = false }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease, delay: index * 0.07 }}
-      className="group bg-white rounded-3xl overflow-hidden border border-[#2A2420]/6 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300 flex flex-col"
+      className="group bg-white rounded-[6px] overflow-hidden border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300 flex flex-col"
     >
       <div className="aspect-[4/5] overflow-hidden relative">
         <img src={trend.img} alt={trend.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-        <span className="absolute top-4 left-4 bg-[#F4EFE8]/92 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#211C18]">
+        <span className="absolute top-4 left-4 bg-[#F7F3EC]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0E0E0E]">
           {trend.match}% match
         </span>
       </div>
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-serif text-[1.3rem] text-[#211C18]">{trend.name}</h3>
-        <p className="text-[13px] text-[#5A5249] leading-[1.6] mt-2">{trend.description}</p>
+        <h3 className="font-serif text-[1.3rem] text-[#0E0E0E]">{trend.name}</h3>
+        <p className="text-[13px] text-[#5E5A54] leading-[1.6] mt-2">{trend.description}</p>
         {detailed && trend.how && (
-          <p className="text-[12.5px] text-[#8C7B6B] leading-[1.6] mt-3"><b className="text-[#A8874A]">How to wear it:</b> {trend.how}</p>
+          <p className="text-[12.5px] text-[#807A71] leading-[1.6] mt-3"><b className="text-[#6E6457]">How to wear it:</b> {trend.how}</p>
         )}
-        <div className="mt-4 h-1.5 rounded-full bg-[#EDE6DB] overflow-hidden">
-          <div className="h-full rounded-full bg-[#A8874A]" style={{ width: `${trend.match}%` }} />
+        <div className="mt-4 h-1.5 rounded-full bg-[#EFEAE2] overflow-hidden">
+          <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${trend.match}%` }} />
         </div>
-        <button className="mt-5 text-[11px] tracking-[0.14em] uppercase text-[#A8874A] hover:text-[#211C18] transition-colors self-start inline-flex items-center gap-1.5">
+        <button className="mt-5 text-[11px] tracking-[0.14em] uppercase text-[#6E6457] hover:text-[#0E0E0E] transition-colors self-start inline-flex items-center gap-1.5">
           Explore <ArrowUpRight size={14} />
         </button>
       </div>
@@ -128,9 +128,9 @@ export function TrendCard({ trend, index = 0, detailed = false }) {
 }
 
 // ── DashboardMetricCard ──────────────────────────────────────
-export function DashboardMetricCard({ label, value, status, accent = '#A8874A' }) {
+export function DashboardMetricCard({ label, value, status, accent = '#6E6457' }) {
   return (
-    <div className="rounded-2xl bg-white/[0.04] border border-white/8 p-5">
+    <div className="rounded-[4px] bg-white/[0.04] border border-white/8 p-5">
       <p className="text-[11px] tracking-[0.14em] uppercase text-white/45">{label}</p>
       <p className="font-serif text-[2.1rem] text-white mt-2 leading-none">{value}</p>
       {status && (
@@ -151,19 +151,19 @@ export function PricingCard({ plan, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease, delay: index * 0.1 }}
-      className={`relative rounded-3xl p-8 flex flex-col ${dark ? 'bg-[#17140F] text-white shadow-[0_40px_80px_-30px_rgba(33,28,24,0.6)] lg:-translate-y-4' : 'bg-white text-[#211C18] border border-[#2A2420]/8'}`}
+      className={`relative rounded-[6px] p-8 flex flex-col ${dark ? 'bg-[#121211] text-white shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] lg:-translate-y-4' : 'bg-white text-[#0E0E0E] border border-[#1A1918]/8'}`}
     >
-      {dark && <span className="absolute top-6 right-6 text-[9px] tracking-[0.18em] uppercase bg-[#A8874A] text-[#17140F] px-3 py-1 rounded-full font-semibold">{plan.popular || 'Most Popular'}</span>}
+      {dark && <span className="absolute top-6 right-6 text-[9px] tracking-[0.18em] uppercase bg-[#F7F3EC] text-[#0E0E0E] px-3 py-1 rounded-full font-semibold">{plan.popular || 'Most Popular'}</span>}
       <h3 className="font-serif text-[1.6rem]">{plan.name}</h3>
       <div className="mt-4 flex items-end gap-1">
         <span className="font-serif text-[3rem] leading-none">{plan.price}</span>
-        <span className={`text-[13px] mb-2 ${dark ? 'text-white/50' : 'text-[#8C7B6B]'}`}>{plan.cadence}</span>
+        <span className={`text-[13px] mb-2 ${dark ? 'text-white/50' : 'text-[#807A71]'}`}>{plan.cadence}</span>
       </div>
       <ul className="mt-7 space-y-3 flex-1">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-[13.5px]">
-            <Check size={16} className={`mt-0.5 shrink-0 ${dark ? 'text-[#B89A6B]' : 'text-[#A8874A]'}`} />
-            <span className={dark ? 'text-white/75' : 'text-[#5A5249]'}>{f}</span>
+            <Check size={16} className={`mt-0.5 shrink-0 ${dark ? 'text-[#B5AC9F]' : 'text-[#6E6457]'}`} />
+            <span className={dark ? 'text-white/75' : 'text-[#5E5A54]'}>{f}</span>
           </li>
         ))}
       </ul>
@@ -177,10 +177,10 @@ export function PricingCard({ plan, index = 0 }) {
 // ── StatCard (light, for wardrobe) ───────────────────────────
 export function StatCard({ label, value, sub }) {
   return (
-    <div className="rounded-2xl bg-white border border-[#2A2420]/6 p-6 text-center">
-      <p className="font-serif text-[2.4rem] text-[#211C18] leading-none">{value}</p>
-      <p className="text-[11px] tracking-[0.14em] uppercase text-[#8C7B6B] mt-3">{label}</p>
-      {sub && <p className="text-[11px] text-[#A8874A] mt-1">{sub}</p>}
+    <div className="rounded-[4px] bg-white border border-[#1A1918]/6 p-6 text-center">
+      <p className="font-serif text-[2.4rem] text-[#0E0E0E] leading-none">{value}</p>
+      <p className="text-[11px] tracking-[0.14em] uppercase text-[#807A71] mt-3">{label}</p>
+      {sub && <p className="text-[11px] text-[#6E6457] mt-1">{sub}</p>}
     </div>
   );
 }

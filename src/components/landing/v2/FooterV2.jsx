@@ -2,9 +2,11 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import { WAITLIST_LINK } from '@/components/ScrollToTop';
+import TefiLogo from '@/components/brand/TefiLogo';
 
 const copy = {
   en: {
+    line: 'Style, connected beautifully.',
     tag: 'Your AI personal image consultant — colours, style, closet, and every occasion you dress for, all backed by data.',
     join: 'Join the Waitlist', rights: 'All rights reserved.',
     cols: [
@@ -14,6 +16,7 @@ const copy = {
     ],
   },
   es: {
+    line: 'Estilo, conectado con belleza.',
     tag: 'Tu consultor de imagen personal con IA — colores, estilo, clóset y cada ocasión en que te vistes, todo respaldado por datos.',
     join: 'Unirme a la Lista', rights: 'Todos los derechos reservados.',
     cols: [
@@ -23,6 +26,7 @@ const copy = {
     ],
   },
   pt: {
+    line: 'Estilo, conectado com beleza.',
     tag: 'Seu consultor de imagem pessoal com IA — cores, estilo, closet e cada ocasião em que você se veste, tudo com base em dados.',
     join: 'Entrar na Lista', rights: 'Todos os direitos reservados.',
     cols: [
@@ -44,18 +48,18 @@ export default function FooterV2() {
     else navigate(WAITLIST_LINK.pathname, { state: WAITLIST_LINK.state });
   };
   return (
-    <footer className="bg-[#14110D] text-white">
-      <div className="max-w-[1340px] mx-auto px-6 sm:px-10 py-16">
-        <div className="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
+    <footer className="bg-[#0E0E0E] text-[#F7F3EC] border-t border-[#F7F3EC]/[0.08]">
+      <div className="max-w-[1340px] mx-auto px-6 sm:px-10 pt-20 pb-10">
+        <div className="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12">
           <div>
-            <div className="flex flex-col leading-none">
-              <span className="font-serif text-[1.8rem] tracking-[0.42em] uppercase">Tefi</span>
-              <span className="text-[9.5px] tracking-[0.36em] text-white uppercase mt-1.5">Personal Image Intelligence</span>
-            </div>
-            <p className="text-white/45 text-[13.5px] leading-[1.7] mt-5 max-w-[280px]">{t.tag}</p>
+            <Link to="/" aria-label="Tefi — home" className="inline-block text-[#F7F3EC]">
+              <TefiLogo title="" className="block w-[104px] h-auto" />
+            </Link>
+            <p className="font-serif italic font-normal text-[1.35rem] text-[#F7F3EC]/85 mt-6">{t.line}</p>
+            <p className="text-[#F7F3EC]/45 text-[13px] leading-[1.75] mt-4 max-w-[300px]">{t.tag}</p>
             <button
               onClick={goWaitlist}
-              className="mt-6 inline-flex rounded-full bg-[#A8874A] text-[#14110D] text-[11px] tracking-[0.14em] uppercase font-semibold px-6 py-3 hover:bg-[#c0a063] transition-colors"
+              className="mt-7 inline-flex rounded-[2px] bg-[#F7F3EC] text-[#0E0E0E] text-[10.5px] tracking-[0.22em] uppercase font-medium px-7 py-3.5 hover:bg-white transition-colors duration-300"
             >
               {t.join}
             </button>
@@ -63,15 +67,15 @@ export default function FooterV2() {
 
           {t.cols.map((col) => (
             <div key={col.title}>
-              <p className="text-[10px] tracking-[0.22em] uppercase text-[#B89A6B] mb-4">{col.title}</p>
-              <ul className="space-y-2.5">
+              <p className="text-[10px] tracking-[0.26em] uppercase text-[#B5AC9F] mb-5">{col.title}</p>
+              <ul className="space-y-3">
                 {col.static
-                  ? col.static.map((l) => <li key={l}><span className="text-[13.5px] text-white/45">{l}</span></li>)
+                  ? col.static.map((l) => <li key={l}><span className="text-[13.5px] text-[#F7F3EC]/45">{l}</span></li>)
                   : col.links.map(([label, href]) => (
                     <li key={label}>
                       {href === '/#waitlist'
-                        ? <button onClick={goWaitlist} className="text-[13.5px] text-white/55 hover:text-white transition-colors">{label}</button>
-                        : <Link to={href} className="text-[13.5px] text-white/55 hover:text-white transition-colors">{label}</Link>}
+                        ? <button onClick={goWaitlist} className="text-[13.5px] text-[#F7F3EC]/60 hover:text-[#F7F3EC] transition-colors">{label}</button>
+                        : <Link to={href} className="text-[13.5px] text-[#F7F3EC]/60 hover:text-[#F7F3EC] transition-colors">{label}</Link>}
                     </li>
                   ))}
               </ul>
@@ -79,11 +83,11 @@ export default function FooterV2() {
           ))}
         </div>
 
-        <div className="mt-14 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <p className="text-[12px] text-white/35">© 2026 Tefi. {t.rights}</p>
+        <div className="mt-16 pt-7 border-t border-[#F7F3EC]/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <p className="text-[11px] tracking-[0.08em] text-[#F7F3EC]/35">© 2026 Tefi International, S.A. {t.rights}</p>
           <button
             onClick={goWaitlist}
-            className="text-[12px] tracking-[0.12em] uppercase text-[#B89A6B] hover:text-white transition-colors">
+            className="text-[10.5px] tracking-[0.22em] uppercase text-[#B5AC9F] hover:text-[#F7F3EC] transition-colors">
             {t.join} →
           </button>
         </div>

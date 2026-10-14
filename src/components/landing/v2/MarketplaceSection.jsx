@@ -29,18 +29,18 @@ export default function MarketplaceSection() {
   const products = MARKET_PRODUCTS.slice(0, 4);
 
   return (
-    <section id="marketplace" className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="marketplace" className="bg-[#EFEAE2] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow}</span>
-          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#211C18] mt-4">{t.title}</h2>
-          <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#6E6457]">{t.eyebrow}</span>
+          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#0E0E0E] mt-4">{t.title}</h2>
+          <p className="text-[#5E5A54] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
           {/* real brand-partner row — opens each brand's actual store */}
-          <p className="mt-8 text-[10px] tracking-[0.24em] uppercase text-[#A8874A]">{t.partners}</p>
+          <p className="mt-8 text-[10px] tracking-[0.24em] uppercase text-[#6E6457]">{t.partners}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
             {BRAND_PARTNERS.map((b) => (
               <a key={b.name} href={b.url} target="_blank" rel="noopener noreferrer"
-                 className="font-serif italic text-[16px] text-[#8C7B6B] tracking-wide hover:text-[#211C18] transition-colors duration-200">
+                 className="font-serif italic text-[16px] text-[#807A71] tracking-wide hover:text-[#0E0E0E] transition-colors duration-200">
                 {b.name}
               </a>
             ))}
@@ -50,17 +50,17 @@ export default function MarketplaceSection() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
           {products.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.07}>
-              <div onClick={() => navigate('/marketplace')} className="group cursor-pointer rounded-3xl overflow-hidden bg-white border border-[#2A2420]/6 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300">
+              <div onClick={() => navigate('/marketplace')} className="group cursor-pointer rounded-[6px] overflow-hidden bg-white border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300">
                 <div className="aspect-[4/5] overflow-hidden relative">
                   <img src={p.img} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <span className="absolute top-3 right-3 bg-[#211C18]/85 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#E7D3CB]">{p.match}%</span>
+                  <span className="absolute top-3 right-3 bg-[#0E0E0E]/85 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#E6E0D7]">{p.match}%</span>
                 </div>
                 <div className="p-5">
-                  <p className="text-[10px] tracking-[0.16em] uppercase text-[#8C7B6B]">{p.brand}</p>
-                  <h3 className="font-serif text-[1.1rem] text-[#211C18] mt-1 leading-tight">{p.name}</h3>
+                  <p className="text-[10px] tracking-[0.16em] uppercase text-[#807A71]">{p.brand}</p>
+                  <h3 className="font-serif text-[1.1rem] text-[#0E0E0E] mt-1 leading-tight">{p.name}</h3>
                   <div className="mt-3 flex items-center justify-between">
-                    <span className="font-serif text-[1.15rem] text-[#211C18]">{p.price}</span>
-                    <ShoppingBag size={15} className="text-[#A8874A]" />
+                    <span className="font-serif text-[1.15rem] text-[#0E0E0E]">{p.price}</span>
+                    <ShoppingBag size={15} className="text-[#6E6457]" />
                   </div>
                 </div>
               </div>

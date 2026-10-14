@@ -35,22 +35,22 @@ export default function Pricing() {
   return (
     <MarketingLayout>
       {/* Hero */}
-      <section className="bg-[#F4EFE8] pt-36 pb-12 px-6 sm:px-10 text-center">
+      <section className="bg-[#F7F3EC] pt-36 pb-12 px-6 sm:px-10 text-center">
         <Reveal>
           <div className="mb-5 flex justify-center"><Eyebrow>{t.eyebrow}</Eyebrow></div>
-          <h1 className="font-serif text-[2.6rem] sm:text-[3.6rem] leading-[1.05] text-[#211C18] max-w-3xl mx-auto">
-            {t.title1} <span className="italic text-[#A8874A]">{t.title2}</span> {t.title3}
+          <h1 className="font-serif text-[2.6rem] sm:text-[3.6rem] leading-[1.05] text-[#0E0E0E] max-w-3xl mx-auto">
+            {t.title1} <span className="italic text-[#6E6457]">{t.title2}</span> {t.title3}
           </h1>
-          <p className="text-[#5A5249] text-[16px] leading-[1.7] mt-6 max-w-xl mx-auto">{t.sub}</p>
+          <p className="text-[#5E5A54] text-[16px] leading-[1.7] mt-6 max-w-xl mx-auto">{t.sub}</p>
         </Reveal>
       </section>
 
       {/* Plans */}
-      <section className="bg-[#F4EFE8] pb-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] pb-24 px-6 sm:px-10">
         <div className="max-w-[1180px] mx-auto grid lg:grid-cols-3 gap-6 items-center">
           {plans.map((plan, i) => <PricingCard key={plan.name} plan={plan} index={i} />)}
         </div>
-        <p className="text-center text-[13px] text-[#8C7B6B] mt-10">{t.fine}</p>
+        <p className="text-center text-[13px] text-[#807A71] mt-10">{t.fine}</p>
       </section>
 
       <CTASection title={t.ctaTitle} sub={t.ctaSub} ctaLabel={t.cta} image="/ui/look-4.jpg" />

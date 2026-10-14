@@ -24,19 +24,19 @@ const copy = {
 
 function Tile({ id, index }) {
   return (
-    <figure className="group/tile relative flex-shrink-0 w-[180px] sm:w-[210px] aspect-[3/4] rounded-2xl overflow-hidden bg-[#E9E2D6]">
+    <figure className="group/tile relative flex-shrink-0 w-[180px] sm:w-[210px] aspect-[3/4] rounded-[4px] overflow-hidden bg-[#E9E4DC]">
       <img
         src={`/models/${id}.jpg`}
         alt=""
         loading="lazy"
         className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/tile:scale-[1.06]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#17140F]/55 via-transparent to-transparent opacity-0 group-hover/tile:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#121211]/55 via-transparent to-transparent opacity-0 group-hover/tile:opacity-100 transition-opacity duration-500" />
       <figcaption className="absolute bottom-3 left-3.5 right-3 opacity-0 translate-y-1.5 group-hover/tile:opacity-100 group-hover/tile:translate-y-0 transition-all duration-500">
-        <p className="text-[9px] tracking-[0.3em] uppercase text-[#E7D3CB]">Look {String(index + 1).padStart(2, '0')}</p>
+        <p className="text-[9px] tracking-[0.3em] uppercase text-[#E6E0D7]">Look {String(index + 1).padStart(2, '0')}</p>
         <p className="text-[11px] text-white/90 font-medium mt-0.5">{SEASONS[index % SEASONS.length]}</p>
       </figcaption>
-      <div className="absolute inset-0 rounded-2xl ring-0 ring-[#A8874A]/0 group-hover/tile:ring-2 group-hover/tile:ring-[#A8874A]/70 transition-all duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-[4px] ring-0 ring-[#6E6457]/0 group-hover/tile:ring-2 group-hover/tile:ring-[#6E6457]/70 transition-all duration-500 pointer-events-none" />
     </figure>
   );
 }
@@ -57,7 +57,7 @@ export default function RunwayMarquee() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section className="relative bg-[#F4EFE8] py-16 sm:py-20 overflow-hidden">
+    <section className="relative bg-[#F7F3EC] py-16 sm:py-20 overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 mb-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -68,21 +68,21 @@ export default function RunwayMarquee() {
         >
           <div>
             <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-6 h-px bg-[#A8874A]" />
-              <span className="text-[11px] tracking-[0.28em] uppercase text-[#A8874A] font-medium">{t.eyebrow}</span>
+              <span className="w-6 h-px bg-[#6E6457]" />
+              <span className="text-[11px] tracking-[0.28em] uppercase text-[#6E6457] font-medium">{t.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-[2rem] sm:text-[2.6rem] leading-[1.06] text-[#211C18]">
+            <h2 className="font-serif text-[2rem] sm:text-[2.6rem] leading-[1.06] text-[#0E0E0E]">
               {t.t1} <span className="italic text-gold-sweep">{t.t2}</span>
             </h2>
           </div>
-          <p className="max-w-[360px] text-[13.5px] leading-[1.75] text-[#5A5249]">{t.sub}</p>
+          <p className="max-w-[360px] text-[13.5px] leading-[1.75] text-[#5E5A54]">{t.sub}</p>
         </motion.div>
       </div>
 
       {/* edge fades so the strips dissolve into the canvas */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #F4EFE8, transparent)' }} />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #F4EFE8, transparent)' }} />
+        <div className="absolute inset-y-0 left-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #F7F3EC, transparent)' }} />
+        <div className="absolute inset-y-0 right-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #F7F3EC, transparent)' }} />
         <div className="space-y-4 sm:space-y-5">
           <Row ids={ROW_A} dir="l" />
           <Row ids={ROW_B} dir="r" />

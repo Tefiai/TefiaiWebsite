@@ -5,7 +5,7 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			serif: ['Fraunces', 'Georgia', 'serif'],
+  			serif: ['Cormorant Garamond', 'Cormorant', 'Georgia', 'serif'],
   			sans: ['DM Sans', 'system-ui', 'sans-serif'],
   		},
   		borderRadius: {

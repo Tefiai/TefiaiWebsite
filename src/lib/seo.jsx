@@ -8,7 +8,7 @@ import { useLang } from '@/lib/LanguageContext';
  * title and every share card is identical. Rendered once inside the Router.
  */
 export const SITE = 'https://tefiai.com';
-const OG_IMAGE = `${SITE}/og-image.jpg`;
+const OG_IMAGE = `${SITE}/og-image.jpg?v=3`;
 const BRAND = 'Tefi';
 
 const META = {

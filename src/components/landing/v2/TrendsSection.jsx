@@ -29,11 +29,10 @@ export default function TrendsSection() {
   const shown = f === 'All' ? TRENDS : TRENDS.filter((x) => x.group === f);
 
   return (
-    <section id="trends" className="relative bg-[#17140F] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 55% 45% at 80% 12%, rgba(168,135,74,0.16), transparent 70%)' }} />
+    <section id="trends" className="relative bg-[#121211] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
       <div className="relative max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-[#B89A6B]">{t.eyebrow}</span>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#B5AC9F]">{t.eyebrow}</span>
           <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-white mt-4">{t.title}</h2>
           <p className="text-white/55 text-[15px] leading-[1.7] mt-5">{t.sub}</p>
         </div>
@@ -42,7 +41,7 @@ export default function TrendsSection() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-2.5">
           {FILTERS.map((x) => (
             <button key={x} onClick={() => setF(x)}
-              className={`text-[12px] px-4 py-2 rounded-full border transition-all duration-200 ${f === x ? 'bg-[#E8D4A8] text-[#17140F] border-[#E8D4A8] font-semibold' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
+              className={`text-[12px] px-4 py-2 rounded-full border transition-all duration-200 ${f === x ? 'bg-[#DDD6CB] text-[#121211] border-[#DDD6CB] font-semibold' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
               {x}
             </button>
           ))}
@@ -51,16 +50,16 @@ export default function TrendsSection() {
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
           {shown.map((tr, i) => (
             <Reveal key={tr.name} delay={i * 0.05}>
-              <div onClick={() => navigate('/trends')} className="group cursor-pointer rounded-3xl overflow-hidden bg-white/[0.04] border border-white/10 hover:border-[#A8874A]/40 hover:-translate-y-1.5 transition-all duration-300">
+              <div onClick={() => navigate('/trends')} className="group cursor-pointer rounded-[6px] overflow-hidden bg-white/[0.04] border border-white/10 hover:border-[#6E6457]/40 hover:-translate-y-1.5 transition-all duration-300">
                 <div className="aspect-[4/5] overflow-hidden relative">
                   <img src={tr.img} alt={tr.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.85), transparent 55%)' }} />
-                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#A8874A]/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#17140F]">
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.85), transparent 55%)' }} />
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#F7F3EC]/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#0E0E0E]">
                     <TrendingUp size={11} /> {tr.rising}
                   </span>
                   <div className="absolute bottom-0 inset-x-0 p-4 flex items-end justify-between">
                     <div>
-                      <p className="text-[10px] tracking-[0.16em] uppercase text-[#E8D4A8]">{tr.cat}</p>
+                      <p className="text-[10px] tracking-[0.16em] uppercase text-[#DDD6CB]">{tr.cat}</p>
                       <h3 className="font-serif text-[1.3rem] text-white leading-tight mt-0.5">{tr.name}</h3>
                     </div>
                     <span className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm text-white opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">

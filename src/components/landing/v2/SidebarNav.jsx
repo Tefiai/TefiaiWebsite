@@ -1,4 +1,5 @@
 import React from 'react';
+import TefiLogo from '@/components/brand/TefiLogo';
 import { useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Palette, Sparkles, Shirt, TrendingUp, Shirt as Closet,
@@ -20,10 +21,9 @@ const ITEMS = [
 export default function SidebarNav() {
   const navigate = useNavigate();
   return (
-    <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#100D0A] border-r border-white/8 px-5 py-7 flex flex-col">
-      <button onClick={() => navigate('/')} className="flex flex-col items-start leading-none mb-9 px-2">
-        <span className="font-serif text-[1.45rem] tracking-[0.42em] uppercase text-white">Tefi</span>
-        <span className="text-[7.5px] tracking-[0.36em] text-[#B89A6B] uppercase mt-1">Personal Image Intelligence</span>
+    <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#0F0F0E] border-r border-white/8 px-5 py-7 flex flex-col">
+      <button onClick={() => navigate('/')} aria-label="Tefi — home" className="mb-9 px-2 text-[#F7F3EC]">
+        <TefiLogo title="" className="block w-[48px] h-auto" />
       </button>
 
       <nav className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
@@ -33,11 +33,11 @@ export default function SidebarNav() {
             <button
               key={it.label}
               onClick={() => navigate(it.to)}
-              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] whitespace-nowrap transition-colors duration-200 ${
-                it.active ? 'bg-[#A8874A]/15 text-white' : 'text-white/55 hover:text-white hover:bg-white/5'
+              className={`flex items-center gap-3 rounded-[3px] px-3.5 py-2.5 text-[13px] whitespace-nowrap transition-colors duration-200 ${
+                it.active ? 'bg-[#6E6457]/15 text-white' : 'text-white/55 hover:text-white hover:bg-white/5'
               }`}
             >
-              <Icon size={16} className={it.active ? 'text-[#B89A6B]' : ''} />
+              <Icon size={16} className={it.active ? 'text-[#B5AC9F]' : ''} />
               {it.label}
             </button>
           );
@@ -45,10 +45,10 @@ export default function SidebarNav() {
       </nav>
 
       <div className="hidden lg:block mt-auto pt-6">
-        <div className="rounded-2xl bg-gradient-to-br from-[#A8874A]/25 to-transparent border border-white/8 p-4">
+        <div className="rounded-[4px] bg-gradient-to-br from-[#6E6457]/25 to-transparent border border-white/8 p-4">
           <p className="text-white text-[13px] font-medium">Concierge styling</p>
           <p className="text-white/50 text-[11px] mt-1 leading-relaxed">Unlock a human stylist review every month.</p>
-          <button onClick={() => navigate('/pricing')} className="mt-3 text-[10px] tracking-[0.14em] uppercase text-[#B89A6B] hover:text-white">Upgrade →</button>
+          <button onClick={() => navigate('/pricing')} className="mt-3 text-[10px] tracking-[0.14em] uppercase text-[#B5AC9F] hover:text-white">Upgrade →</button>
         </div>
       </div>
     </aside>

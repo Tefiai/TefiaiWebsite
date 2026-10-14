@@ -10,13 +10,13 @@ export default function CTASection({
   id = 'cta',
 }) {
   return (
-    <section id={id} className="bg-[#F4EFE8] px-4 sm:px-8 py-12 sm:py-16">
-      <div className="max-w-[1320px] mx-auto rounded-[2rem] sm:rounded-[2.6rem] overflow-hidden bg-[#E7D3CB] relative">
+    <section id={id} className="bg-[#F7F3EC] px-4 sm:px-8 py-12 sm:py-16">
+      <div className="max-w-[1320px] mx-auto rounded-[6px]  overflow-hidden bg-[#E6E0D7] relative">
         <div className="grid md:grid-cols-2 items-center">
           <div className="px-8 sm:px-14 py-14 sm:py-20">
             <Reveal>
-              <h2 className="font-serif text-[2rem] sm:text-[2.9rem] leading-[1.08] text-[#2A201B]">{title}</h2>
-              <p className="mt-5 text-[15px] leading-[1.7] text-[#6B544A] max-w-[420px]">{sub}</p>
+              <h2 className="font-serif text-[2rem] sm:text-[2.9rem] leading-[1.08] text-[#161514]">{title}</h2>
+              <p className="mt-5 text-[15px] leading-[1.7] text-[#5E5A54] max-w-[420px]">{sub}</p>
               <div className="mt-8">
                 <Btn to={to}>{ctaLabel}</Btn>
               </div>
@@ -24,7 +24,7 @@ export default function CTASection({
           </div>
           <div className="relative h-full min-h-[320px] md:min-h-[440px]">
             <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 md:bg-gradient-to-r md:from-[#E7D3CB] md:via-transparent" />
+            <div className="absolute inset-0 md:bg-gradient-to-r md:from-[#E6E0D7] md:via-transparent" />
           </div>
         </div>
       </div>

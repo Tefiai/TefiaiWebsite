@@ -151,26 +151,26 @@ export default function AIImageConsultant() {
       />
 
       {/* The consultant, in motion — flagship video */}
-      <section className="bg-[#17140F] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
+      <section className="bg-[#121211] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
         <div className="max-w-[1100px] mx-auto text-center">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-[#B89A6B]">{t.consEyebrow}</span>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#B5AC9F]">{t.consEyebrow}</span>
           <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-white mt-4">{t.consTitle}</h2>
           <p className="text-white/55 text-[15px] leading-[1.7] mt-5 max-w-2xl mx-auto">{t.consSub}</p>
         </div>
         <Reveal>
-          <div className="mt-12 mx-auto max-w-[900px] relative rounded-[26px] overflow-hidden bg-[#0c0a08] ring-1 ring-white/15 border border-white/15 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.8)]" style={{ aspectRatio: '16 / 9' }}>
-            <video src="/video/ai-image-consultant.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(12,10,8,0.35), transparent 55%)' }} />
+          <div className="mt-12 mx-auto max-w-[900px] relative rounded-[6px] overflow-hidden bg-[#0B0B0A] ring-1 ring-white/15 border border-white/15 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)]" style={{ aspectRatio: '16 / 9' }}>
+            <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(12,12,11,0.35), transparent 55%)' }} />
             <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E8D4A8] animate-pulse-dot" />
-              <span className="text-[9px] tracking-[0.16em] uppercase text-[#E8D4A8]">{t.liveChip}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#DDD6CB]" />
+              <span className="text-[9px] tracking-[0.16em] uppercase text-[#DDD6CB]">{t.liveChip}</span>
             </span>
           </div>
         </Reveal>
         <div className="mt-10 mx-auto max-w-[820px] grid sm:grid-cols-2 gap-x-10 gap-y-3">
           {t.promise.map((p) => (
             <div key={p} className="flex items-center gap-3">
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#E8D4A8] text-[#17140F] flex-shrink-0"><Check size={12} /></span>
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#DDD6CB] text-[#121211] flex-shrink-0"><Check size={12} /></span>
               <span className="text-[13.5px] text-white/80">{p}</span>
             </div>
           ))}
@@ -178,7 +178,7 @@ export default function AIImageConsultant() {
       </section>
 
       {/* For every occasion — the breadth */}
-      <section className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
+      <section className="bg-[#EFEAE2] py-20 sm:py-28 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.occEyebrow} title={t.occTitle} sub={t.occSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
@@ -186,21 +186,21 @@ export default function AIImageConsultant() {
               const Icon = OCC_ICONS[i];
               return (
                 <Reveal key={o.t} delay={i * 0.05}>
-                  <div className="h-full rounded-3xl bg-white border border-[#2A2420]/6 p-7 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300">
-                    <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#A8874A]/12 text-[#8C6D35]"><Icon size={20} /></span>
-                    <h3 className="font-serif text-[1.3rem] text-[#211C18] mt-5">{o.t}</h3>
-                    <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{o.d}</p>
+                  <div className="h-full rounded-[6px] bg-white border border-[#1A1918]/6 p-7 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300">
+                    <span className="flex items-center justify-center w-12 h-12 rounded-[4px] bg-[#6E6457]/12 text-[#5E554A]"><Icon size={20} /></span>
+                    <h3 className="font-serif text-[1.3rem] text-[#0E0E0E] mt-5">{o.t}</h3>
+                    <p className="text-[13.5px] text-[#5E5A54] leading-[1.65] mt-2">{o.d}</p>
                   </div>
                 </Reveal>
               );
             })}
           </div>
-          <p className="text-center text-[13px] text-[#8C7B6B] mt-10 italic">{t.occFoot}</p>
+          <p className="text-center text-[13px] text-[#807A71] mt-10 italic">{t.occFoot}</p>
         </div>
       </section>
 
       {/* What it orchestrates */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-28 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-28 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.pilEyebrow} title={t.pilTitle} sub={t.pilSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
@@ -209,21 +209,21 @@ export default function AIImageConsultant() {
               const link = PILLAR_LINKS[i];
               return (
                 <Reveal key={p.t} delay={i * 0.06}>
-                  <div {...(link ? { onClick: () => navigate(link) } : {})} className={`group h-full rounded-3xl bg-white border border-[#2A2420]/6 p-7 transition-all duration-300 ${link ? 'cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)]' : ''}`}>
+                  <div {...(link ? { onClick: () => navigate(link) } : {})} className={`group h-full rounded-[6px] bg-white border border-[#1A1918]/6 p-7 transition-all duration-300 ${link ? 'cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)]' : ''}`}>
                     <div className="flex items-center justify-between">
-                      <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[#211C18] text-[#E8D4A8]"><Icon size={20} /></span>
-                      {link && <ArrowUpRight size={18} className="text-[#A8874A] opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-300" />}
+                      <span className="flex items-center justify-center w-12 h-12 rounded-[4px] bg-[#0E0E0E] text-[#DDD6CB]"><Icon size={20} /></span>
+                      {link && <ArrowUpRight size={18} className="text-[#6E6457] opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-300" />}
                     </div>
-                    <h3 className="font-serif text-[1.4rem] text-[#211C18] mt-5">{p.t}</h3>
-                    <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{p.d}</p>
+                    <h3 className="font-serif text-[1.4rem] text-[#0E0E0E] mt-5">{p.t}</h3>
+                    <p className="text-[13.5px] text-[#5E5A54] leading-[1.65] mt-2">{p.d}</p>
                   </div>
                 </Reveal>
               );
             })}
             <Reveal delay={0.3}>
-              <div className="h-full rounded-3xl bg-[#211C18] text-white p-7 flex flex-col justify-between">
+              <div className="h-full rounded-[6px] bg-[#0E0E0E] text-white p-7 flex flex-col justify-between">
                 <div>
-                  <p className="text-[11px] tracking-[0.24em] uppercase text-[#E8D4A8]">{t.umbLabel}</p>
+                  <p className="text-[11px] tracking-[0.24em] uppercase text-[#DDD6CB]">{t.umbLabel}</p>
                   <h3 className="font-serif text-[1.5rem] mt-3 leading-tight">{t.umbText}</h3>
                 </div>
                 <Btn to="/onboarding" variant="gold" className="mt-6 self-start">{t.umbCta}</Btn>
@@ -234,16 +234,16 @@ export default function AIImageConsultant() {
       </section>
 
       {/* How it works */}
-      <section className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
+      <section className="bg-[#EFEAE2] py-20 sm:py-28 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.stepEyebrow} title={t.stepTitle} sub={t.stepSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {t.steps.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.07}>
-                <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7 h-full">
-                  <span className="font-serif text-[2.4rem] text-[#A8874A]/30 leading-none">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="font-serif text-[1.3rem] text-[#211C18] mt-3">{s.t}</h3>
-                  <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{s.d}</p>
+                <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7 h-full">
+                  <span className="font-serif text-[2.4rem] text-[#6E6457]/30 leading-none">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="font-serif text-[1.3rem] text-[#0E0E0E] mt-3">{s.t}</h3>
+                  <p className="text-[13.5px] text-[#5E5A54] leading-[1.65] mt-2">{s.d}</p>
                 </div>
               </Reveal>
             ))}

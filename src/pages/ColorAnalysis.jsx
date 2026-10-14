@@ -78,23 +78,23 @@ export default function ColorAnalysis() {
         eyebrow={t.heroEyebrow} title={t.heroTitle} highlight={t.heroHighlight} sub={t.heroSub}
         primary={{ label: t.discover, to: '/onboarding' }}
         secondary={{ label: t.seePricing, to: '/pricing' }}
-        video="/video/color-analysis.mp4"
+        video="/video/color-analysis-v3.mp4"
         analysis
         score={CA.matchScore}
         labels={t.labels.map(([k, v], i) => ({ k, v, pos: POS[i] }))}
       />
 
       {/* Skin tone & undertone intelligence */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.toneEyebrow} title={t.toneTitle} sub={t.toneSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
             {t.labels.map(([k, v], i) => (
               <Reveal key={k} delay={i * 0.07}>
-                <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7">
+                <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7">
                   <span className="block w-12 h-12 rounded-full mb-5 border border-black/5" style={{ background: TONE_SWATCH[i] }} />
-                  <p className="text-[11px] tracking-[0.16em] uppercase text-[#8C7B6B]">{k}</p>
-                  <p className="font-serif text-[1.6rem] text-[#211C18] mt-1">{v}</p>
+                  <p className="text-[11px] tracking-[0.16em] uppercase text-[#807A71]">{k}</p>
+                  <p className="font-serif text-[1.6rem] text-[#0E0E0E] mt-1">{v}</p>
                 </div>
               </Reveal>
             ))}
@@ -103,14 +103,14 @@ export default function ColorAnalysis() {
       </section>
 
       {/* Your best colors */}
-      <section className="bg-[#EDE6DB] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <SectionHeading eyebrow={t.palEyebrow} title={t.palTitle} sub={t.palSub} />
-          <div className="mt-12 space-y-8 bg-white rounded-3xl border border-[#2A2420]/6 p-8 sm:p-12">
+          <div className="mt-12 space-y-8 bg-white rounded-[6px] border border-[#1A1918]/6 p-8 sm:p-12">
             {t.palTitles.map((title, i) => (
               <ColorPalette key={title} title={title} colors={PAL_COLORS[i]} swatch={52} />
             ))}
-            <div className="pt-2 border-t border-[#2A2420]/8">
+            <div className="pt-2 border-t border-[#1A1918]/8">
               <ColorPalette title={t.avoidTitle} colors={CA.avoidColors} muted swatch={52} />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function ColorAnalysis() {
       </section>
 
       {/* Jewelry & makeup intelligence */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.intelEyebrow} title={t.intelTitle} sub={t.intelSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
@@ -126,11 +126,11 @@ export default function ColorAnalysis() {
               const Icon = INTEL_ICONS[i];
               return (
                 <Reveal key={label} delay={i * 0.07}>
-                  <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7 h-full">
-                    <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#211C18] text-[#E7D3CB] mb-5"><Icon size={18} /></span>
-                    <p className="text-[11px] tracking-[0.16em] uppercase text-[#8C7B6B] mb-3">{label}</p>
+                  <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7 h-full">
+                    <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#0E0E0E] text-[#E6E0D7] mb-5"><Icon size={18} /></span>
+                    <p className="text-[11px] tracking-[0.16em] uppercase text-[#807A71] mb-3">{label}</p>
                     <ul className="space-y-1.5">
-                      {items.map((it) => <li key={it} className="text-[14px] text-[#211C18]">{it}</li>)}
+                      {items.map((it) => <li key={it} className="text-[14px] text-[#0E0E0E]">{it}</li>)}
                     </ul>
                   </div>
                 </Reveal>

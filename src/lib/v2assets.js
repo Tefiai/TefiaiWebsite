@@ -68,14 +68,14 @@ export const IMG = {
 
 // Design tokens shared across the v2 landing
 export const C = {
-  cream: '#F4EFE8',
-  creamDeep: '#EDE6DB',
-  ink: '#211C18',
-  charcoal: '#17140F',
-  charcoalSoft: '#211D17',
-  gold: '#A8874A',
-  tan: '#B89A6B',
-  taupe: '#8C7B6B',
-  blush: '#E7D3CB',
-  blushDeep: '#DDC3B8',
+  cream: '#F7F3EC',
+  creamDeep: '#EFEAE2',
+  ink: '#0E0E0E',
+  charcoal: '#121211',
+  charcoalSoft: '#1A1918',
+  gold: '#6E6457',
+  tan: '#B5AC9F',
+  taupe: '#A89784',
+  blush: '#E6E0D7',
+  blushDeep: '#D8D1C7',
 };

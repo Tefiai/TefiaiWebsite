@@ -46,12 +46,12 @@ export default function AdvantageSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="advantage" className="bg-[#F4EFE8] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="advantage" className="bg-[#F7F3EC] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow}</span>
-          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#211C18] mt-4">{t.title}</h2>
-          <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#6E6457]">{t.eyebrow}</span>
+          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#0E0E0E] mt-4">{t.title}</h2>
+          <p className="text-[#5E5A54] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">

@@ -39,13 +39,10 @@ export default function WaitlistCounter() {
   if (target == null || target < SHOW_FROM) return null;
 
   return (
-    <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#C9A76A]/40 bg-white/[0.06] backdrop-blur-sm px-5 py-3">
-      <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-[#D9B978] opacity-70 animate-ping" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E8D4A8]" />
-      </span>
-      <span className="font-serif text-[1.6rem] text-white leading-none tabular-nums">{n.toLocaleString()}</span>
-      <span className="text-[11px] tracking-[0.18em] uppercase text-white/70">{LABEL[lang] || LABEL.en}</span>
+    <div className="mt-8 inline-flex items-center gap-3 border-l border-[#0E0E0E]/20 pl-4 py-1">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#5B6B52]" />
+      <span className="font-serif text-[1.7rem] text-[#0E0E0E] leading-none tabular-nums">{n.toLocaleString()}</span>
+      <span className="text-[10px] tracking-[0.24em] uppercase text-[#5E5A54]">{LABEL[lang] || LABEL.en}</span>
     </div>
   );
 }

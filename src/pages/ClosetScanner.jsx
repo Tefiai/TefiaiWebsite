@@ -97,18 +97,18 @@ export default function ClosetScanner() {
       />
 
       {/* How the scan works */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.wfEyebrow} title={t.wfTitle} sub={t.wfSub} />
 
           {/* The scan, live — official product video */}
           <Reveal>
-            <div className="mt-12 mx-auto max-w-[840px] relative rounded-[26px] overflow-hidden bg-[#17140F] ring-1 ring-[#211C18]/10 border border-white/50 shadow-[0_50px_100px_-32px_rgba(33,28,24,0.5)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/closet-scan.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(23,20,15,0.2), transparent 55%)' }} />
-              <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#211C18]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A8874A] animate-pulse-dot" />
-                <span className="text-[9px] tracking-[0.16em] uppercase text-[#E7D3CB]">{t.scanningLive}</span>
+            <div className="mt-12 mx-auto max-w-[840px] relative rounded-[6px] overflow-hidden bg-[#121211] ring-1 ring-[#0E0E0E]/10 border border-white/50 shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)]" style={{ aspectRatio: '864 / 496' }}>
+              <video src="/video/closet-scan-v3.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.2), transparent 55%)' }} />
+              <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#0E0E0E]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#A89784]" />
+                <span className="text-[9px] tracking-[0.16em] uppercase text-[#E6E0D7]">{t.scanningLive}</span>
               </span>
             </div>
           </Reveal>
@@ -116,10 +116,10 @@ export default function ClosetScanner() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {t.steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.07}>
-                <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7 h-full">
-                  <span className="font-serif text-[2.4rem] text-[#A8874A]/30 leading-none">{s.n}</span>
-                  <h3 className="font-serif text-[1.3rem] text-[#211C18] mt-3">{s.t}</h3>
-                  <p className="text-[13.5px] text-[#5A5249] leading-[1.65] mt-2">{s.d}</p>
+                <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7 h-full">
+                  <span className="font-serif text-[2.4rem] text-[#6E6457]/30 leading-none">{s.n}</span>
+                  <h3 className="font-serif text-[1.3rem] text-[#0E0E0E] mt-3">{s.t}</h3>
+                  <p className="text-[13.5px] text-[#5E5A54] leading-[1.65] mt-2">{s.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -128,16 +128,16 @@ export default function ClosetScanner() {
       </section>
 
       {/* AI understands every piece */}
-      <section className="bg-[#17140F] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#121211] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading light eyebrow={t.recEyebrow} title={t.recTitle} sub={t.recSub} />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {t.items.map((it, i) => (
               <Reveal key={it.name} delay={i * 0.07}>
-                <div className="rounded-3xl bg-white/[0.04] border border-white/8 overflow-hidden">
+                <div className="rounded-[6px] bg-white/[0.04] border border-white/8 overflow-hidden">
                   <div className="aspect-[4/5] overflow-hidden relative">
                     <img src={ITEM_IMGS[i]} alt={it.name} loading="lazy" className="w-full h-full object-cover" />
-                    <span className="absolute top-3 left-3 flex items-center gap-1.5 bg-[#17140F]/75 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase text-[#B89A6B]"><ScanLine size={12} /> {t.scanned}</span>
+                    <span className="absolute top-3 left-3 flex items-center gap-1.5 bg-[#121211]/75 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.1em] uppercase text-[#B5AC9F]"><ScanLine size={12} /> {t.scanned}</span>
                   </div>
                   <div className="p-5">
                     <p className="font-serif text-[16px] text-white">{it.name}</p>
@@ -153,18 +153,18 @@ export default function ClosetScanner() {
       </section>
 
       {/* From closet to outfits */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.payEyebrow} title={t.payTitle} sub={t.paySub} />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {t.outfits.map((o, i) => (
               <Reveal key={o.name} delay={i * 0.07}>
-                <div className="group rounded-3xl overflow-hidden bg-white border border-[#2A2420]/6 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300">
+                <div className="group rounded-[6px] overflow-hidden bg-white border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300">
                   <div className="aspect-[4/5] overflow-hidden relative">
                     <img src={OUTFIT_IMGS[i]} alt={o.name} loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-                    <span className="absolute bottom-3 left-3 bg-[#F4EFE8]/92 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.08em] uppercase text-[#211C18]">{t.pieces(o.p)}</span>
+                    <span className="absolute bottom-3 left-3 bg-[#F7F3EC]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.08em] uppercase text-[#0E0E0E]">{t.pieces(o.p)}</span>
                   </div>
-                  <p className="font-serif text-[16px] text-[#211C18] px-5 py-4">{o.name}</p>
+                  <p className="font-serif text-[16px] text-[#0E0E0E] px-5 py-4">{o.name}</p>
                 </div>
               </Reveal>
             ))}

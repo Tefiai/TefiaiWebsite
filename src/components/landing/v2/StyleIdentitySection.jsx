@@ -13,16 +13,16 @@ export default function StyleIdentitySection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="identity" className="bg-[#EDE6DB] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="identity" className="bg-[#EFEAE2] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-[11px] tracking-[0.3em] uppercase text-[#A8874A]">{t.eyebrow}</span>
-          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#211C18] mt-4">{t.title}</h2>
-          <p className="text-[#5A5249] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
+          <span className="text-[11px] tracking-[0.3em] uppercase text-[#6E6457]">{t.eyebrow}</span>
+          <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#0E0E0E] mt-4">{t.title}</h2>
+          <p className="text-[#5E5A54] text-[15px] leading-[1.7] mt-5">{t.sub}</p>
         </div>
 
         {/* How your identity is built — official 4-step builder UI */}
-        <div className="mt-12 rounded-[26px] overflow-hidden border border-[#2A2420]/8 shadow-[0_40px_80px_-36px_rgba(33,28,24,0.35)] bg-white">
+        <div className="mt-12 rounded-[6px] overflow-hidden border border-[#1A1918]/8 shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] bg-white">
           <img src="/ui/style-builder.jpg" alt="Style Avatar builder — Body & Fit, Lifestyle, Preferences, Style DNA" className="w-full h-auto" loading="lazy" />
         </div>
 

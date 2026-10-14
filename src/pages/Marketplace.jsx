@@ -21,7 +21,7 @@ export default function Marketplace() {
       />
 
       {/* Brand row */}
-      <section className="bg-[#17140F] py-10 px-6 sm:px-10">
+      <section className="bg-[#121211] py-10 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
           {MARKET_BRANDS.map((b) => (
             <span key={b} className="font-serif text-[15px] tracking-[0.2em] text-white/45">{b}</span>
@@ -30,24 +30,24 @@ export default function Marketplace() {
       </section>
 
       {/* Curated for you */}
-      <section className="bg-[#F4EFE8] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="Curated For You" title="Matched to Your Profile" sub="Every piece is scored against your color season, body shape, style avatar, and existing closet." />
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
             {MARKET_PRODUCTS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.06}>
-                <div className="group rounded-3xl overflow-hidden bg-white border border-[#2A2420]/6 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(33,28,24,0.35)] transition-all duration-300 flex flex-col">
+                <div className="group rounded-[6px] overflow-hidden bg-white border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300 flex flex-col">
                   <div className="aspect-[4/5] overflow-hidden relative">
                     <img src={p.img} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                    <span className="absolute top-3 right-3 bg-[#211C18]/85 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#E7D3CB]">{p.match}% match</span>
+                    <span className="absolute top-3 right-3 bg-[#0E0E0E]/85 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#E6E0D7]">{p.match}% match</span>
                   </div>
                   <div className="p-5 flex flex-col flex-1">
-                    <p className="text-[10px] tracking-[0.16em] uppercase text-[#8C7B6B]">{p.brand}</p>
-                    <h3 className="font-serif text-[1.2rem] text-[#211C18] mt-1">{p.name}</h3>
-                    <p className="text-[12px] text-[#A8874A] mt-1.5">{p.why}</p>
-                    <div className="mt-4 pt-4 border-t border-[#2A2420]/8 flex items-center justify-between">
-                      <span className="font-serif text-[1.3rem] text-[#211C18]">{p.price}</span>
-                      <button className="inline-flex items-center gap-1.5 rounded-full bg-[#211C18] text-white text-[10px] tracking-[0.12em] uppercase px-4 py-2.5 hover:bg-[#3a322a] transition-colors"><ShoppingBag size={13} /> Shop</button>
+                    <p className="text-[10px] tracking-[0.16em] uppercase text-[#807A71]">{p.brand}</p>
+                    <h3 className="font-serif text-[1.2rem] text-[#0E0E0E] mt-1">{p.name}</h3>
+                    <p className="text-[12px] text-[#6E6457] mt-1.5">{p.why}</p>
+                    <div className="mt-4 pt-4 border-t border-[#1A1918]/8 flex items-center justify-between">
+                      <span className="font-serif text-[1.3rem] text-[#0E0E0E]">{p.price}</span>
+                      <button className="inline-flex items-center gap-1.5 rounded-full bg-[#0E0E0E] text-white text-[10px] tracking-[0.12em] uppercase px-4 py-2.5 hover:bg-[#2E2D2A] transition-colors"><ShoppingBag size={13} /> Shop</button>
                     </div>
                   </div>
                 </div>
@@ -58,16 +58,16 @@ export default function Marketplace() {
       </section>
 
       {/* Shop by gap */}
-      <section className="bg-[#EDE6DB] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <SectionHeading eyebrow="Smart Shopping" title="Shop the Gaps, Not the Hype" sub="Tefi only recommends pieces that unlock new outfits from clothes you already own." />
           <div className="grid sm:grid-cols-3 gap-5 mt-14">
             {MARKET_GAPS.map((g, i) => (
               <Reveal key={g.label} delay={i * 0.08}>
-                <div className="rounded-3xl bg-white border border-[#2A2420]/6 p-7 h-full">
-                  <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#A8874A]/15 text-[#A8874A] mb-5"><Check size={18} /></span>
-                  <h3 className="font-serif text-[1.3rem] text-[#211C18]">{g.label}</h3>
-                  <p className="text-[13.5px] text-[#A8874A] mt-2">Unlocks {g.unlocks}</p>
+                <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-7 h-full">
+                  <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#6E6457]/15 text-[#6E6457] mb-5"><Check size={18} /></span>
+                  <h3 className="font-serif text-[1.3rem] text-[#0E0E0E]">{g.label}</h3>
+                  <p className="text-[13.5px] text-[#6E6457] mt-2">Unlocks {g.unlocks}</p>
                 </div>
               </Reveal>
             ))}
