@@ -158,8 +158,8 @@ export default function AIImageConsultant() {
           <p className="text-white/55 text-[15px] leading-[1.7] mt-5 max-w-2xl mx-auto">{t.consSub}</p>
         </div>
         <Reveal>
-          <div className="mt-12 mx-auto max-w-[900px] relative rounded-[6px] overflow-hidden bg-[#0B0B0A] ring-1 ring-white/15 border border-white/15 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)]" style={{ aspectRatio: '16 / 9' }}>
-            <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="mt-12 mx-auto max-w-[864px] relative rounded-[6px] overflow-hidden bg-[#0B0B0A] ring-1 ring-white/15 border border-white/15 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)]" style={{ aspectRatio: '16 / 9' }}>
+            <video src="/video/consultant-v4.mp4" poster="/video/poster-consultant-v4.jpg" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(12,12,11,0.35), transparent 55%)' }} />
             <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#DDD6CB]" />

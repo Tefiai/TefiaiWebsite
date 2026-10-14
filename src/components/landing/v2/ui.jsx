@@ -1,8 +1,35 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 export const ease = [0.16, 1, 0.3, 1];
+
+// Quiet secondary action — an underlined line of tracked capitals, not a button.
+export function TextLink({ children, to, onClick, light = false, className = '' }) {
+  const navigate = useNavigate();
+  const handle = () => {
+    if (onClick) return onClick();
+    if (to) navigate(to);
+  };
+  return (
+    <button onClick={handle} className={`group inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase ${light ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'} ${className}`}>
+      <span className={`pb-1.5 border-b transition-colors duration-300 ${light ? 'border-[#F7F3EC]/40 group-hover:border-[#F7F3EC]' : 'border-[#0E0E0E]/35 group-hover:border-[#0E0E0E]'}`}>{children}</span>
+      <ArrowRight size={13} strokeWidth={1.25} className="-mt-1.5 transition-transform duration-300 group-hover:translate-x-1" />
+    </button>
+  );
+}
+
+// Editorial caption under a film or photograph: number · hairline · line.
+export function Caption({ n, children, light = false, className = '' }) {
+  return (
+    <p className={`mt-4 flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase ${light ? 'text-[#F7F3EC]/50' : 'text-[#807A71]'} ${className}`}>
+      {n && <span className={`shrink-0 whitespace-nowrap ${light ? 'text-[#F7F3EC]/80' : 'text-[#0E0E0E]'}`}>{n}</span>}
+      <span className={`shrink-0 w-6 h-px ${light ? 'bg-[#F7F3EC]/30' : 'bg-[#0E0E0E]/25'}`} />
+      <span>{children}</span>
+    </p>
+  );
+}
 
 export function Eyebrow({ children, light = false, className = '' }) {
   return (
@@ -49,13 +76,13 @@ export function Btn({ children, to, onClick, variant = 'dark', className = '' })
 }
 
 // Animated reveal wrapper
-export function Reveal({ children, delay = 0, y = 28, className = '' }) {
+export function Reveal({ children, delay = 0, y = 18, className = '' }) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease, delay }}
+      transition={{ duration: 1.1, ease, delay }}
       className={className}
     >
       {children}

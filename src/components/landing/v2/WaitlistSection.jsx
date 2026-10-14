@@ -7,7 +7,7 @@ const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 const copy = {
   en: {
-    eyebrow: 'Join the Waitlist', title: 'Be First to Meet Your AI Image Consultant.',
+    eyebrow: 'Join the Waitlist', title: 'Be the first to meet your AI image consultant.',
     sub: 'Tefi launches soon. Reserve early access — and tell us what you need most.',
     name: 'Full name', email: 'Email address',
     heardLabel: 'How did you hear about us?', heardOpts: ['Instagram', 'TikTok', 'Friend / Referral', 'Google Search', 'Newsletter / Email', 'Other'],
@@ -18,7 +18,7 @@ const copy = {
     doneTitle: "You're on the list.", doneSub: "We'll email you the moment early access opens.",
   },
   es: {
-    eyebrow: 'Únete a la Lista', title: 'Sé la Primera en Conocer Tu Consultor de Imagen IA.',
+    eyebrow: 'Únete a la Lista', title: 'Sé la primera en conocer a tu consultor de imagen IA.',
     sub: 'Tefi se lanza pronto. Reserva acceso anticipado — y cuéntanos qué necesitas más.',
     name: 'Nombre completo', email: 'Correo electrónico',
     heardLabel: '¿Cómo te enteraste de nosotros?', heardOpts: ['Instagram', 'TikTok', 'Amigo / Referido', 'Búsqueda en Google', 'Newsletter / Email', 'Otro'],
@@ -29,7 +29,7 @@ const copy = {
     doneTitle: 'Ya estás en la lista.', doneSub: 'Te avisaremos por correo en cuanto abra el acceso anticipado.',
   },
   pt: {
-    eyebrow: 'Entre na Lista', title: 'Seja a Primeira a Conhecer Seu Consultor de Imagem IA.',
+    eyebrow: 'Entre na Lista', title: 'Seja a primeira a conhecer seu consultor de imagem IA.',
     sub: 'A Tefi lança em breve. Reserve acesso antecipado — e conte o que você mais precisa.',
     name: 'Nome completo', email: 'Endereço de e-mail',
     heardLabel: 'Como você nos conheceu?', heardOpts: ['Instagram', 'TikTok', 'Amigo / Indicação', 'Busca no Google', 'Newsletter / E-mail', 'Outro'],
@@ -76,7 +76,7 @@ export default function WaitlistSection() {
     <section id="waitlist" className="relative bg-[#0E0E0E] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
       <div className="relative max-w-[620px] mx-auto text-center">
         <span className="text-[10.5px] tracking-[0.32em] uppercase text-[#B5AC9F]">{t.eyebrow}</span>
-        <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#F7F3EC] mt-5">{t.title}</h2>
+        <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#F7F3EC] mt-5 text-balance">{t.title}</h2>
         <p className="text-[#F7F3EC]/60 text-[15px] leading-[1.7] mt-5">{t.sub}</p>
 
         {!joined ? (

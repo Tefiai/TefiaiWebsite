@@ -208,6 +208,14 @@ html {
   will-change: transform;
 }
 
+/* Drift — a barely-there settle for still hero photography */
+@keyframes drift {
+  0% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.animate-drift { animation: drift 9s cubic-bezier(0.16,1,0.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .animate-drift { animation: none; } }
+
 /* Runway marquee — infinite editorial film strip */
 @keyframes marqueeL {
   from { transform: translateX(0); }

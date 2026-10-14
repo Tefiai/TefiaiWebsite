@@ -104,7 +104,7 @@ export default function ClosetScanner() {
           {/* The scan, live — official product video */}
           <Reveal>
             <div className="mt-12 mx-auto max-w-[840px] relative rounded-[6px] overflow-hidden bg-[#121211] ring-1 ring-[#0E0E0E]/10 border border-white/50 shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/closet-scan-v3.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
+              <video src="/video/closet-scan-v4.mp4" poster="/ui/closet-scan.jpg" autoPlay muted loop playsInline preload="none" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.2), transparent 55%)' }} />
               <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#0E0E0E]/80 backdrop-blur-sm rounded-full px-3 py-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A89784]" />

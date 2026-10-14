@@ -7,11 +7,12 @@ import React, { useEffect, useRef, useState } from 'react';
  *
  * variant: 'up' (default) | 'left' | 'right' | 'scale'
  */
+// Quiet luxury: everything settles gently upward — no slides from the side, no zooms.
 const OFFSETS = {
-  up: 'translateY(38px)',
-  left: 'translateX(-44px)',
-  right: 'translateX(44px)',
-  scale: 'scale(0.94)',
+  up: 'translateY(22px)',
+  left: 'translateY(22px)',
+  right: 'translateY(22px)',
+  scale: 'translateY(16px)',
 };
 
 export default function Reveal({ children, variant = 'up', delay = 0, className = '', as: Tag = 'div', threshold = 0.86 }) {
@@ -49,7 +50,7 @@ export default function Reveal({ children, variant = 'up', delay = 0, className 
       style={{
         opacity: shown ? 1 : 0,
         transform: shown ? 'none' : OFFSETS[variant],
-        transition: `opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 1s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
+        transition: `opacity 1.2s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 1.3s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
         willChange: 'opacity, transform',
       }}
     >

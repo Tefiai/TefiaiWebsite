@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ease, Btn } from './ui';
 
@@ -143,31 +143,33 @@ export function DashboardMetricCard({ label, value, status, accent = '#6E6457' }
 }
 
 // ── PricingCard ──────────────────────────────────────────────
+// Editorial plan column — hairline-ruled, no boxes, no checkmarks. The wrapper draws the
+// outer rules; columns after the first add their own left rule. The featured plan is black.
 export function PricingCard({ plan, index = 0 }) {
   const dark = plan.highlight;
+  const rule = dark ? 'border-[#F7F3EC]/10' : 'border-[#0E0E0E]/10';
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease, delay: index * 0.1 }}
-      className={`relative rounded-[6px] p-8 flex flex-col ${dark ? 'bg-[#121211] text-white shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] lg:-translate-y-4' : 'bg-white text-[#0E0E0E] border border-[#1A1918]/8'}`}
+      transition={{ duration: 1.1, ease, delay: index * 0.1 }}
+      className={`relative h-full flex flex-col px-7 sm:px-9 pt-9 pb-10 ${index > 0 ? 'border-t md:border-t-0 md:border-l border-[#0E0E0E]/12' : ''} ${dark ? 'bg-[#0E0E0E] text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}
     >
-      {dark && <span className="absolute top-6 right-6 text-[9px] tracking-[0.18em] uppercase bg-[#F7F3EC] text-[#0E0E0E] px-3 py-1 rounded-full font-semibold">{plan.popular || 'Most Popular'}</span>}
-      <h3 className="font-serif text-[1.6rem]">{plan.name}</h3>
-      <div className="mt-4 flex items-end gap-1">
-        <span className="font-serif text-[3rem] leading-none">{plan.price}</span>
-        <span className={`text-[13px] mb-2 ${dark ? 'text-white/50' : 'text-[#807A71]'}`}>{plan.cadence}</span>
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="text-[11px] tracking-[0.26em] uppercase">{plan.name}</h3>
+        {dark && <span className="text-[9.5px] tracking-[0.24em] uppercase text-[#B5AC9F]">{plan.popular || 'Most Popular'}</span>}
       </div>
-      <ul className="mt-7 space-y-3 flex-1">
+      <div className="mt-8 flex items-end gap-2">
+        <span className="font-serif text-[3.6rem] leading-[0.9]">{plan.price}</span>
+        <span className={`text-[12px] mb-1.5 ${dark ? 'text-[#F7F3EC]/50' : 'text-[#807A71]'}`}>{plan.cadence}</span>
+      </div>
+      <ul className={`mt-9 flex-1 border-b ${rule}`}>
         {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-3 text-[13.5px]">
-            <Check size={16} className={`mt-0.5 shrink-0 ${dark ? 'text-[#B5AC9F]' : 'text-[#6E6457]'}`} />
-            <span className={dark ? 'text-white/75' : 'text-[#5E5A54]'}>{f}</span>
-          </li>
+          <li key={f} className={`border-t ${rule} py-3 text-[13.5px] leading-[1.5] ${dark ? 'text-[#F7F3EC]/75' : 'text-[#5E5A54]'}`}>{f}</li>
         ))}
       </ul>
-      <div className="mt-8">
+      <div className="mt-9">
         <Btn variant={dark ? 'gold' : 'outline'} to="/onboarding" className="w-full">{plan.cta}</Btn>
       </div>
     </motion.div>

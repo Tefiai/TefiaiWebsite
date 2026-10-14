@@ -47,7 +47,7 @@ export default function Pricing() {
 
       {/* Plans */}
       <section className="bg-[#F7F3EC] pb-24 px-6 sm:px-10">
-        <div className="max-w-[1180px] mx-auto grid lg:grid-cols-3 gap-6 items-center">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-3 items-stretch border-y border-[#0E0E0E]/12">
           {plans.map((plan, i) => <PricingCard key={plan.name} plan={plan} index={i} />)}
         </div>
         <p className="text-center text-[13px] text-[#807A71] mt-10">{t.fine}</p>

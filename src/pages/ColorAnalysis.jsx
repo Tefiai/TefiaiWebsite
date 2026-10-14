@@ -78,7 +78,7 @@ export default function ColorAnalysis() {
         eyebrow={t.heroEyebrow} title={t.heroTitle} highlight={t.heroHighlight} sub={t.heroSub}
         primary={{ label: t.discover, to: '/onboarding' }}
         secondary={{ label: t.seePricing, to: '/pricing' }}
-        video="/video/color-analysis-v3.mp4"
+        video="/video/color-analysis-v4.mp4"
         analysis
         score={CA.matchScore}
         labels={t.labels.map(([k, v], i) => ({ k, v, pos: POS[i] }))}

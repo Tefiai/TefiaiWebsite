@@ -1,12 +1,12 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 import { useLang } from '@/lib/LanguageContext';
-import { Btn } from './ui';
+import { Btn, Caption } from './ui';
+import LazyVideo from './LazyVideo';
 
 const copy = {
-  en: { eyebrow: 'AI Image Consultant · Flagship', title: 'See Your Whole Image, Handled.', sub: 'One consultant for colour, style, closet, travel, and every occasion you dress for — watch it work.', cta: 'Meet Your Consultant', chip: 'Live consultation' },
-  es: { eyebrow: 'Consultor de Imagen IA · Insignia', title: 'Mira Toda Tu Imagen, Resuelta.', sub: 'Un consultor para color, estilo, clóset, viajes y cada ocasión en que te vistes — míralo en acción.', cta: 'Conoce Tu Consultor', chip: 'Consulta en vivo' },
-  pt: { eyebrow: 'Consultor de Imagem IA · Destaque', title: 'Veja Toda a Sua Imagem, Resolvida.', sub: 'Um consultor para cor, estilo, closet, viagens e cada ocasião em que você se veste — veja funcionando.', cta: 'Conheça Seu Consultor', chip: 'Consultoria ao vivo' },
+  en: { eyebrow: 'AI Image Consultant', title: 'See your whole image, handled.', sub: 'One consultant for colour, style, closet, travel, and every occasion you dress for — watch it work.', cta: 'Meet Your Consultant', caption: 'The consultation, in motion' },
+  es: { eyebrow: 'Consultor de Imagen IA', title: 'Mira toda tu imagen, resuelta.', sub: 'Un consultor para color, estilo, clóset, viajes y cada ocasión en que te vistes — míralo en acción.', cta: 'Conoce Tu Consultor', caption: 'La consulta, en movimiento' },
+  pt: { eyebrow: 'Consultor de Imagem IA', title: 'Veja toda a sua imagem, resolvida.', sub: 'Um consultor para cor, estilo, closet, viagens e cada ocasião em que você se veste — veja funcionando.', cta: 'Conheça Seu Consultor', caption: 'A consultoria, em movimento' },
 };
 
 export default function ConsultantShowcaseSection() {
@@ -14,24 +14,23 @@ export default function ConsultantShowcaseSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="consultant" className="relative bg-[#121211] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
+    <section id="consultant" className="relative bg-[#0E0E0E] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
       <div className="relative max-w-[1100px] mx-auto text-center">
-        <span className="text-[11px] tracking-[0.3em] uppercase text-[#B5AC9F]">{t.eyebrow}</span>
-        <h2 className="font-serif text-[2.3rem] sm:text-[3.4rem] leading-[1.05] text-white mt-4 max-w-3xl mx-auto">{t.title}</h2>
-        <p className="text-white/60 text-[15px] sm:text-[16px] leading-[1.7] mt-5 max-w-xl mx-auto">{t.sub}</p>
+        <p className="inline-flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#B5AC9F]">
+          <span className="text-[#F7F3EC]/80">01</span><span className="w-6 h-px bg-[#B5AC9F]/50" />{t.eyebrow}
+        </p>
+        <h2 className="font-serif text-[2.3rem] sm:text-[3.6rem] leading-[1.05] text-[#F7F3EC] mt-6 max-w-3xl mx-auto text-balance">{t.title}</h2>
+        <p className="text-[#F7F3EC]/60 text-[15px] sm:text-[16px] leading-[1.75] mt-6 max-w-xl mx-auto">{t.sub}</p>
 
-        <div className="mt-12 mx-auto max-w-[1040px] relative">
-          <div className="relative rounded-[6px] overflow-hidden bg-[#0B0B0A] ring-1 ring-white/15 border border-white/20 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)]" style={{ aspectRatio: '864 / 496' }}>
-            <video src="/video/hero.mp4" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(12,12,11,0.4), transparent 55%)' }} />
-            <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5">
-              <Sparkles size={11} className="text-[#DDD6CB]" />
-              <span className="text-[9px] tracking-[0.16em] uppercase text-[#DDD6CB]">{t.chip}</span>
-            </span>
+        {/* film shown at its native 864px so it stays crisp */}
+        <div className="mt-14 mx-auto max-w-[864px] text-left">
+          <div className="relative rounded-[2px] overflow-hidden bg-[#161514]" style={{ aspectRatio: '864 / 496' }}>
+            <LazyVideo src="/video/consultant-v4.mp4" poster="/video/poster-consultant-v4.jpg" className="absolute inset-0 w-full h-full object-cover" />
           </div>
+          <Caption light n="Fig. 01">{t.caption}</Caption>
         </div>
 
-        <div className="mt-10"><Btn to="/ai-image-consultant" variant="gold">{t.cta}</Btn></div>
+        <div className="mt-12"><Btn to="/ai-image-consultant" variant="gold">{t.cta}</Btn></div>
       </div>
     </section>
   );

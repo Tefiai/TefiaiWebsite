@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import TefiLogo from '@/components/brand/TefiLogo';
+import { WAITLIST_LINK } from '@/components/ScrollToTop';
 
 const NAV = [
   { en: 'AI Image Consultant', es: 'Consultor de Imagen IA', pt: 'Consultor de Imagem IA', href: '/ai-image-consultant' },
@@ -14,6 +15,11 @@ const NAV = [
 ];
 
 const CTA = { en: 'Get Your Profile', es: 'Crear Mi Perfil', pt: 'Criar Meu Perfil' };
+const BAR = {
+  en: 'Early access is open — join the waitlist',
+  es: 'El acceso anticipado está abierto — únete a la lista',
+  pt: 'O acesso antecipado está aberto — entre na lista',
+};
 
 export default function NavbarV2() {
   const { lang, setLang } = useLang();
@@ -32,6 +38,11 @@ export default function NavbarV2() {
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
   const label = (l) => l[lang] || l.en;
+  const goWaitlist = () => {
+    const el = document.getElementById('waitlist');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else navigate(WAITLIST_LINK.pathname, { state: WAITLIST_LINK.state });
+  };
 
   return (
     <motion.nav
@@ -42,6 +53,13 @@ export default function NavbarV2() {
         scrolled || menuOpen ? 'bg-[#F7F3EC]/95 backdrop-blur-xl border-[#0E0E0E]/[0.07]' : 'bg-[#F7F3EC]/50 backdrop-blur-[6px] border-transparent'
       }`}
     >
+      {/* Announcement — a thin black line, gone once you scroll */}
+      <div className={`overflow-hidden bg-[#0E0E0E] transition-[height] duration-500 ${scrolled || menuOpen ? 'h-0' : 'h-8'}`}>
+        <button onClick={goWaitlist} className="w-full h-8 flex items-center justify-center gap-3 px-4 text-[9px] sm:text-[10px] tracking-[0.24em] sm:tracking-[0.28em] uppercase text-[#F7F3EC]/85 hover:text-[#F7F3EC] transition-colors">
+          <span className="w-1 h-1 rounded-full bg-[#A89784] shrink-0" />
+          <span className="truncate">{BAR[lang] || BAR.en}</span>
+        </button>
+      </div>
       <div className={`max-w-[1340px] mx-auto px-5 sm:px-9 flex items-center justify-between gap-4 transition-[height] duration-500 ${scrolled ? 'h-[68px]' : 'h-[72px] sm:h-[86px]'}`}>
         {/* Logo — the ribbon T over TEFI, black on bone */}
         <Link to="/" aria-label="Tefi — home" className="shrink-0 text-[#0E0E0E]">

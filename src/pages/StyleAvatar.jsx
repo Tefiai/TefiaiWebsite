@@ -91,7 +91,7 @@ export default function StyleAvatar() {
           {/* the avatar, in motion */}
           <Reveal>
             <div className="mt-12 mx-auto max-w-[820px] relative rounded-[6px] overflow-hidden bg-[#121211] ring-1 ring-[#0E0E0E]/10 border border-white/50 shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)]" style={{ aspectRatio: '864 / 496' }}>
-              <video src="/video/style-avatar-page.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
+              <video src="/video/style-avatar-page-v4.mp4" autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover" />
               <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.28), transparent 55%)' }} />
               <span className="absolute bottom-4 left-5 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.4)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#A89784]" />

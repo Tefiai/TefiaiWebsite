@@ -83,7 +83,12 @@ export default function FooterV2() {
           ))}
         </div>
 
-        <div className="mt-16 pt-7 border-t border-[#F7F3EC]/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+        {/* the sign-off — the wordmark at full width, true board hairlines */}
+        <div className="mt-20 sm:mt-24 text-[#F7F3EC]" aria-hidden="true">
+          <TefiLogo variant="wordmark" optical="display" title="" className="block w-full h-auto" />
+        </div>
+
+        <div className="mt-10 sm:mt-12 pt-7 border-t border-[#F7F3EC]/10 flex flex-col sm:flex-row items-center justify-between gap-5">
           <p className="text-[11px] tracking-[0.08em] text-[#F7F3EC]/35">© 2026 Tefi International, S.A. {t.rights}</p>
           <button
             onClick={goWaitlist}
