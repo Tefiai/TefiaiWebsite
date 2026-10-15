@@ -9,10 +9,10 @@ import { DASHBOARD_METRICS as DM, WARDROBE_CATEGORIES, CLOSET_GAPS } from '@/lib
 import { Camera, ScanLine, Lightbulb } from 'lucide-react';
 
 const LEAST_WORN = [
-  { name: 'Beige Trousers', img: IMG.capsule },
-  { name: 'Silk Blouse', img: IMG.laughingDressed },
-  { name: 'Wool Coat', img: IMG.streetFashion },
-  { name: 'Evening Dress', img: IMG.coupleStyling },
+  { name: 'Beige trousers', img: '/ui/product-trouser.jpg' },
+  { name: 'Silk blouse', img: '/ui/product-shirt.jpg' },
+  { name: 'Wool coat', img: '/ui/product-coat.jpg' },
+  { name: 'Evening dress', img: '/ui/product-dress.jpg' },
 ];
 
 const WARDROBE_PALETTE = ['#F4EEE5', '#E8D9C4', '#C8A98A', '#8A6A4F', '#5A4636', '#3A332D', '#111111'];
@@ -22,8 +22,8 @@ export default function Wardrobe() {
     <MarketingLayout>
       <PageHero
         eyebrow="Wardrobe Intelligence"
-        title="Your Wardrobe,"
-        highlight="Finally Intelligent"
+        title="Your wardrobe,"
+        highlight="finally intelligent."
         sub="Digitize your closet, organize your pieces, discover new combinations, and know exactly what your wardrobe is missing."
         primary={{ label: 'Scan My Closet', to: '/onboarding' }}
         secondary={{ label: 'See Dashboard', to: '/dashboard' }}
@@ -61,7 +61,7 @@ export default function Wardrobe() {
                 ))}
               </div>
               <div className="mt-8 pt-6 border-t border-[#1A1918]/8">
-                <ColorPalette title="Wardrobe Color Palette" colors={WARDROBE_PALETTE} swatch={40} />
+                <ColorPalette title="Your wardrobe palette." colors={WARDROBE_PALETTE} swatch={40} />
               </div>
             </div>
           </Reveal>
@@ -97,7 +97,7 @@ export default function Wardrobe() {
       {/* Least worn */}
       <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
-          <SectionHeading eyebrow="Hidden value" title="Least Worn Items" sub="Pieces earning their keep the least — Tefi shows you how to restyle them." />
+          <SectionHeading eyebrow="Hidden value" title="Least worn, most potential." sub="Pieces earning their keep the least — Tefi shows you how to restyle them." />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
             {LEAST_WORN.map((it, i) => (
               <Reveal key={it.name} delay={i * 0.06}>
@@ -118,7 +118,7 @@ export default function Wardrobe() {
         </div>
       </section>
 
-      <CTASection title="Know Exactly What to Wear and Buy." sub="Turn a closet full of clothes into an intelligent, intentional wardrobe." ctaLabel="Scan My Closet" image={IMG.morningWoman} />
+      <CTASection title="Know exactly what to wear — and what to buy." sub="Turn a closet full of clothes into an intelligent, intentional wardrobe." ctaLabel="Scan My Closet" image="/ui/page-wardrobe-cta.jpg" />
     </MarketingLayout>
   );
 }

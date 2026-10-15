@@ -49,12 +49,12 @@ const META = {
   },
   '/virtual-try-on': { en: ['Virtual Try-On — Tefi', 'See how you would look before you wear it.'], es: ['Prueba Virtual — Tefi', 'Mira cómo te quedaría antes de ponértelo.'], pt: ['Prova Virtual — Tefi', 'Veja como ficaria antes de vestir.'] },
   '/trends': { en: ['Trends, Personalized for You — Tefi', 'What is trending, filtered through your colours, body and style.'], es: ['Tendencias Personalizadas — Tefi', 'Lo que es tendencia, filtrado por tus colores, cuerpo y estilo.'], pt: ['Tendências Personalizadas — Tefi', 'O que está em alta, filtrado pelas suas cores, corpo e estilo.'] },
-  '/marketplace': { en: ['A Marketplace That Knows What Fits You — Tefi', 'Profile-matched pieces with match scores. Shop the gaps, not the noise.'], es: ['Un Marketplace Que Sabe Qué Te Queda — Tefi', 'Prendas afines a tu perfil con puntaje de compatibilidad.'], pt: ['Um Marketplace Que Sabe o Que Cai Bem — Tefi', 'Peças compatíveis com seu perfil, com pontuação de match.'] },
+  '/marketplace': { en: ['Shop the brands you love, matched to you — Tefi', 'Pieces from Zara, Massimo Dutti, Mango and more, scored against your colours, shape and closet.'], es: ['Un Marketplace Que Sabe Qué Te Queda — Tefi', 'Prendas afines a tu perfil con puntaje de compatibilidad.'], pt: ['Um Marketplace Que Sabe o Que Cai Bem — Tefi', 'Peças compatíveis com seu perfil, com pontuação de match.'] },
   '/wardrobe': { en: ['Your Wardrobe, Finally Intelligent — Tefi', 'A searchable digital wardrobe the AI can reason about.'], es: ['Tu Guardarropa, Por Fin Inteligente — Tefi', 'Un guardarropa digital sobre el que la IA puede razonar.'], pt: ['Seu Guarda-roupa, Finalmente Inteligente — Tefi', 'Um guarda-roupa digital sobre o qual a IA consegue raciocinar.'] },
 };
 
 // Routes that search engines should index; everything else is noindex (app previews, admin, 404).
-export const INDEXABLE = ['/', '/ai-image-consultant', '/color-analysis', '/style-avatar', '/closet-scanner', '/pricing', '/onboarding'];
+export const INDEXABLE = ['/', '/ai-image-consultant', '/color-analysis', '/style-avatar', '/closet-scanner', '/marketplace', '/trends', '/pricing', '/onboarding'];
 
 function setMeta(attr, key, value) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);

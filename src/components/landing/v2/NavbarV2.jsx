@@ -11,6 +11,8 @@ const NAV = [
   { en: 'Color Analysis', es: 'Análisis de Color', pt: 'Análise de Cor', href: '/color-analysis' },
   { en: 'Style Avatar', es: 'Avatar de Estilo', pt: 'Avatar de Estilo', href: '/style-avatar' },
   { en: 'Closet Scanner', es: 'Escáner de Clóset', pt: 'Scanner de Closet', href: '/closet-scanner' },
+  { en: 'Shop', es: 'Tienda', pt: 'Loja', href: '/marketplace' },
+  { en: 'Trends', es: 'Tendencias', pt: 'Tendências', href: '/trends' },
   { en: 'Pricing', es: 'Precios', pt: 'Preços', href: '/pricing' },
 ];
 
@@ -67,7 +69,7 @@ export default function NavbarV2() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden xl:flex items-center gap-9">
+        <div className="hidden xl:flex items-center gap-6 2xl:gap-9">
           {NAV.map((l) => {
             const active = location.pathname === l.href;
             return (

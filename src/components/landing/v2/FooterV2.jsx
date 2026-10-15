@@ -10,7 +10,7 @@ const copy = {
     tag: 'Your AI personal image consultant — colours, style, closet, and every occasion you dress for, all backed by data.',
     join: 'Join the Waitlist', rights: 'All rights reserved.',
     cols: [
-      { title: 'Product', links: [['AI Image Consultant', '/ai-image-consultant'], ['Color Analysis', '/color-analysis'], ['Style Avatar', '/style-avatar'], ['Closet Scanner', '/closet-scanner']] },
+      { title: 'Product', links: [['AI Image Consultant', '/ai-image-consultant'], ['Color Analysis', '/color-analysis'], ['Style Avatar', '/style-avatar'], ['Closet Scanner', '/closet-scanner'], ['Shop', '/marketplace'], ['Trends', '/trends']] },
       { title: 'Get Started', links: [['Pricing', '/pricing'], ['Build My Profile', '/onboarding'], ['Join the Waitlist', '/#waitlist']] },
       { title: 'Promise', static: ['Privacy First', 'Science Backed', 'Style Focused'] },
     ],
@@ -20,7 +20,7 @@ const copy = {
     tag: 'Tu consultor de imagen personal con IA — colores, estilo, clóset y cada ocasión en que te vistes, todo respaldado por datos.',
     join: 'Unirme a la Lista', rights: 'Todos los derechos reservados.',
     cols: [
-      { title: 'Producto', links: [['Consultor de Imagen IA', '/ai-image-consultant'], ['Análisis de Color', '/color-analysis'], ['Avatar de Estilo', '/style-avatar'], ['Escáner de Clóset', '/closet-scanner']] },
+      { title: 'Producto', links: [['Consultor de Imagen IA', '/ai-image-consultant'], ['Análisis de Color', '/color-analysis'], ['Avatar de Estilo', '/style-avatar'], ['Escáner de Clóset', '/closet-scanner'], ['Tienda', '/marketplace'], ['Tendencias', '/trends']] },
       { title: 'Empieza', links: [['Precios', '/pricing'], ['Crear Mi Perfil', '/onboarding'], ['Unirme a la Lista', '/#waitlist']] },
       { title: 'Promesa', static: ['Privacidad Primero', 'Base Científica', 'Enfoque en Estilo'] },
     ],
@@ -30,7 +30,7 @@ const copy = {
     tag: 'Seu consultor de imagem pessoal com IA — cores, estilo, closet e cada ocasião em que você se veste, tudo com base em dados.',
     join: 'Entrar na Lista', rights: 'Todos os direitos reservados.',
     cols: [
-      { title: 'Produto', links: [['Consultor de Imagem IA', '/ai-image-consultant'], ['Análise de Cor', '/color-analysis'], ['Avatar de Estilo', '/style-avatar'], ['Scanner de Closet', '/closet-scanner']] },
+      { title: 'Produto', links: [['Consultor de Imagem IA', '/ai-image-consultant'], ['Análise de Cor', '/color-analysis'], ['Avatar de Estilo', '/style-avatar'], ['Scanner de Closet', '/closet-scanner'], ['Loja', '/marketplace'], ['Tendências', '/trends']] },
       { title: 'Comece', links: [['Preços', '/pricing'], ['Criar Meu Perfil', '/onboarding'], ['Entrar na Lista', '/#waitlist']] },
       { title: 'Promessa', static: ['Privacidade Primeiro', 'Base Científica', 'Foco em Estilo'] },
     ],

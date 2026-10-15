@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
-import { SectionHeading, Reveal, Btn } from '@/components/landing/v2/ui';
+import { SectionHeading, Reveal, Btn, Caption } from '@/components/landing/v2/ui';
+import LazyVideo from '@/components/landing/v2/LazyVideo';
 import { useLang } from '@/lib/LanguageContext';
 import { Palette, Sparkles, ScanLine, Shirt, TrendingUp, ArrowUpRight, Check, Sun, Luggage, CalendarDays, Briefcase, Plane } from 'lucide-react';
 
@@ -15,14 +16,14 @@ const OCC_ICONS = [Sun, Luggage, CalendarDays, Briefcase, TrendingUp, Plane];
 
 const copy = {
   en: {
-    heroEyebrow: 'AI Image Consultant · Flagship', heroTitle: 'Your Personal', heroHighlight: 'Image Consultant',
+    heroEyebrow: 'AI Image Consultant · Flagship', heroTitle: 'Your personal', heroHighlight: 'image consultant.',
     heroSub: "The one intelligence that ties it all together — face, colour, body, style, and goals — into a single, confident verdict on how you present to the world. This is Tefi's flagship.",
     getStarted: 'Get Started', seeSuite: 'See the Suite',
-    consEyebrow: 'The Consultation', consTitle: 'One Consultant. Your Entire Image.',
+    consEyebrow: 'The Consultation', consTitle: 'One consultant. Your entire image.',
     consSub: 'Not five tools you juggle — one consultant that sees the whole picture and gives you the answer. Colour, cut, closet, and trend, resolved together.',
-    liveChip: 'Live consultation',
+    liveChip: 'The consultation, in motion',
     promise: ['Face & colour analysis', 'Body & fit mapping', 'Daily outfit direction', 'Shopping that completes gaps', 'Event & travel styling', 'Trend-matched to you'],
-    occEyebrow: 'Whatever the occasion', occTitle: 'It Organises Your Whole Image — For Life',
+    occEyebrow: 'Whatever the occasion', occTitle: 'It organises your whole image — for life.',
     occSub: 'It knows trends and it knows your style, then organises it for every moment you dress for: the everyday, the trip, the event, the room, the season.',
     occFoot: 'Daily life, travel, work, events, seasons — one consultant, every occasion you need.',
     occasions: [
@@ -33,7 +34,7 @@ const copy = {
       { t: 'Trend Radar', d: "What's rising this season — filtered to only what genuinely suits you." },
       { t: 'Life & Seasons', d: 'New city, new job, new season, new you — your image plan evolves as your life does.' },
     ],
-    pilEyebrow: 'Everything, in one intelligence', pilTitle: 'Five Disciplines, One Verdict',
+    pilEyebrow: 'Everything, in one intelligence', pilTitle: 'Five disciplines, one verdict.',
     pilSub: 'Your consultant runs the full stack of image science — and reconciles it into a single answer you can act on.',
     pillars: [
       { t: 'Colour Analysis', d: 'Your season, undertone and exact palette — decoded.' },
@@ -43,7 +44,7 @@ const copy = {
       { t: 'Trend Forecast', d: "What's rising — filtered to what actually suits you." },
     ],
     umbLabel: 'The umbrella', umbText: 'All of it, reconciled into one recommendation.', umbCta: 'Start My Consultation',
-    stepEyebrow: 'The Workflow', stepTitle: 'From Photos to Verdict',
+    stepEyebrow: 'The Workflow', stepTitle: 'From photos to verdict.',
     stepSub: 'No stylist appointment, no guesswork. The consultation runs in minutes and stays with you.',
     steps: [
       { t: 'Share yourself', d: 'A few photos and a short intake — face, colouring, body, lifestyle and goals.' },
@@ -51,18 +52,18 @@ const copy = {
       { t: 'Your consultant decides', d: 'One clear verdict: what to wear, what to buy, what to skip — and why.' },
       { t: 'You show up right', d: 'Every morning, every event, every trip — dressed with certainty.' },
     ],
-    ctaTitle: 'Meet the Most Considered Version of You.',
+    ctaTitle: 'Meet the most considered version of you.',
     ctaSub: 'Your AI Image Consultant is ready the moment you are — colour, style, and confidence, handled.',
   },
   es: {
-    heroEyebrow: 'Consultor de Imagen IA · Insignia', heroTitle: 'Tu Consultor de', heroHighlight: 'Imagen Personal',
+    heroEyebrow: 'Consultor de Imagen IA · Insignia', heroTitle: 'Tu consultor de', heroHighlight: 'imagen personal.',
     heroSub: 'La inteligencia que lo une todo — rostro, color, cuerpo, estilo y objetivos — en un veredicto único y seguro sobre cómo te presentas al mundo. Este es el producto insignia de Tefi.',
     getStarted: 'Empezar', seeSuite: 'Ver la Suite',
-    consEyebrow: 'La Consulta', consTitle: 'Un Consultor. Toda Tu Imagen.',
+    consEyebrow: 'La Consulta', consTitle: 'Un consultor. Toda tu imagen.',
     consSub: 'No cinco herramientas que malabareas — un consultor que ve todo el panorama y te da la respuesta. Color, corte, clóset y tendencia, resueltos juntos.',
-    liveChip: 'Consulta en vivo',
+    liveChip: 'La consulta, en movimiento',
     promise: ['Análisis de rostro y color', 'Mapa de cuerpo y talla', 'Dirección de outfit diaria', 'Compras que completan huecos', 'Estilo para eventos y viajes', 'Tendencias a tu medida'],
-    occEyebrow: 'Sea cual sea la ocasión', occTitle: 'Organiza Toda Tu Imagen — Para la Vida',
+    occEyebrow: 'Sea cual sea la ocasión', occTitle: 'Organiza toda tu imagen — para la vida.',
     occSub: 'Conoce las tendencias y conoce tu estilo, y luego lo organiza para cada momento en que te vistes: el día a día, el viaje, el evento, la sala, la temporada.',
     occFoot: 'Día a día, viajes, trabajo, eventos, temporadas — un consultor, cada ocasión que necesites.',
     occasions: [
@@ -73,7 +74,7 @@ const copy = {
       { t: 'Radar de Tendencias', d: 'Lo que sube esta temporada — filtrado solo a lo que de verdad te favorece.' },
       { t: 'Vida y Temporadas', d: 'Nueva ciudad, nuevo trabajo, nueva temporada, nueva tú — tu plan de imagen evoluciona con tu vida.' },
     ],
-    pilEyebrow: 'Todo, en una inteligencia', pilTitle: 'Cinco Disciplinas, Un Veredicto',
+    pilEyebrow: 'Todo, en una inteligencia', pilTitle: 'Cinco disciplinas, un veredicto.',
     pilSub: 'Tu consultor ejecuta toda la ciencia de imagen — y la reconcilia en una sola respuesta accionable.',
     pillars: [
       { t: 'Análisis de Color', d: 'Tu estación, subtono y paleta exacta — decodificados.' },
@@ -83,7 +84,7 @@ const copy = {
       { t: 'Pronóstico de Tendencias', d: 'Lo que sube — filtrado a lo que de verdad te favorece.' },
     ],
     umbLabel: 'El paraguas', umbText: 'Todo, reconciliado en una sola recomendación.', umbCta: 'Iniciar Mi Consulta',
-    stepEyebrow: 'El Proceso', stepTitle: 'De Fotos a Veredicto',
+    stepEyebrow: 'El Proceso', stepTitle: 'De fotos a veredicto.',
     stepSub: 'Sin cita con estilista, sin adivinar. La consulta corre en minutos y se queda contigo.',
     steps: [
       { t: 'Compártete', d: 'Unas fotos y un breve cuestionario — rostro, colorido, cuerpo, estilo de vida y objetivos.' },
@@ -91,18 +92,18 @@ const copy = {
       { t: 'Tu consultor decide', d: 'Un veredicto claro: qué ponerte, qué comprar, qué evitar — y por qué.' },
       { t: 'Te presentas bien', d: 'Cada mañana, cada evento, cada viaje — vestida con certeza.' },
     ],
-    ctaTitle: 'Conoce la Versión Más Cuidada de Ti.',
+    ctaTitle: 'Conoce la versión más cuidada de ti.',
     ctaSub: 'Tu Consultor de Imagen IA está listo cuando tú lo estés — color, estilo y confianza, resueltos.',
   },
   pt: {
-    heroEyebrow: 'Consultor de Imagem IA · Destaque', heroTitle: 'Seu Consultor de', heroHighlight: 'Imagem Pessoal',
+    heroEyebrow: 'Consultor de Imagem IA · Destaque', heroTitle: 'Seu consultor de', heroHighlight: 'imagem pessoal.',
     heroSub: 'A inteligência que une tudo — rosto, cor, corpo, estilo e objetivos — em um veredito único e seguro sobre como você se apresenta ao mundo. Este é o carro-chefe da Tefi.',
     getStarted: 'Começar', seeSuite: 'Ver a Suíte',
-    consEyebrow: 'A Consultoria', consTitle: 'Um Consultor. Toda a Sua Imagem.',
+    consEyebrow: 'A Consultoria', consTitle: 'Um consultor. Toda a sua imagem.',
     consSub: 'Não cinco ferramentas para equilibrar — um consultor que vê o quadro completo e te dá a resposta. Cor, corte, closet e tendência, resolvidos juntos.',
-    liveChip: 'Consultoria ao vivo',
+    liveChip: 'A consultoria, em movimento',
     promise: ['Análise de rosto e cor', 'Mapa de corpo e caimento', 'Direção de look diária', 'Compras que preenchem lacunas', 'Estilo para eventos e viagens', 'Tendências sob medida'],
-    occEyebrow: 'Seja qual for a ocasião', occTitle: 'Organiza Toda a Sua Imagem — Para a Vida',
+    occEyebrow: 'Seja qual for a ocasião', occTitle: 'Organiza toda a sua imagem — para a vida.',
     occSub: 'Conhece as tendências e conhece o seu estilo, e organiza tudo para cada momento em que você se veste: o dia a dia, a viagem, o evento, a sala, a estação.',
     occFoot: 'Dia a dia, viagens, trabalho, eventos, estações — um consultor, cada ocasião que você precisar.',
     occasions: [
@@ -113,7 +114,7 @@ const copy = {
       { t: 'Radar de Tendências', d: 'O que está em alta nesta estação — filtrado só para o que realmente combina com você.' },
       { t: 'Vida e Estações', d: 'Nova cidade, novo emprego, nova estação, nova você — seu plano de imagem evolui com a sua vida.' },
     ],
-    pilEyebrow: 'Tudo, em uma inteligência', pilTitle: 'Cinco Disciplinas, Um Veredito',
+    pilEyebrow: 'Tudo, em uma inteligência', pilTitle: 'Cinco disciplinas, um veredito.',
     pilSub: 'Seu consultor executa toda a ciência de imagem — e a reconcilia em uma única resposta acionável.',
     pillars: [
       { t: 'Análise de Cor', d: 'Sua estação, subtom e paleta exata — decodificados.' },
@@ -123,7 +124,7 @@ const copy = {
       { t: 'Previsão de Tendências', d: 'O que está em alta — filtrado ao que realmente combina com você.' },
     ],
     umbLabel: 'O guarda-chuva', umbText: 'Tudo, reconciliado em uma única recomendação.', umbCta: 'Iniciar Minha Consultoria',
-    stepEyebrow: 'O Processo', stepTitle: 'De Fotos a Veredito',
+    stepEyebrow: 'O Processo', stepTitle: 'De fotos a veredito.',
     stepSub: 'Sem hora marcada com estilista, sem achismo. A consultoria roda em minutos e fica com você.',
     steps: [
       { t: 'Compartilhe-se', d: 'Algumas fotos e um breve questionário — rosto, coloração, corpo, estilo de vida e objetivos.' },
@@ -131,7 +132,7 @@ const copy = {
       { t: 'Seu consultor decide', d: 'Um veredito claro: o que vestir, o que comprar, o que evitar — e por quê.' },
       { t: 'Você chega certo', d: 'Toda manhã, todo evento, toda viagem — vestida com certeza.' },
     ],
-    ctaTitle: 'Conheça a Versão Mais Cuidada de Você.',
+    ctaTitle: 'Conheça a versão mais cuidada de você.',
     ctaSub: 'Seu Consultor de Imagem IA está pronto quando você estiver — cor, estilo e confiança, resolvidos.',
   },
 };
@@ -158,13 +159,11 @@ export default function AIImageConsultant() {
           <p className="text-white/55 text-[15px] leading-[1.7] mt-5 max-w-2xl mx-auto">{t.consSub}</p>
         </div>
         <Reveal>
-          <div className="mt-12 mx-auto max-w-[864px] relative rounded-[6px] overflow-hidden bg-[#0B0B0A] ring-1 ring-white/15 border border-white/15 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)]" style={{ aspectRatio: '16 / 9' }}>
-            <video src="/video/consultant-v4.mp4" poster="/video/poster-consultant-v4.jpg" autoPlay muted loop playsInline preload="none" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(12,12,11,0.35), transparent 55%)' }} />
-            <span className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DDD6CB]" />
-              <span className="text-[9px] tracking-[0.16em] uppercase text-[#DDD6CB]">{t.liveChip}</span>
-            </span>
+          <div className="mt-12 mx-auto max-w-[864px]">
+            <div className="relative rounded-[2px] overflow-hidden bg-[#161514]" style={{ aspectRatio: '864 / 496' }}>
+              <LazyVideo src="/video/consultant-v4.mp4" poster="/video/poster-consultant-v4.jpg" className="absolute inset-0 w-full h-full object-cover" />
+            </div>
+            <Caption light n="Fig. 01">{t.liveChip}</Caption>
           </div>
         </Reveal>
         <div className="mt-10 mx-auto max-w-[820px] grid sm:grid-cols-2 gap-x-10 gap-y-3">

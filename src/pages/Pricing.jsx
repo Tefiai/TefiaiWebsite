@@ -8,22 +8,22 @@ import { PRICING_PLANS_I18N } from '@/lib/mockData';
 
 const copy = {
   en: {
-    eyebrow: 'Membership', title1: 'Choose Your', title2: 'Image Intelligence', title3: 'Plan',
+    eyebrow: 'Membership', title1: 'Choose your', title2: 'image intelligence', title3: 'plan.',
     sub: 'Unlock the full power of Tefi — from color science to a personal stylist in your pocket.',
     fine: 'Cancel anytime · 14-day money-back guarantee · Secure checkout',
-    ctaTitle: 'Invest in How You Show Up.', ctaSub: 'Your image opens doors. Choose the plan that turns getting dressed into your advantage.', cta: 'Get Started',
+    ctaTitle: 'Invest in how you show up.', ctaSub: 'Your image opens doors. Choose the plan that turns getting dressed into your advantage.', cta: 'Get Started',
   },
   es: {
-    eyebrow: 'Membresía', title1: 'Elige Tu Plan de', title2: 'Inteligencia de Imagen', title3: '',
+    eyebrow: 'Membresía', title1: 'Elige tu plan de', title2: 'inteligencia de imagen', title3: '',
     sub: 'Desbloquea todo el poder de Tefi — de la ciencia del color a un estilista personal en tu bolsillo.',
     fine: 'Cancela cuando quieras · Garantía de 14 días · Pago seguro',
-    ctaTitle: 'Invierte en Cómo Te Presentas.', ctaSub: 'Tu imagen abre puertas. Elige el plan que convierte el vestirte en tu ventaja.', cta: 'Empezar',
+    ctaTitle: 'Invierte en cómo te presentas.', ctaSub: 'Tu imagen abre puertas. Elige el plan que convierte el vestirte en tu ventaja.', cta: 'Empezar',
   },
   pt: {
-    eyebrow: 'Assinatura', title1: 'Escolha Seu Plano de', title2: 'Inteligência de Imagem', title3: '',
+    eyebrow: 'Assinatura', title1: 'Escolha seu plano de', title2: 'inteligência de imagem', title3: '',
     sub: 'Desbloqueie todo o poder da Tefi — da ciência da cor a um estilista pessoal no seu bolso.',
     fine: 'Cancele quando quiser · Garantia de 14 dias · Pagamento seguro',
-    ctaTitle: 'Invista em Como Você se Apresenta.', ctaSub: 'Sua imagem abre portas. Escolha o plano que transforma o vestir na sua vantagem.', cta: 'Começar',
+    ctaTitle: 'Invista em como você se apresenta.', ctaSub: 'Sua imagem abre portas. Escolha o plano que transforma o vestir na sua vantagem.', cta: 'Começar',
   },
 };
 

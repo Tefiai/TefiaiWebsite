@@ -54,8 +54,8 @@ export const TRENDS = [
   { name: 'Resort Minimalism', match: 79, description: 'Clean vacation-ready silhouettes with timeless elegance.', how: 'Linen sets in sand and cream with leather sandals.', img: PEOPLE.offShoulderKnit },
 ];
 
-export const TRENDS_FOR_YOU = ['Quiet Luxury', 'Soft Tailoring', 'Warm Neutrals'];
-export const TRENDS_AVOID = ['Neon Streetwear', 'Harsh Metallics', 'Overly Oversized Shapes'];
+export const TRENDS_FOR_YOU = ['Quiet luxury', 'Soft tailoring', 'Warm neutrals'];
+export const TRENDS_AVOID = ['Neon streetwear', 'Harsh metallics', 'Overly oversized shapes'];
 
 export const COLOR_ANALYSIS = {
   skinTone: 'Medium',

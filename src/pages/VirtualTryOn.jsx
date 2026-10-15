@@ -3,7 +3,7 @@ import MarketingLayout from '@/components/landing/v2/MarketingLayout';
 import PageHero from '@/components/landing/v2/PageHero';
 import CTASection from '@/components/landing/v2/CTASection';
 import { SectionHeading, Reveal, Btn } from '@/components/landing/v2/ui';
-import { IMG, PEOPLE } from '@/lib/v2assets';
+
 import { TRYON_LOOKS } from '@/lib/mockData';
 import { Shirt, Heart, GitCompare, ShoppingBag, Wand2, Upload, Sparkles } from 'lucide-react';
 
@@ -26,18 +26,18 @@ export default function VirtualTryOn() {
     <MarketingLayout>
       <PageHero
         eyebrow="Virtual Try-On"
-        title="See How You'd Look"
-        highlight="Before You Wear It"
+        title="See how you'd look"
+        highlight="before you wear it."
         sub="Try outfits, colors, silhouettes, and trends on your own digital image — before buying, styling, or packing."
         primary={{ label: 'Try My First Look', to: '/onboarding' }}
         secondary={{ label: 'View Trends', to: '/trends' }}
-        image={PEOPLE.creamSuit}
+        image="/ui/page-tryon-hero.jpg"
       />
 
       {/* Studio */}
       <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
-          <SectionHeading eyebrow="The Studio" title="Your Personal Try-On Studio" sub="Swap pieces, change the scene, and see realistic results instantly." />
+          <SectionHeading eyebrow="The Studio" title="Your personal try-on studio." sub="Swap pieces, change the scene, and see realistic results instantly." />
 
           <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-5 mt-10 items-stretch">
             {/* preview */}
@@ -95,7 +95,7 @@ export default function VirtualTryOn() {
       {/* Try trends on you */}
       <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
-          <SectionHeading eyebrow="On you" title="Try Trends On You" sub="See this season's biggest looks rendered on your digital image." />
+          <SectionHeading eyebrow="On you" title="Try trends on you." sub="See this season's biggest looks rendered on your digital image." />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-12">
             {TRYON_LOOKS.map((l, i) => (
               <Reveal key={l.name} delay={i * 0.06}>
@@ -132,7 +132,7 @@ export default function VirtualTryOn() {
         </div>
       </section>
 
-      <CTASection title="See It On You. Then Decide." sub="Stop guessing in fitting rooms. Try your first look on your digital image in seconds." ctaLabel="Try My First Look" image={IMG.heroPortrait} />
+      <CTASection title="See it on you. Then decide." sub="Stop guessing in fitting rooms. Try your first look on your digital image in seconds." ctaLabel="Try My First Look" image="/ui/page-tryon-cta.jpg" />
     </MarketingLayout>
   );
 }
