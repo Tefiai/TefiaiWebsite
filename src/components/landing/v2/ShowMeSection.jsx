@@ -19,7 +19,7 @@ export default function ShowMeSection() {
   const go = (d) => setActive((a) => (a + d + looks.length) % looks.length);
 
   return (
-    <section id="try-on" className="bg-[#F7F3EC] px-4 sm:px-8 py-12 sm:py-16">
+    <section id="try-on" className="bg-[#FFFFFF] px-4 sm:px-8 py-12 sm:py-16">
       <div className="max-w-[1320px] mx-auto rounded-[6px]  bg-[#121211] overflow-hidden relative">
         <div className="relative grid lg:grid-cols-2 gap-10 items-center px-7 sm:px-14 py-14 sm:py-16">
           {/* text */}

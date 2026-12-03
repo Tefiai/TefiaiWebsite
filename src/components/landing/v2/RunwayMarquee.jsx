@@ -57,7 +57,7 @@ export default function RunwayMarquee() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section className="relative bg-[#F7F3EC] py-16 sm:py-20 overflow-hidden">
+    <section className="relative bg-[#FFFFFF] py-16 sm:py-20 overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 mb-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -81,8 +81,8 @@ export default function RunwayMarquee() {
 
       {/* edge fades so the strips dissolve into the canvas */}
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #F7F3EC, transparent)' }} />
-        <div className="absolute inset-y-0 right-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #F7F3EC, transparent)' }} />
+        <div className="absolute inset-y-0 left-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, #FFFFFF, transparent)' }} />
+        <div className="absolute inset-y-0 right-0 w-16 sm:w-32 z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, #FFFFFF, transparent)' }} />
         <div className="space-y-4 sm:space-y-5">
           <Row ids={ROW_A} dir="l" />
           <Row ids={ROW_B} dir="r" />

@@ -70,14 +70,14 @@ export default function WaitlistSection() {
     }
   };
 
-  const fieldCls = (bad) => `w-full rounded-[2px] bg-transparent border px-4 py-3.5 text-[14px] text-[#F7F3EC] placeholder:text-[#F7F3EC]/35 focus:outline-none transition-colors ${bad ? 'border-red-400/60' : 'border-[#F7F3EC]/20 focus:border-[#F7F3EC]/60'}`;
+  const fieldCls = (bad) => `w-full rounded-[2px] bg-transparent border px-4 py-3.5 text-[14px] text-[#FFFFFF] placeholder:text-[#FFFFFF]/35 focus:outline-none transition-colors ${bad ? 'border-red-400/60' : 'border-[#FFFFFF]/20 focus:border-[#FFFFFF]/60'}`;
 
   return (
     <section id="waitlist" className="relative bg-[#0E0E0E] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
       <div className="relative max-w-[620px] mx-auto text-center">
         <span className="text-[10.5px] tracking-[0.32em] uppercase text-[#B5AC9F]">{t.eyebrow}</span>
-        <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#F7F3EC] mt-5 text-balance">{t.title}</h2>
-        <p className="text-[#F7F3EC]/60 text-[15px] leading-[1.7] mt-5">{t.sub}</p>
+        <h2 className="font-serif text-[2.1rem] sm:text-[3rem] leading-[1.08] text-[#FFFFFF] mt-5 text-balance">{t.title}</h2>
+        <p className="text-[#FFFFFF]/60 text-[15px] leading-[1.7] mt-5">{t.sub}</p>
 
         {!joined ? (
           <div className="mt-10 text-left">
@@ -92,31 +92,31 @@ export default function WaitlistSection() {
               </div>
             </div>
 
-            <label className="block text-[10px] tracking-[0.22em] uppercase text-[#F7F3EC]/45 mt-6 mb-2">{t.heardLabel}</label>
+            <label className="block text-[10px] tracking-[0.22em] uppercase text-[#FFFFFF]/45 mt-6 mb-2">{t.heardLabel}</label>
             <select value={form.referral_source} onChange={set('referral_source')} className={`${fieldCls(false)} appearance-none`}>
               <option value="" className="text-[#0E0E0E]">{t.choose}</option>
               {t.heardOpts.map((o) => <option key={o} value={o} className="text-[#0E0E0E]">{o}</option>)}
             </select>
 
-            <label className="block text-[10px] tracking-[0.22em] uppercase text-[#F7F3EC]/45 mt-6 mb-2">{t.struggleLabel}</label>
+            <label className="block text-[10px] tracking-[0.22em] uppercase text-[#FFFFFF]/45 mt-6 mb-2">{t.struggleLabel}</label>
             <select value={form.wardrobe_challenge} onChange={set('wardrobe_challenge')} className={`${fieldCls(false)} appearance-none`}>
               <option value="" className="text-[#0E0E0E]">{t.choose}</option>
               {t.struggleOpts.map((o) => <option key={o} value={o} className="text-[#0E0E0E]">{o}</option>)}
             </select>
 
             <button onClick={submit} disabled={loading}
-              className="mt-8 w-full rounded-[2px] bg-[#F7F3EC] text-[#0E0E0E] text-[11px] tracking-[0.22em] uppercase font-medium py-[18px] hover:bg-white transition-colors duration-300 disabled:opacity-50">
+              className="mt-8 w-full rounded-[2px] bg-[#FFFFFF] text-[#0E0E0E] text-[11px] tracking-[0.22em] uppercase font-medium py-[18px] hover:bg-white transition-colors duration-300 disabled:opacity-50">
               {loading ? t.sending : t.cta}
             </button>
             {err.submit && <p className="text-red-400 text-[12px] mt-3 text-center">{err.submit}</p>}
-            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#F7F3EC]/40 mt-4"><Lock size={11} strokeWidth={1.5} /> {t.privacy}</p>
+            <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#FFFFFF]/40 mt-4"><Lock size={11} strokeWidth={1.5} /> {t.privacy}</p>
           </div>
         ) : (
-          <div className="mt-10 flex items-center justify-center gap-4 rounded-[2px] border border-[#F7F3EC]/15 py-8 px-6">
-            <span className="flex items-center justify-center w-11 h-11 rounded-full border border-[#F7F3EC]/30 text-[#F7F3EC] flex-shrink-0"><Check size={20} strokeWidth={1.5} /></span>
+          <div className="mt-10 flex items-center justify-center gap-4 rounded-[2px] border border-[#FFFFFF]/15 py-8 px-6">
+            <span className="flex items-center justify-center w-11 h-11 rounded-full border border-[#FFFFFF]/30 text-[#FFFFFF] flex-shrink-0"><Check size={20} strokeWidth={1.5} /></span>
             <div className="text-left">
-              <p className="font-serif text-[1.5rem] text-[#F7F3EC]">{t.doneTitle}</p>
-              <p className="text-[13.5px] text-[#F7F3EC]/60">{t.doneSub}</p>
+              <p className="font-serif text-[1.5rem] text-[#FFFFFF]">{t.doneTitle}</p>
+              <p className="text-[13.5px] text-[#FFFFFF]/60">{t.doneSub}</p>
             </div>
           </div>
         )}

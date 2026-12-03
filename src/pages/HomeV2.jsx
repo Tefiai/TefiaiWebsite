@@ -1,36 +1,23 @@
 import React from 'react';
 import MarketingLayout from '@/components/landing/v2/MarketingLayout';
-import HeroV2 from '@/components/landing/v2/HeroV2';
-import EditSection from '@/components/landing/v2/EditSection';
-import BrandStrip from '@/components/landing/v2/BrandStrip';
-import ConsultantShowcaseSection from '@/components/landing/v2/ConsultantShowcaseSection';
-import ClosetScannerSection from '@/components/landing/v2/ClosetScannerSection';
-import ColorAnalysisSection from '@/components/landing/v2/ColorAnalysisSection';
-import StyleAvatarSection from '@/components/landing/v2/StyleAvatarSection';
-import ShopSection from '@/components/landing/v2/ShopSection';
-import TrendsHomeSection from '@/components/landing/v2/TrendsHomeSection';
-import PricingSection from '@/components/landing/v2/PricingSection';
-import CTASection from '@/components/landing/v2/CTASection';
-import WaitlistSection from '@/components/landing/v2/WaitlistSection';
 import Reveal from '@/components/landing/v2/Reveal';
+import Hero from '@/components/landing/v4/Hero';
+import HowItWorks from '@/components/landing/v4/HowItWorks';
+import ColorAnalysis from '@/components/landing/v4/ColorAnalysis';
+import { BrandsRow, Pricing, CtaBanner } from '@/components/landing/v4/Sections';
 
-// Home: hero → the Tefi edit (editorial pause) → the brands you love → six numbered chapters
-// (01 Consultant · 02 Closet · 03 Colour · 04 Avatar · 05 Shopping · 06 Trends) → pricing and close.
+// Home (Dec 2026, tefi.app laptop mockup): hero with the live Tefi chat → the brands →
+// 2 How it works (the Tefi films as one chaptered demo) → 3 Free color analysis →
+// 4 Pricing (Premium · Plus · Free) → 5 closing CTA.
 export default function HomeV2() {
   return (
     <MarketingLayout>
-      <HeroV2 />
-      <Reveal variant="up"><EditSection /></Reveal>
-      <Reveal variant="up"><BrandStrip /></Reveal>
-      <Reveal variant="up"><ConsultantShowcaseSection /></Reveal>
-      <Reveal variant="up"><ClosetScannerSection /></Reveal>
-      <Reveal variant="up"><ColorAnalysisSection /></Reveal>
-      <Reveal variant="up"><StyleAvatarSection /></Reveal>
-      <Reveal variant="up"><ShopSection /></Reveal>
-      <Reveal variant="up"><TrendsHomeSection /></Reveal>
-      <Reveal variant="up"><PricingSection /></Reveal>
-      <Reveal variant="up"><CTASection /></Reveal>
-      <Reveal variant="up"><WaitlistSection /></Reveal>
+      <Hero />
+      <BrandsRow />
+      <Reveal variant="up"><HowItWorks /></Reveal>
+      <Reveal variant="up"><ColorAnalysis /></Reveal>
+      <Reveal variant="up"><Pricing /></Reveal>
+      <Reveal variant="up"><CtaBanner /></Reveal>
     </MarketingLayout>
   );
 }

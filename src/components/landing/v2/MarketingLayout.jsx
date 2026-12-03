@@ -1,15 +1,14 @@
 import React from 'react';
-import NavbarV2 from './NavbarV2';
-import FooterV2 from './FooterV2';
-import CinematicFX from './CinematicFX';
+import SiteHeader from '@/components/landing/v4/SiteHeader';
+import SiteFooter from '@/components/landing/v4/SiteFooter';
 
+// Site chrome (Dec 2026, tefi.app mockup): white sticky header + white footer on every page.
 export default function MarketingLayout({ children }) {
   return (
-    <div className="min-h-screen bg-[#F7F3EC] font-sans text-[#0E0E0E] antialiased">
-      <CinematicFX />
-      <NavbarV2 />
-      <main>{children}</main>
-      <FooterV2 />
+    <div className="min-h-screen bg-white font-sans text-black antialiased">
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+      <SiteFooter />
     </div>
   );
 }

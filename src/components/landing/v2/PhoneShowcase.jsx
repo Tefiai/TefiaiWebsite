@@ -59,7 +59,7 @@ function PhoneFrame({ children, className = '', delay = 0 }) {
       transition={{ duration: 0.9, ease, delay }}
       className={`relative w-[230px] sm:w-[248px] rounded-[2.4rem] bg-[#0B0B0A] p-2.5 shadow-[0_28px_56px_-36px_rgba(0,0,0,0.55)] border border-white/8 ${className}`}
     >
-      <div className="rounded-[2rem] overflow-hidden bg-[#F7F3EC] aspect-[9/19] relative">
+      <div className="rounded-[2rem] overflow-hidden bg-[#FFFFFF] aspect-[9/19] relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#0B0B0A] rounded-b-2xl z-20" />
         {children}
       </div>
@@ -75,9 +75,9 @@ export default function PhoneShowcase() {
   const avoid = ['#4A6FA5', '#C0426A', '#3FAE7A'];
 
   return (
-    <section id="showcase" className="bg-[#F7F3EC] py-10 sm:py-16 px-4 sm:px-8">
+    <section id="showcase" className="bg-[#FFFFFF] py-10 sm:py-16 px-4 sm:px-8">
       <div className="max-w-[1320px] mx-auto rounded-[6px]  bg-[#121211] overflow-hidden relative">
-        {/* glow */}
+        {/* glow */}
 
         <div className="relative px-6 sm:px-12 pt-14 pb-4 text-center max-w-2xl mx-auto">
           <span className="text-[11px] tracking-[0.3em] uppercase text-[#B5AC9F]">{t.eyebrow}</span>
@@ -153,7 +153,7 @@ export default function PhoneShowcase() {
                 </div>
               </div>
               <div className="mx-4 my-4 rounded-[2px] bg-[#0E0E0E] text-center py-2.5">
-                <span className="text-[10px] tracking-[0.16em] uppercase text-[#F7F3EC] font-medium">{t.apply}</span>
+                <span className="text-[10px] tracking-[0.16em] uppercase text-[#FFFFFF] font-medium">{t.apply}</span>
               </div>
             </div>
           </PhoneFrame>

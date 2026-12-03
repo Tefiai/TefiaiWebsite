@@ -53,7 +53,7 @@ export default function ClosetScanUI() {
         <div className="flex items-center justify-between px-6 py-4 bg-[#121211]">
           <div className="flex items-center gap-2.5">
             <ScanLine size={15} className="text-[#DDD6CB]" />
-            <span className="text-[12px] tracking-[0.15em] uppercase text-[#F7F3EC] font-medium">Closet Intelligence</span>
+            <span className="text-[12px] tracking-[0.15em] uppercase text-[#FFFFFF] font-medium">Closet Intelligence</span>
           </div>
           <span className="flex items-center gap-1.5 text-[10px] tracking-[0.12em] uppercase text-[#9FE1CB]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#5DCAA5]" /> Live
@@ -61,7 +61,7 @@ export default function ClosetScanUI() {
         </div>
 
         {/* Scan strip */}
-        <div className="relative h-[92px] bg-gradient-to-r from-[#EFEAE2] to-[#E2DCD2] overflow-hidden border-b border-[#1A1918]/6">
+        <div className="relative h-[92px] bg-gradient-to-r from-[#FAFAF9] to-[#E2DCD2] overflow-hidden border-b border-[#1A1918]/6">
           <div className="absolute inset-0 flex items-center gap-2 px-5 opacity-70">
             {['#B8946A', '#EFE7DA', '#1C1A17', '#CBB08A', '#5C5147', '#E7D3CB', '#9A7748', '#3A342D', '#D9C7BE'].map((c, i) => (
               <span key={i} className="h-14 rounded-md flex-shrink-0" style={{ width: 26 + (i % 3) * 8, background: c }} />
@@ -98,7 +98,7 @@ export default function ClosetScanUI() {
             {CATEGORIES.map((c, i) => (
               <div key={c.label} className="flex items-center gap-3">
                 <span className="w-[74px] text-[11px] text-[#2E2D2A] flex-shrink-0">{c.label}</span>
-                <span className="flex-1 h-2 rounded-full bg-[#EFEAE2] overflow-hidden">
+                <span className="flex-1 h-2 rounded-full bg-[#FAFAF9] overflow-hidden">
                   <span
                     className="block h-full rounded-full"
                     style={{
@@ -130,7 +130,7 @@ export default function ClosetScanUI() {
             {CHIPS.map((chip, i) => (
               <span
                 key={chip}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F3EC] border border-[#1A1918]/8 px-3 py-1.5 text-[11px] text-[#0E0E0E]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#1A1918]/8 px-3 py-1.5 text-[11px] text-[#0E0E0E]"
                 style={{ opacity: live ? 1 : 0, transform: live ? 'translateY(0)' : 'translateY(6px)', transition: `all 0.5s ease ${0.5 + i * 0.09}s` }}
               >
                 <Check size={11} className="text-[#5DCAA5]" /> {chip}
@@ -140,7 +140,7 @@ export default function ClosetScanUI() {
         </div>
 
         {/* footer */}
-        <div className="flex items-center justify-between px-6 py-3.5 bg-[#F7F3EC] border-t border-[#1A1918]/6 text-[11px] text-[#807A71]">
+        <div className="flex items-center justify-between px-6 py-3.5 bg-[#FFFFFF] border-t border-[#1A1918]/6 text-[11px] text-[#807A71]">
           <span>Scan completed 2 days ago</span>
           <span className="text-[#6E6457]">432 items · fully organized</span>
         </div>

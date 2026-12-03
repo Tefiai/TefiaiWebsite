@@ -35,7 +35,7 @@ export default function VirtualTryOn() {
       />
 
       {/* Studio */}
-      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="The Studio" title="Your personal try-on studio." sub="Swap pieces, change the scene, and see realistic results instantly." />
 
@@ -46,7 +46,7 @@ export default function VirtualTryOn() {
                 {/* scene toggles */}
                 <div className="flex flex-wrap gap-2 mb-4">
                   {SCENES.map((s) => (
-                    <button key={s} onClick={() => setScene(s)} className={`rounded-full px-4 py-2 text-[11px] tracking-[0.06em] transition-colors ${scene === s ? 'bg-[#F7F3EC] text-[#0E0E0E] font-semibold' : 'bg-white/8 text-white/60 hover:text-white'}`}>{s}</button>
+                    <button key={s} onClick={() => setScene(s)} className={`rounded-full px-4 py-2 text-[11px] tracking-[0.06em] transition-colors ${scene === s ? 'bg-[#FFFFFF] text-[#0E0E0E] font-semibold' : 'bg-white/8 text-white/60 hover:text-white'}`}>{s}</button>
                   ))}
                 </div>
                 <div className="relative rounded-[4px] overflow-hidden aspect-[4/5] sm:aspect-[16/12]">
@@ -74,14 +74,14 @@ export default function VirtualTryOn() {
                 <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E6457] mb-4">Categories</p>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((c) => (
-                    <button key={c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-[12px] transition-colors ${cat === c ? 'bg-[#0E0E0E] text-white' : 'bg-[#F7F3EC] text-[#5E5A54] hover:bg-[#EFEAE2]'}`}>{c}</button>
+                    <button key={c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-[12px] transition-colors ${cat === c ? 'bg-[#0E0E0E] text-white' : 'bg-[#FFFFFF] text-[#5E5A54] hover:bg-[#FAFAF9]'}`}>{c}</button>
                   ))}
                 </div>
 
                 <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E6457] mt-8 mb-4">Actions</p>
                 <div className="space-y-2.5">
                   {ACTIONS.map(({ icon: Icon, label }) => (
-                    <button key={label} className="w-full flex items-center gap-3 rounded-[4px] border border-[#1A1918]/10 px-4 py-3.5 text-[13.5px] text-[#0E0E0E] hover:border-[#6E6457] hover:bg-[#F7F3EC] transition-colors">
+                    <button key={label} className="w-full flex items-center gap-3 rounded-[4px] border border-[#1A1918]/10 px-4 py-3.5 text-[13.5px] text-[#0E0E0E] hover:border-[#6E6457] hover:bg-[#FFFFFF] transition-colors">
                       <Icon size={16} className="text-[#6E6457]" /> {label}
                     </button>
                   ))}
@@ -93,7 +93,7 @@ export default function VirtualTryOn() {
       </section>
 
       {/* Try trends on you */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="On you" title="Try trends on you." sub="See this season's biggest looks rendered on your digital image." />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-12">
@@ -112,7 +112,7 @@ export default function VirtualTryOn() {
       </section>
 
       {/* Two explainer cards */}
-      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto grid md:grid-cols-2 gap-5">
           <Reveal>
             <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-9 h-full">

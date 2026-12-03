@@ -84,7 +84,7 @@ export default function StyleAvatar() {
       />
 
       {/* Builder */}
-      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.builderEyebrow} title={t.builderTitle} sub={t.builderSub} />
 
@@ -172,7 +172,7 @@ export default function StyleAvatar() {
       </section>
 
       {/* Avatar types */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto text-center">
           <SectionHeading eyebrow={t.typesEyebrow} title={t.typesTitle} sub={t.typesSub} />
           <div className="flex flex-wrap justify-center gap-3 mt-12">

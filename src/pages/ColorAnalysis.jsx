@@ -85,7 +85,7 @@ export default function ColorAnalysis() {
       />
 
       {/* Skin tone & undertone intelligence */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.toneEyebrow} title={t.toneTitle} sub={t.toneSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
@@ -103,7 +103,7 @@ export default function ColorAnalysis() {
       </section>
 
       {/* Your best colors */}
-      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <SectionHeading eyebrow={t.palEyebrow} title={t.palTitle} sub={t.palSub} />
           <div className="mt-12 space-y-8 bg-white rounded-[6px] border border-[#1A1918]/6 p-8 sm:p-12">
@@ -118,7 +118,7 @@ export default function ColorAnalysis() {
       </section>
 
       {/* Jewelry & makeup intelligence */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.intelEyebrow} title={t.intelTitle} sub={t.intelSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">

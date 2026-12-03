@@ -43,7 +43,7 @@ export default function Trends() {
       />
 
       {/* The season's six */}
-      <section className="bg-[#F7F3EC] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <Head n="01" eyebrow="This season" title="Six trends, scored against you." sub="Every trend is matched to your personal style identity — with exactly how to wear it." />
           <div className="mt-14 grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-12 sm:gap-x-6">
@@ -70,7 +70,7 @@ export default function Trends() {
       </section>
 
       {/* The filter */}
-      <section className="bg-[#EFEAE2] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <Head n="02" eyebrow="The filter" title="For you, and not for you." sub="Tefi separates signal from noise — championing what works for you, quietly screening out what doesn't." />
           <div className="mt-12 grid md:grid-cols-2 gap-x-14 gap-y-10">
@@ -87,7 +87,7 @@ export default function Trends() {
       </section>
 
       {/* Shop the trend */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
             <Head n="03" eyebrow="Shop the trend" title="From the brands you already love." />

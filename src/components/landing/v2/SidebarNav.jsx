@@ -22,7 +22,7 @@ export default function SidebarNav() {
   const navigate = useNavigate();
   return (
     <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#0F0F0E] border-r border-white/8 px-5 py-7 flex flex-col">
-      <button onClick={() => navigate('/')} aria-label="Tefi — home" className="mb-9 px-2 text-[#F7F3EC]">
+      <button onClick={() => navigate('/')} aria-label="Tefi — home" className="mb-9 px-2 text-[#FFFFFF]">
         <TefiLogo title="" className="block w-[48px] h-auto" />
       </button>
 

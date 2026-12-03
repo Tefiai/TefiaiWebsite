@@ -17,7 +17,7 @@ export default function TryOnSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="virtual-try-on" className="bg-[#F7F3EC] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
+    <section id="virtual-try-on" className="bg-[#FFFFFF] py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[600px_1fr] gap-12 lg:gap-16 items-center">
         {/* Side video — the same hero background clip, in the house frame */}
         <div className="relative">

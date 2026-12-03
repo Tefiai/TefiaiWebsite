@@ -106,7 +106,7 @@ export function TrendCard({ trend, index = 0, detailed = false }) {
     >
       <div className="aspect-[4/5] overflow-hidden relative">
         <img src={trend.img} alt={trend.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-        <span className="absolute top-4 left-4 bg-[#F7F3EC]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0E0E0E]">
+        <span className="absolute top-4 left-4 bg-[#FFFFFF]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#0E0E0E]">
           {trend.match}% match
         </span>
       </div>
@@ -116,7 +116,7 @@ export function TrendCard({ trend, index = 0, detailed = false }) {
         {detailed && trend.how && (
           <p className="text-[12.5px] text-[#807A71] leading-[1.6] mt-3"><b className="text-[#6E6457]">How to wear it:</b> {trend.how}</p>
         )}
-        <div className="mt-4 h-1.5 rounded-full bg-[#EFEAE2] overflow-hidden">
+        <div className="mt-4 h-1.5 rounded-full bg-[#FAFAF9] overflow-hidden">
           <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${trend.match}%` }} />
         </div>
         <button className="mt-5 text-[11px] tracking-[0.14em] uppercase text-[#6E6457] hover:text-[#0E0E0E] transition-colors self-start inline-flex items-center gap-1.5">
@@ -147,14 +147,14 @@ export function DashboardMetricCard({ label, value, status, accent = '#6E6457' }
 // outer rules; columns after the first add their own left rule. The featured plan is black.
 export function PricingCard({ plan, index = 0 }) {
   const dark = plan.highlight;
-  const rule = dark ? 'border-[#F7F3EC]/10' : 'border-[#0E0E0E]/10';
+  const rule = dark ? 'border-[#FFFFFF]/10' : 'border-[#0E0E0E]/10';
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 1.1, ease, delay: index * 0.1 }}
-      className={`relative h-full flex flex-col px-7 sm:px-9 pt-9 pb-10 ${index > 0 ? 'border-t md:border-t-0 md:border-l border-[#0E0E0E]/12' : ''} ${dark ? 'bg-[#0E0E0E] text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}
+      className={`relative h-full flex flex-col px-7 sm:px-9 pt-9 pb-10 ${index > 0 ? 'border-t md:border-t-0 md:border-l border-[#0E0E0E]/12' : ''} ${dark ? 'bg-[#0E0E0E] text-[#FFFFFF]' : 'text-[#0E0E0E]'}`}
     >
       <div className="flex items-center justify-between gap-4">
         <h3 className="text-[11px] tracking-[0.26em] uppercase">{plan.name}</h3>
@@ -162,11 +162,11 @@ export function PricingCard({ plan, index = 0 }) {
       </div>
       <div className="mt-8 flex items-end gap-2">
         <span className="font-serif text-[3.6rem] leading-[0.9]">{plan.price}</span>
-        <span className={`text-[12px] mb-1.5 ${dark ? 'text-[#F7F3EC]/50' : 'text-[#807A71]'}`}>{plan.cadence}</span>
+        <span className={`text-[12px] mb-1.5 ${dark ? 'text-[#FFFFFF]/50' : 'text-[#807A71]'}`}>{plan.cadence}</span>
       </div>
       <ul className={`mt-9 flex-1 border-b ${rule}`}>
         {plan.features.map((f) => (
-          <li key={f} className={`border-t ${rule} py-3 text-[13.5px] leading-[1.5] ${dark ? 'text-[#F7F3EC]/75' : 'text-[#5E5A54]'}`}>{f}</li>
+          <li key={f} className={`border-t ${rule} py-3 text-[13.5px] leading-[1.5] ${dark ? 'text-[#FFFFFF]/75' : 'text-[#5E5A54]'}`}>{f}</li>
         ))}
       </ul>
       <div className="mt-9">

@@ -45,17 +45,17 @@ export default function BrandStrip({ dark = false }) {
   const { lang } = useLang();
   const t = copy[lang] || copy.en;
   return (
-    <section aria-label={t.eyebrow} className={`${dark ? 'bg-[#0E0E0E]' : 'bg-[#EFEAE2]'} py-14 sm:py-16 px-6 sm:px-10`}>
+    <section aria-label={t.eyebrow} className={`${dark ? 'bg-[#0E0E0E]' : 'bg-[#FAFAF9]'} py-14 sm:py-16 px-6 sm:px-10`}>
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-6 mb-10 sm:mb-12">
           <p className={`flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase ${dark ? 'text-[#B5AC9F]' : 'text-[#6E6457]'}`}>
-            <span className={`w-6 h-px ${dark ? 'bg-[#F7F3EC]/30' : 'bg-[#0E0E0E]/30'}`} />{t.eyebrow}
+            <span className={`w-6 h-px ${dark ? 'bg-[#FFFFFF]/30' : 'bg-[#0E0E0E]/30'}`} />{t.eyebrow}
           </p>
-          <p className={`font-serif italic font-normal text-[1.25rem] ${dark ? 'text-[#F7F3EC]/80' : 'text-[#2E2D2A]'}`}>{t.line}</p>
+          <p className={`font-serif italic font-normal text-[1.25rem] ${dark ? 'text-[#FFFFFF]/80' : 'text-[#2E2D2A]'}`}>{t.line}</p>
         </div>
         <div className="sm:hidden"><BrandLogos dark={dark} scale={0.82} className="!gap-x-9 !gap-y-7" /></div>
         <div className="hidden sm:block"><BrandLogos dark={dark} /></div>
-        <p className={`mt-10 text-[10px] tracking-[0.06em] ${dark ? 'text-[#F7F3EC]/30' : 'text-[#0E0E0E]/35'}`}>{t.note}</p>
+        <p className={`mt-10 text-[10px] tracking-[0.06em] ${dark ? 'text-[#FFFFFF]/30' : 'text-[#0E0E0E]/35'}`}>{t.note}</p>
       </div>
     </section>
   );

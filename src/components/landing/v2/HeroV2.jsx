@@ -65,7 +65,7 @@ const copy = {
 };
 
 const ease = [0.16, 1, 0.3, 1];
-const BONE = '247,243,236';
+const BONE = '255,255,255';
 
 // The film is 864×496 — beautiful on a wide screen, but a phone would stretch it ~5×.
 // Phones get an HD still instead (and never download the film).
@@ -89,12 +89,12 @@ export default function HeroV2() {
   const seeIt = () => document.getElementById('consultant')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
-    <section className="relative overflow-hidden lg:min-h-[100vh] flex flex-col lg:justify-center bg-[#F7F3EC]">
+    <section className="relative overflow-hidden lg:min-h-[100vh] flex flex-col lg:justify-center bg-[#FFFFFF]">
       {/* Phone: an HD editorial still, edge to edge, the type below it on bone */}
-      <div className="lg:hidden relative aspect-[4/5] overflow-hidden bg-[#EFEAE2]">
+      <div className="lg:hidden relative aspect-[4/5] overflow-hidden bg-[#FAFAF9]">
         <img src="/ui/hero-mobile.jpg" alt="" fetchpriority="high" className="w-full h-full object-cover object-top animate-drift" />
         <div className="absolute inset-x-0 top-0 h-32 pointer-events-none" style={{ background: `linear-gradient(to bottom, rgba(${BONE},0.6), transparent)` }} />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F7F3EC] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFFFFF] to-transparent pointer-events-none" />
       </div>
 
       {/* Desktop: the editorial film — beige set, neutral wardrobe, already in the brand palette */}
@@ -124,7 +124,7 @@ export default function HeroV2() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.5 }} className="mt-8 max-w-[500px] text-[15px] sm:text-[16px] leading-[1.75] text-[#5E5A54]">{t.sub}</motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.62 }} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <button onClick={() => navigate('/onboarding')} className="group inline-flex items-center gap-3 rounded-[2px] bg-[#0E0E0E] text-[#F7F3EC] text-[11px] tracking-[0.22em] uppercase font-medium px-9 py-[18px] hover:bg-[#2E2D2A] transition-colors duration-300">
+            <button onClick={() => navigate('/onboarding')} className="group inline-flex items-center gap-3 rounded-[2px] bg-[#0E0E0E] text-[#FFFFFF] text-[11px] tracking-[0.22em] uppercase font-medium px-9 py-[18px] hover:bg-[#2E2D2A] transition-colors duration-300">
               {t.cta} <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
             </button>
             <button onClick={seeIt} className="text-[11px] tracking-[0.22em] uppercase text-[#0E0E0E] border-b border-[#0E0E0E]/40 pb-1 hover:border-[#0E0E0E] transition-colors duration-300">
@@ -138,7 +138,7 @@ export default function HeroV2() {
       </div>
 
       {/* the four disciplines — an index strip on bone, hairline-ruled, type only */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.9 }} className="relative z-10 lg:absolute lg:inset-x-0 lg:bottom-0 bg-[#F7F3EC] lg:bg-[#F7F3EC]/90 lg:backdrop-blur-md border-t border-b lg:border-b-0 border-[#0E0E0E]/10">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.9 }} className="relative z-10 lg:absolute lg:inset-x-0 lg:bottom-0 bg-[#FFFFFF] lg:bg-[#FFFFFF]/90 lg:backdrop-blur-md border-t border-b lg:border-b-0 border-[#0E0E0E]/10">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-2 lg:grid-cols-4">
           {t.chips.map(({ icon: Icon, label, sub }, i) => (
             <div key={label} className={`py-5 lg:py-6 ${i % 2 ? 'pl-5' : 'pr-5'} lg:px-6 lg:first:pl-0 ${i > 0 ? 'lg:border-l' : ''} ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} border-[#0E0E0E]/10`}>
@@ -156,10 +156,10 @@ export default function HeroV2() {
           A lanczos-upscaled cut (1168×672) so it stays crisp on 3× screens. */}
       {!desktop && (
         <div className="relative pt-10 pb-2">
-          <div className="relative overflow-hidden bg-[#EFEAE2]" style={{ aspectRatio: '1168 / 672' }}>
+          <div className="relative overflow-hidden bg-[#FAFAF9]" style={{ aspectRatio: '1168 / 672' }}>
             <LazyVideo src="/video/hero-film-m.mp4" poster="/video/poster-hero-film-m.jpg" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(14,14,14,0.42), rgba(14,14,14,0) 52%)' }} />
-            <p className="absolute left-6 right-6 bottom-4 font-serif italic font-normal text-[1.45rem] leading-tight text-[#F7F3EC]">{t.line}</p>
+            <p className="absolute left-6 right-6 bottom-4 font-serif italic font-normal text-[1.45rem] leading-tight text-[#FFFFFF]">{t.line}</p>
           </div>
           <div className="px-6"><Caption n="Fig. 00">{t.film}</Caption></div>
         </div>

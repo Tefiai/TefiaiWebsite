@@ -17,10 +17,10 @@ export default function ConsultantShowcaseSection() {
     <section id="consultant" className="relative bg-[#0E0E0E] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
       <div className="relative max-w-[1100px] mx-auto text-center">
         <p className="inline-flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#B5AC9F]">
-          <span className="text-[#F7F3EC]/80">01</span><span className="w-6 h-px bg-[#B5AC9F]/50" />{t.eyebrow}
+          <span className="text-[#FFFFFF]/80">01</span><span className="w-6 h-px bg-[#B5AC9F]/50" />{t.eyebrow}
         </p>
-        <h2 className="font-serif text-[2.3rem] sm:text-[3.6rem] leading-[1.05] text-[#F7F3EC] mt-6 max-w-3xl mx-auto text-balance">{t.title}</h2>
-        <p className="text-[#F7F3EC]/60 text-[15px] sm:text-[16px] leading-[1.75] mt-6 max-w-xl mx-auto">{t.sub}</p>
+        <h2 className="font-serif text-[2.3rem] sm:text-[3.6rem] leading-[1.05] text-[#FFFFFF] mt-6 max-w-3xl mx-auto text-balance">{t.title}</h2>
+        <p className="text-[#FFFFFF]/60 text-[15px] sm:text-[16px] leading-[1.75] mt-6 max-w-xl mx-auto">{t.sub}</p>
 
         {/* film shown at its native 864px so it stays crisp */}
         <div className="mt-14 mx-auto max-w-[864px] text-left">

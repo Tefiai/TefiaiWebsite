@@ -8,7 +8,7 @@ export default function ImageAnalysisOverlay({ labels = [], score }) {
       {/* corner brackets */}
       <div className="absolute inset-5 pointer-events-none">
         {['top-0 left-0 border-t-2 border-l-2', 'top-0 right-0 border-t-2 border-r-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((p, i) => (
-          <span key={i} className={`absolute w-7 h-7 border-[#F7F3EC]/80 ${p}`} />
+          <span key={i} className={`absolute w-7 h-7 border-[#FFFFFF]/80 ${p}`} />
         ))}
       </div>
 
@@ -22,7 +22,7 @@ export default function ImageAnalysisOverlay({ labels = [], score }) {
           initial={{ opacity: 0, x: i % 2 ? 14 : -14 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.6 + i * 0.18 }}
-          className={`absolute ${l.pos} bg-[#F7F3EC]/90 backdrop-blur-md rounded-full pl-2.5 pr-4 py-1.5 flex items-center gap-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]`}
+          className={`absolute ${l.pos} bg-[#FFFFFF]/90 backdrop-blur-md rounded-full pl-2.5 pr-4 py-1.5 flex items-center gap-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]`}
         >
           <span className="w-2 h-2 rounded-full bg-[#A89784]" />
           <span className="text-[10px] tracking-[0.04em] text-[#5E5A54]"><b className="text-[#0E0E0E] font-semibold">{l.k}:</b> {l.v}</span>

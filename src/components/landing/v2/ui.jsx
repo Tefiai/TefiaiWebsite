@@ -13,8 +13,8 @@ export function TextLink({ children, to, onClick, light = false, className = '' 
     if (to) navigate(to);
   };
   return (
-    <button onClick={handle} className={`group inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase ${light ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'} ${className}`}>
-      <span className={`pb-1.5 border-b transition-colors duration-300 ${light ? 'border-[#F7F3EC]/40 group-hover:border-[#F7F3EC]' : 'border-[#0E0E0E]/35 group-hover:border-[#0E0E0E]'}`}>{children}</span>
+    <button onClick={handle} className={`group inline-flex items-center gap-3 text-[11px] tracking-[0.22em] uppercase ${light ? 'text-[#FFFFFF]' : 'text-[#0E0E0E]'} ${className}`}>
+      <span className={`pb-1.5 border-b transition-colors duration-300 ${light ? 'border-[#FFFFFF]/40 group-hover:border-[#FFFFFF]' : 'border-[#0E0E0E]/35 group-hover:border-[#0E0E0E]'}`}>{children}</span>
       <ArrowRight size={13} strokeWidth={1.25} className="-mt-1.5 transition-transform duration-300 group-hover:translate-x-1" />
     </button>
   );
@@ -23,9 +23,9 @@ export function TextLink({ children, to, onClick, light = false, className = '' 
 // Editorial caption under a film or photograph: number · hairline · line.
 export function Caption({ n, children, light = false, className = '' }) {
   return (
-    <p className={`mt-4 flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase ${light ? 'text-[#F7F3EC]/50' : 'text-[#807A71]'} ${className}`}>
-      {n && <span className={`shrink-0 whitespace-nowrap ${light ? 'text-[#F7F3EC]/80' : 'text-[#0E0E0E]'}`}>{n}</span>}
-      <span className={`shrink-0 w-6 h-px ${light ? 'bg-[#F7F3EC]/30' : 'bg-[#0E0E0E]/25'}`} />
+    <p className={`mt-4 flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase ${light ? 'text-[#FFFFFF]/50' : 'text-[#807A71]'} ${className}`}>
+      {n && <span className={`shrink-0 whitespace-nowrap ${light ? 'text-[#FFFFFF]/80' : 'text-[#0E0E0E]'}`}>{n}</span>}
+      <span className={`shrink-0 w-6 h-px ${light ? 'bg-[#FFFFFF]/30' : 'bg-[#0E0E0E]/25'}`} />
       <span>{children}</span>
     </p>
   );
@@ -58,17 +58,18 @@ export function Btn({ children, to, onClick, variant = 'dark', className = '' })
     if (onClick) return onClick();
     if (to) navigate(to);
   };
+  // Pill buttons, matching the home page (Dec 2026 web v4).
   const styles = {
-    dark: 'bg-[#0E0E0E] text-[#F7F3EC] hover:bg-[#2E2D2A]',
-    gold: 'bg-[#F7F3EC] text-[#0E0E0E] hover:bg-white',
-    outline: 'border border-[#0E0E0E]/35 text-[#0E0E0E] hover:bg-[#0E0E0E] hover:text-[#F7F3EC] hover:border-[#0E0E0E]',
-    light: 'bg-white text-[#0E0E0E] hover:bg-[#0E0E0E] hover:text-[#F7F3EC] border border-[#0E0E0E]/10',
-    ghostLight: 'border border-[#F7F3EC]/40 text-[#F7F3EC] hover:bg-[#F7F3EC] hover:text-[#0E0E0E]',
+    dark: 'bg-black text-white border border-black hover:bg-[#262626]',
+    gold: 'bg-white text-black border border-white hover:bg-[#F3EFE9] hover:border-[#F3EFE9]',
+    outline: 'border-[1.5px] border-black text-black hover:bg-black hover:text-white',
+    light: 'bg-white text-black hover:bg-black hover:text-white border-[1.5px] border-black',
+    ghostLight: 'border border-white text-white hover:bg-white/10',
   };
   return (
     <button
       onClick={handle}
-      className={`inline-flex items-center justify-center rounded-[2px] text-[11px] tracking-[0.22em] uppercase font-medium px-8 py-4 transition-colors duration-300 ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full text-[15px] font-medium h-[52px] px-8 whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] ${styles[variant]} ${className}`}
     >
       {children}
     </button>

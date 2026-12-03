@@ -23,7 +23,7 @@ export default function StyleAvatarSection() {
   const a = ARCHETYPES[i];
 
   return (
-    <section id="style-avatar" className="bg-[#F7F3EC] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
+    <section id="style-avatar" className="bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[1fr_560px] gap-14 lg:gap-20 items-center">
         <div>
           <p className="flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#6E6457]">

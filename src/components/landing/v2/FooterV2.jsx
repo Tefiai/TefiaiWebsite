@@ -48,18 +48,18 @@ export default function FooterV2() {
     else navigate(WAITLIST_LINK.pathname, { state: WAITLIST_LINK.state });
   };
   return (
-    <footer className="bg-[#0E0E0E] text-[#F7F3EC] border-t border-[#F7F3EC]/[0.08]">
+    <footer className="bg-[#0E0E0E] text-[#FFFFFF] border-t border-[#FFFFFF]/[0.08]">
       <div className="max-w-[1340px] mx-auto px-6 sm:px-10 pt-20 pb-10">
         <div className="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12">
           <div>
-            <Link to="/" aria-label="Tefi — home" className="inline-block text-[#F7F3EC]">
+            <Link to="/" aria-label="Tefi — home" className="inline-block text-[#FFFFFF]">
               <TefiLogo title="" className="block w-[104px] h-auto" />
             </Link>
-            <p className="font-serif italic font-normal text-[1.35rem] text-[#F7F3EC]/85 mt-6">{t.line}</p>
-            <p className="text-[#F7F3EC]/45 text-[13px] leading-[1.75] mt-4 max-w-[300px]">{t.tag}</p>
+            <p className="font-serif italic font-normal text-[1.35rem] text-[#FFFFFF]/85 mt-6">{t.line}</p>
+            <p className="text-[#FFFFFF]/45 text-[13px] leading-[1.75] mt-4 max-w-[300px]">{t.tag}</p>
             <button
               onClick={goWaitlist}
-              className="mt-7 inline-flex rounded-[2px] bg-[#F7F3EC] text-[#0E0E0E] text-[10.5px] tracking-[0.22em] uppercase font-medium px-7 py-3.5 hover:bg-white transition-colors duration-300"
+              className="mt-7 inline-flex rounded-[2px] bg-[#FFFFFF] text-[#0E0E0E] text-[10.5px] tracking-[0.22em] uppercase font-medium px-7 py-3.5 hover:bg-white transition-colors duration-300"
             >
               {t.join}
             </button>
@@ -70,12 +70,12 @@ export default function FooterV2() {
               <p className="text-[10px] tracking-[0.26em] uppercase text-[#B5AC9F] mb-5">{col.title}</p>
               <ul className="space-y-3">
                 {col.static
-                  ? col.static.map((l) => <li key={l}><span className="text-[13.5px] text-[#F7F3EC]/45">{l}</span></li>)
+                  ? col.static.map((l) => <li key={l}><span className="text-[13.5px] text-[#FFFFFF]/45">{l}</span></li>)
                   : col.links.map(([label, href]) => (
                     <li key={label}>
                       {href === '/#waitlist'
-                        ? <button onClick={goWaitlist} className="text-[13.5px] text-[#F7F3EC]/60 hover:text-[#F7F3EC] transition-colors">{label}</button>
-                        : <Link to={href} className="text-[13.5px] text-[#F7F3EC]/60 hover:text-[#F7F3EC] transition-colors">{label}</Link>}
+                        ? <button onClick={goWaitlist} className="text-[13.5px] text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">{label}</button>
+                        : <Link to={href} className="text-[13.5px] text-[#FFFFFF]/60 hover:text-[#FFFFFF] transition-colors">{label}</Link>}
                     </li>
                   ))}
               </ul>
@@ -84,15 +84,15 @@ export default function FooterV2() {
         </div>
 
         {/* the sign-off — the wordmark at full width, true board hairlines */}
-        <div className="mt-20 sm:mt-24 text-[#F7F3EC]" aria-hidden="true">
+        <div className="mt-20 sm:mt-24 text-[#FFFFFF]" aria-hidden="true">
           <TefiLogo variant="wordmark" optical="display" title="" className="block w-full h-auto" />
         </div>
 
-        <div className="mt-10 sm:mt-12 pt-7 border-t border-[#F7F3EC]/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-          <p className="text-[11px] tracking-[0.08em] text-[#F7F3EC]/35">© 2026 Tefi International, S.A. {t.rights}</p>
+        <div className="mt-10 sm:mt-12 pt-7 border-t border-[#FFFFFF]/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <p className="text-[11px] tracking-[0.08em] text-[#FFFFFF]/35">© 2026 Tefi International, S.A. {t.rights}</p>
           <button
             onClick={goWaitlist}
-            className="text-[10.5px] tracking-[0.22em] uppercase text-[#B5AC9F] hover:text-[#F7F3EC] transition-colors">
+            className="text-[10.5px] tracking-[0.22em] uppercase text-[#B5AC9F] hover:text-[#FFFFFF] transition-colors">
             {t.join} →
           </button>
         </div>

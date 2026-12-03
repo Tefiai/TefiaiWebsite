@@ -16,7 +16,7 @@ export default function PageNotFound() {
   const t = copy[lang] || copy.en;
   const { pathname } = useLocation();
   return (
-    <div className="min-h-screen bg-[#F7F3EC] text-[#0E0E0E] flex items-center justify-center px-6 py-24 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E0E0E] flex items-center justify-center px-6 py-24 relative overflow-hidden">
       <div className="relative max-w-[560px] text-center">
         <Link to="/" aria-label="Tefi — home" className="inline-block mb-12 text-[#0E0E0E]">
           <TefiLogo title="" className="block w-[72px] h-auto" />

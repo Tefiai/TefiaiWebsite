@@ -47,10 +47,10 @@ export default function TrendsHomeSection() {
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div className="max-w-[640px]">
           <p className="flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#B5AC9F]">
-            <span className="text-[#F7F3EC]/80">06</span><span className="w-6 h-px bg-[#B5AC9F]/50" />{t.eyebrow}
+            <span className="text-[#FFFFFF]/80">06</span><span className="w-6 h-px bg-[#B5AC9F]/50" />{t.eyebrow}
           </p>
-          <h2 className="font-serif text-[2.1rem] sm:text-[2.9rem] leading-[1.08] text-[#F7F3EC] mt-6 text-balance">{t.title}</h2>
-          <p className="text-[#F7F3EC]/60 text-[15px] leading-[1.75] mt-6 max-w-[520px]">{t.sub}</p>
+          <h2 className="font-serif text-[2.1rem] sm:text-[2.9rem] leading-[1.08] text-[#FFFFFF] mt-6 text-balance">{t.title}</h2>
+          <p className="text-[#FFFFFF]/60 text-[15px] leading-[1.75] mt-6 max-w-[520px]">{t.sub}</p>
         </div>
         <TextLink to="/trends" light className="self-start lg:self-auto shrink-0">{t.cta}</TextLink>
       </div>
@@ -65,10 +65,10 @@ export default function TrendsHomeSection() {
                   <img src={x.img} alt={t.names[x.key]} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
                 </div>
                 <figcaption className="mt-4">
-                  <p className="font-serif text-[1.1rem] leading-snug text-[#F7F3EC]">{t.names[x.key]}</p>
+                  <p className="font-serif text-[1.1rem] leading-snug text-[#FFFFFF]">{t.names[x.key]}</p>
                   <p className="mt-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.18em] uppercase">
                     <span className="text-[#DDD6CB]">{x.match}% {t.forYou}</span>
-                    <span className="inline-flex items-center gap-1 text-[#F7F3EC]/40">{t.rising}<ArrowUpRight size={11} strokeWidth={1.5} /></span>
+                    <span className="inline-flex items-center gap-1 text-[#FFFFFF]/40">{t.rising}<ArrowUpRight size={11} strokeWidth={1.5} /></span>
                   </p>
                 </figcaption>
               </figure>
@@ -78,9 +78,9 @@ export default function TrendsHomeSection() {
       </div>
 
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
-        <div className="mt-14 border-t border-[#F7F3EC]/10 pt-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
-          <p className="text-[10px] tracking-[0.26em] uppercase text-[#F7F3EC]/40 shrink-0">{t.out}</p>
-          <p className="text-[13px] text-[#F7F3EC]/55 line-through decoration-[#F7F3EC]/25">{t.outList}</p>
+        <div className="mt-14 border-t border-[#FFFFFF]/10 pt-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+          <p className="text-[10px] tracking-[0.26em] uppercase text-[#FFFFFF]/40 shrink-0">{t.out}</p>
+          <p className="text-[13px] text-[#FFFFFF]/55 line-through decoration-[#FFFFFF]/25">{t.outList}</p>
         </div>
       </div>
     </section>

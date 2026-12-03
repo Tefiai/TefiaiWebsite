@@ -15,7 +15,7 @@ export default function ClosetScannerSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="closet" className="bg-[#F7F3EC] py-24 sm:py-32 px-6 sm:px-10">
+    <section id="closet" className="bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <Reveal>
           <p className="flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#6E6457]">
@@ -36,7 +36,7 @@ export default function ClosetScannerSection() {
 
         <Reveal delay={0.1}>
           {/* The scan, live — official product film: AI recognizing every piece in a real closet */}
-          <div className="relative rounded-[2px] overflow-hidden bg-[#EFEAE2]" style={{ aspectRatio: '864 / 496' }}>
+          <div className="relative rounded-[2px] overflow-hidden bg-[#FAFAF9]" style={{ aspectRatio: '864 / 496' }}>
             <LazyVideo src="/video/closet-scan-v4.mp4" poster="/video/poster-closet-scan-v4.jpg" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           <Caption n="Fig. 02">{t.caption}</Caption>

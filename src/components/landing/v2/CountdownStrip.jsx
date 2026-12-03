@@ -57,11 +57,11 @@ export default function CountdownStrip() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#DDD6CB]" />
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#DDD6CB] font-medium">{t.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-[2rem] sm:text-[2.7rem] leading-[1.08] text-[#F7F3EC] max-w-[520px]">{t.title}</h2>
+            <h2 className="font-serif text-[2rem] sm:text-[2.7rem] leading-[1.08] text-[#FFFFFF] max-w-[520px]">{t.title}</h2>
             <p className="mt-5 max-w-[440px] text-[14px] leading-[1.8] text-[#B5AC9F]">{t.sub}</p>
             <button
               onClick={() => navigate('/onboarding')}
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#F7F3EC] text-[#0E0E0E] text-[12px] tracking-[0.14em] uppercase font-medium px-8 py-4 hover:bg-white hover:-translate-y-0.5 transition-all duration-200"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] text-[#0E0E0E] text-[12px] tracking-[0.14em] uppercase font-medium px-8 py-4 hover:bg-white hover:-translate-y-0.5 transition-all duration-200"
             >
               {t.cta} <ArrowRight size={15} />
             </button>
@@ -75,7 +75,7 @@ export default function CountdownStrip() {
             className="grid grid-cols-4 gap-3 sm:gap-4"
           >
             {cells.map((v, i) => (
-              <div key={t.units[i]} className="rounded-[4px] border border-[#F7F3EC]/10 bg-[#F7F3EC]/[0.04] px-2 py-6 sm:py-8 text-center">
+              <div key={t.units[i]} className="rounded-[4px] border border-[#FFFFFF]/10 bg-[#FFFFFF]/[0.04] px-2 py-6 sm:py-8 text-center">
                 <div className="font-serif text-[2rem] sm:text-[3rem] leading-none text-[#DDD6CB] tabular-nums">
                   {String(v).padStart(2, '0')}
                 </div>

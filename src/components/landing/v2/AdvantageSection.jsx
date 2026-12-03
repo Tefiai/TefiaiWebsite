@@ -46,7 +46,7 @@ export default function AdvantageSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="advantage" className="bg-[#F7F3EC] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="advantage" className="bg-[#FFFFFF] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
           <span className="text-[11px] tracking-[0.3em] uppercase text-[#6E6457]">{t.eyebrow}</span>

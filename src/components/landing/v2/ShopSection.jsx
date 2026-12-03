@@ -56,13 +56,13 @@ export function PieceFigure({ img, brand, name, why, price, match, matchLabel = 
       </div>
       <figcaption className="mt-4">
         <div className="flex items-baseline justify-between gap-3">
-          <p className={`text-[9.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.24em] uppercase truncate ${dark ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}>{brand}</p>
+          <p className={`text-[9.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.24em] uppercase truncate ${dark ? 'text-[#FFFFFF]' : 'text-[#0E0E0E]'}`}>{brand}</p>
           <p className={`text-[10px] tracking-[0.18em] uppercase whitespace-nowrap ${dark ? 'text-[#DDD6CB]' : 'text-[#6E6457]'}`}>{match}%<span className="hidden sm:inline"> {matchLabel}</span></p>
         </div>
-        <p className={`font-serif text-[1.15rem] sm:text-[1.25rem] leading-snug mt-1.5 ${dark ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}>{name}</p>
-        <div className={`mt-2 flex items-baseline justify-between gap-3 border-t pt-2.5 ${dark ? 'border-[#F7F3EC]/10' : 'border-[#0E0E0E]/10'}`}>
-          <p className={`text-[12px] leading-snug ${dark ? 'text-[#F7F3EC]/50' : 'text-[#807A71]'}`}>{why}</p>
-          <p className={`text-[13px] whitespace-nowrap ${dark ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}>{price}</p>
+        <p className={`font-serif text-[1.15rem] sm:text-[1.25rem] leading-snug mt-1.5 ${dark ? 'text-[#FFFFFF]' : 'text-[#0E0E0E]'}`}>{name}</p>
+        <div className={`mt-2 flex items-baseline justify-between gap-3 border-t pt-2.5 ${dark ? 'border-[#FFFFFF]/10' : 'border-[#0E0E0E]/10'}`}>
+          <p className={`text-[12px] leading-snug ${dark ? 'text-[#FFFFFF]/50' : 'text-[#807A71]'}`}>{why}</p>
+          <p className={`text-[13px] whitespace-nowrap ${dark ? 'text-[#FFFFFF]' : 'text-[#0E0E0E]'}`}>{price}</p>
         </div>
       </figcaption>
     </figure>
@@ -74,7 +74,7 @@ export default function ShopSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="shopping" className="bg-[#EFEAE2] py-24 sm:py-32 px-6 sm:px-10">
+    <section id="shopping" className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-[620px]">

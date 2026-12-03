@@ -54,7 +54,7 @@ export default function TrendsSection() {
                 <div className="aspect-[4/5] overflow-hidden relative">
                   <img src={tr.img} alt={tr.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(18,18,17,0.85), transparent 55%)' }} />
-                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#F7F3EC]/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#0E0E0E]">
+                  <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF]/90 backdrop-blur-sm px-2.5 py-1 text-[10px] font-semibold text-[#0E0E0E]">
                     <TrendingUp size={11} /> {tr.rising}
                   </span>
                   <div className="absolute bottom-0 inset-x-0 p-4 flex items-end justify-between">

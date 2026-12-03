@@ -23,6 +23,7 @@ const Wardrobe = lazy(() => import('./pages/Wardrobe.jsx'));
 const ClosetScanner = lazy(() => import('./pages/ClosetScanner.jsx'));
 const Marketplace = lazy(() => import('./pages/Marketplace.jsx'));
 const Pricing = lazy(() => import('./pages/Pricing.jsx'));
+const Login = lazy(() => import('./pages/Login.jsx'));
 const Onboarding = lazy(() => import('./pages/Onboarding.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 
@@ -37,14 +38,14 @@ const REDIRECTS = {
   '/how-it-works': '/closet-scanner',
   '/community': '/',
   '/vision': '/',
-  '/early-access': { to: '/', state: { scrollTo: 'waitlist' } },
+  '/early-access': '/onboarding',
   '/dashboard': '/onboarding',
   '/profile': '/onboarding',
 };
 
 const Spinner = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-[#F4EFE8]">
-    <div className="w-6 h-6 border-2 border-[#A8874A]/30 border-t-[#A8874A] rounded-full animate-spin" />
+  <div className="fixed inset-0 flex items-center justify-center bg-white">
+    <div className="w-6 h-6 border-2 border-black/15 border-t-black rounded-full animate-spin" />
   </div>
 );
 
@@ -89,6 +90,7 @@ const AuthenticatedApp = () => {
               <Route path="/style-avatar" element={<StyleAvatar />} />
               <Route path="/closet-scanner" element={<ClosetScanner />} />
               <Route path="/pricing" element={<Pricing />} />
+              <Route path="/login" element={<Login />} />
               <Route path="/onboarding" element={<Onboarding />} />
               {/* Teaser product pages — reachable by link, not in the menu */}
               <Route path="/virtual-try-on" element={<VirtualTryOn />} />

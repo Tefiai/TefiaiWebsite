@@ -9,7 +9,7 @@ export default function PageHero({
   eyebrow, title, highlight, sub, primary, secondary, image, video, labels, score, analysis = false,
 }) {
   return (
-    <section className="relative bg-[#F7F3EC] overflow-hidden pt-32 sm:pt-36 pb-16 sm:pb-20 px-6 sm:px-10">
+    <section className="relative bg-[#FFFFFF] overflow-hidden pt-32 sm:pt-36 pb-16 sm:pb-20 px-6 sm:px-10">
       <div className="relative max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
           {eyebrow && <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-6"><Eyebrow>{eyebrow}</Eyebrow></motion.div>}
@@ -27,7 +27,7 @@ export default function PageHero({
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease }} className="relative">
-          <div className="relative rounded-[2px] overflow-hidden aspect-[4/5] max-w-[470px] mx-auto lg:ml-auto bg-[#EFEAE2]">
+          <div className="relative rounded-[2px] overflow-hidden aspect-[4/5] max-w-[470px] mx-auto lg:ml-auto bg-[#FAFAF9]">
             {video
               ? <video src={video} poster={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
               : <img src={image} alt="" className="w-full h-full object-cover" />}

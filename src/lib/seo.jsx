@@ -13,9 +13,14 @@ const BRAND = 'Tefi';
 
 const META = {
   '/': {
-    en: ['Tefi — Personal Image Intelligence, Powered by AI', 'Your AI personal image consultant: colour analysis, style avatar, closet scanner and outfits built from what you own. Join the waitlist.'],
-    es: ['Tefi — Inteligencia de Imagen Personal con IA', 'Tu consultor de imagen personal con IA: análisis de color, avatar de estilo, escáner de clóset y outfits con lo que ya tienes. Únete a la lista.'],
-    pt: ['Tefi — Inteligência de Imagem Pessoal com IA', 'Seu consultor de imagem pessoal com IA: análise de cor, avatar de estilo, scanner de closet e looks com o que você já tem. Entre na lista.'],
+    en: ['Tefi — Your AI stylist, built from your own closet', 'Ask Tefi what to wear. Outfits from your own closet, a free color analysis from one selfie, and a realistic avatar to try looks on.'],
+    es: ['Tefi — Tu estilista con IA, creada desde tu clóset', 'Pregúntale a Tefi qué ponerte. Outfits con tu propio clóset, análisis de color gratis con una selfie y un avatar realista para probarte looks.'],
+    pt: ['Tefi — Sua stylist com IA, criada do seu closet', 'Pergunte à Tefi o que vestir. Looks com seu próprio closet, análise de cor grátis com uma selfie e um avatar realista para provar looks.'],
+  },
+  '/login': {
+    en: ['Log in — Tefi', 'Members sign in from the Tefi app.'],
+    es: ['Entrar — Tefi', 'Los miembros entran desde la app Tefi.'],
+    pt: ['Entrar — Tefi', 'Os membros entram pelo app Tefi.'],
   },
   '/ai-image-consultant': {
     en: ['AI Image Consultant — Tefi', 'One consultant for colour, style, closet, travel and every occasion you dress for. See it work.'],
@@ -38,9 +43,9 @@ const META = {
     pt: ['Scanner de Closet — Seu Closet, Entendido pela IA — Tefi', 'Escaneie seu guarda-roupa uma vez. A Tefi reconhece cada peça e cria looks reais com o que você já tem.'],
   },
   '/pricing': {
-    en: ['Pricing — One Membership, Your Whole Image Handled — Tefi', 'Start free. Upgrade to Premium or Concierge when you want the full image intelligence.'],
-    es: ['Precios — Una Membresía, Toda Tu Imagen Resuelta — Tefi', 'Empieza gratis. Sube a Premium o Concierge cuando quieras la inteligencia completa.'],
-    pt: ['Preços — Uma Assinatura, Sua Imagem Inteira Resolvida — Tefi', 'Comece grátis. Faça upgrade para Premium ou Concierge quando quiser a inteligência completa.'],
+    en: ['Pricing — Free, Plus and Premium — Tefi', 'Start free with your color analysis. Plus is $4.99 a month with a 7-day free trial; Premium is $9.99.'],
+    es: ['Precios — Free, Plus y Premium — Tefi', 'Empieza gratis con tu análisis de color. Plus cuesta $4.99 al mes con 7 días gratis; Premium, $9.99.'],
+    pt: ['Preços — Free, Plus e Premium — Tefi', 'Comece grátis com sua análise de cor. Plus custa $4.99 por mês com 7 dias grátis; Premium, $9.99.'],
   },
   '/onboarding': {
     en: ['Build Your Image Profile — Tefi', 'Answer a few quick questions and Tefi composes your colours, style identity, fit guidance and first outfit.'],

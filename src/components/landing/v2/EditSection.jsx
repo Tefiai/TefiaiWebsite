@@ -42,7 +42,7 @@ export default function EditSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="edit" className="bg-[#F7F3EC] pt-20 sm:pt-28 pb-20 sm:pb-28">
+    <section id="edit" className="bg-[#FFFFFF] pt-20 sm:pt-28 pb-20 sm:pb-28">
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-7">
         <div>
           <p className="flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#6E6457]">
@@ -60,7 +60,7 @@ export default function EditSection() {
             const [title, sub] = t.looks[l.key];
             return (
               <figure key={l.key} className="group shrink-0 w-[80%] sm:w-[46%] lg:w-auto snap-start">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#EFEAE2]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#FAFAF9]">
                   <img src={l.img} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
                 </div>
                 <figcaption className="mt-4 flex items-start justify-between gap-4">

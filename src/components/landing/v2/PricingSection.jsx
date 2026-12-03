@@ -16,7 +16,7 @@ export default function PricingSection() {
   const PRICING_PLANS = PRICING_PLANS_I18N[lang] || PRICING_PLANS_I18N.en;
 
   return (
-    <section id="pricing" className="bg-[#EFEAE2] py-20 sm:py-28 px-6 sm:px-10">
+    <section id="pricing" className="bg-[#FAFAF9] py-20 sm:py-28 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
           <p className="inline-flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#6E6457]"><span className="w-6 h-px bg-[#0E0E0E]/30" />{t.eyebrow}<span className="w-6 h-px bg-[#0E0E0E]/30" /></p>

@@ -101,7 +101,7 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F3EC] font-sans text-[#0E0E0E] antialiased flex flex-col">
+    <div className="min-h-screen bg-[#FFFFFF] font-sans text-[#0E0E0E] antialiased flex flex-col">
       <header className="px-6 sm:px-10 h-[76px] flex items-center justify-between border-b border-[#1A1918]/8">
         <button onClick={() => navigate('/')} aria-label="Tefi — home" className="text-[#0E0E0E]">
           <TefiLogo title="" className="block w-[44px] h-auto" />
@@ -114,7 +114,7 @@ export default function Onboarding() {
           <span>Step {step + 1} of {STEPS.length}</span>
           <span>{STEPS[step]}</span>
         </div>
-        <div className="h-1.5 rounded-full bg-[#EFEAE2] overflow-hidden">
+        <div className="h-1.5 rounded-full bg-[#FAFAF9] overflow-hidden">
           <motion.div className="h-full rounded-full bg-[#6E6457]" animate={{ width: `${pct}%` }} transition={{ duration: 0.4 }} />
         </div>
       </div>
@@ -194,19 +194,19 @@ export default function Onboarding() {
                     </div>
                   </div>
                   {/* Color season */}
-                  <div className="rounded-[4px] bg-[#F7F3EC] p-5">
+                  <div className="rounded-[4px] bg-[#FFFFFF] p-5">
                     <p className="text-[10px] tracking-[0.16em] uppercase text-[#807A71]">Color Season</p>
                     <p className="font-serif text-[1.4rem] mt-1">{pal.season}</p>
                     <div className="flex gap-1.5 mt-3">{pal.neutrals.map((c) => <span key={c} className="w-6 h-6 rounded-full border border-black/5" style={{ background: c }} />)}</div>
                     <div className="flex gap-1.5 mt-2">{pal.power.map((c) => <span key={c} className="w-6 h-6 rounded-full border border-black/5" style={{ background: c }} />)}</div>
                   </div>
                   {/* Body & fit */}
-                  <div className="rounded-[4px] bg-[#F7F3EC] p-5 sm:col-span-2">
+                  <div className="rounded-[4px] bg-[#FFFFFF] p-5 sm:col-span-2">
                     <p className="text-[10px] tracking-[0.16em] uppercase text-[#807A71]">Body & Fit — {shape} · {height} · {fit}</p>
                     <p className="text-[14px] text-[#0E0E0E] leading-[1.6] mt-2">{SHAPE_GUIDE[shape]}</p>
                   </div>
                   {/* Priority focus */}
-                  <div className="rounded-[4px] bg-[#F7F3EC] p-5">
+                  <div className="rounded-[4px] bg-[#FFFFFF] p-5">
                     <p className="text-[10px] tracking-[0.16em] uppercase text-[#807A71]">Priority Focus</p>
                     <ul className="mt-2 space-y-1.5">
                       {goals.slice(0, 4).map((g) => <li key={g} className="flex items-start gap-2 text-[13px] text-[#0E0E0E]"><Check size={13} className="text-[#6E6457] mt-0.5 shrink-0" />{g}</li>)}

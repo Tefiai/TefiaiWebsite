@@ -31,7 +31,7 @@ export default function Wardrobe() {
       />
 
       {/* Stats */}
-      <section className="bg-[#F7F3EC] py-16 sm:py-20 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-16 sm:py-20 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard value={DM.wardrobeItems} label="Total Items" />
           <StatCard value={DM.outfitCombinations} label="Outfit Combos" />
@@ -41,7 +41,7 @@ export default function Wardrobe() {
       </section>
 
       {/* Overview + scan */}
-      <section className="bg-[#EFEAE2] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[1fr_1fr] gap-5">
           {/* category breakdown */}
           <Reveal>
@@ -54,7 +54,7 @@ export default function Wardrobe() {
                       <span className="text-[#0E0E0E]">{c.name}</span>
                       <span className="text-[#807A71]">{c.pct}%</span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#EFEAE2] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[#FAFAF9] overflow-hidden">
                       <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${c.pct}%` }} />
                     </div>
                   </div>
@@ -74,7 +74,7 @@ export default function Wardrobe() {
                   <span className="flex items-center justify-center w-12 h-12 rounded-full bg-white/8 text-[#B5AC9F] mb-5"><ScanLine size={20} /></span>
                   <h3 className="font-serif text-[1.6rem]">Closet Scan</h3>
                   <p className="text-white/55 text-[14px] leading-[1.7] mt-2">Upload or photograph your clothing — Tefi catalogs each piece by color, fabric, occasion, and season in minutes.</p>
-                  <button className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#F7F3EC] text-[#0E0E0E] text-[12px] tracking-[0.1em] uppercase font-semibold px-5 py-3"><Camera size={15} /> Scan My Closet</button>
+                  <button className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] text-[#0E0E0E] text-[12px] tracking-[0.1em] uppercase font-semibold px-5 py-3"><Camera size={15} /> Scan My Closet</button>
                 </div>
               </div>
             </Reveal>
@@ -95,7 +95,7 @@ export default function Wardrobe() {
       </section>
 
       {/* Least worn */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="Hidden value" title="Least worn, most potential." sub="Pieces earning their keep the least — Tefi shows you how to restyle them." />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">

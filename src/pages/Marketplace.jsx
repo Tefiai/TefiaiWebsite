@@ -26,11 +26,11 @@ function Head({ n, eyebrow, title, sub, light = false }) {
   return (
     <div className="max-w-[640px]">
       <p className={`flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase ${light ? 'text-[#B5AC9F]' : 'text-[#6E6457]'}`}>
-        {n && <span className={light ? 'text-[#F7F3EC]/80' : 'text-[#0E0E0E]'}>{n}</span>}
+        {n && <span className={light ? 'text-[#FFFFFF]/80' : 'text-[#0E0E0E]'}>{n}</span>}
         <span className={`w-6 h-px ${light ? 'bg-[#B5AC9F]/50' : 'bg-[#0E0E0E]/30'}`} />{eyebrow}
       </p>
-      <h2 className={`font-serif text-[2.1rem] sm:text-[2.9rem] leading-[1.08] mt-6 text-balance ${light ? 'text-[#F7F3EC]' : 'text-[#0E0E0E]'}`}>{title}</h2>
-      {sub && <p className={`text-[15px] leading-[1.75] mt-6 max-w-[520px] ${light ? 'text-[#F7F3EC]/60' : 'text-[#5E5A54]'}`}>{sub}</p>}
+      <h2 className={`font-serif text-[2.1rem] sm:text-[2.9rem] leading-[1.08] mt-6 text-balance ${light ? 'text-[#FFFFFF]' : 'text-[#0E0E0E]'}`}>{title}</h2>
+      {sub && <p className={`text-[15px] leading-[1.75] mt-6 max-w-[520px] ${light ? 'text-[#FFFFFF]/60' : 'text-[#5E5A54]'}`}>{sub}</p>}
     </div>
   );
 }
@@ -51,7 +51,7 @@ export default function Marketplace() {
       <BrandStrip dark />
 
       {/* Ready-to-wear */}
-      <section className="bg-[#F7F3EC] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <Head n="01" eyebrow="Curated for you" title="Ready-to-wear, matched to your profile." sub="Every piece is scored against your color season, body shape, style avatar and existing closet — and ranked by how many new outfits it unlocks." />
           <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6">
@@ -75,7 +75,7 @@ export default function Marketplace() {
       </section>
 
       {/* Shop the gaps */}
-      <section className="bg-[#EFEAE2] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <Head n="03" eyebrow="Smart shopping" title="Shop the gaps, not the hype." sub="Tefi only recommends pieces that unlock new outfits from the clothes you already own." />
           <ol className="mt-12 border-b border-[#0E0E0E]/12">

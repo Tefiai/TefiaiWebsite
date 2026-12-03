@@ -98,14 +98,14 @@ export default function ClosetScanner() {
       />
 
       {/* How the scan works */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.wfEyebrow} title={t.wfTitle} sub={t.wfSub} />
 
           {/* The scan, live — official product video */}
           <Reveal>
             <div className="mt-12 mx-auto max-w-[840px]">
-              <div className="relative rounded-[2px] overflow-hidden bg-[#EFEAE2]" style={{ aspectRatio: '864 / 496' }}>
+              <div className="relative rounded-[2px] overflow-hidden bg-[#FAFAF9]" style={{ aspectRatio: '864 / 496' }}>
                 <LazyVideo src="/video/closet-scan-v4.mp4" poster="/video/poster-closet-scan-v4.jpg" className="absolute inset-0 w-full h-full object-cover" />
               </div>
               <Caption n="Fig. 01">{t.scanningLive}</Caption>
@@ -152,7 +152,7 @@ export default function ClosetScanner() {
       </section>
 
       {/* From closet to outfits */}
-      <section className="bg-[#F7F3EC] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.payEyebrow} title={t.payTitle} sub={t.paySub} />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
@@ -161,7 +161,7 @@ export default function ClosetScanner() {
                 <div className="group rounded-[6px] overflow-hidden bg-white border border-[#1A1918]/6 hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-38px_rgba(14,14,14,0.28)] transition-all duration-300">
                   <div className="aspect-[4/5] overflow-hidden relative">
                     <img src={OUTFIT_IMGS[i]} alt={o.name} loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-                    <span className="absolute bottom-3 left-3 bg-[#F7F3EC]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.08em] uppercase text-[#0E0E0E]">{t.pieces(o.p)}</span>
+                    <span className="absolute bottom-3 left-3 bg-[#FFFFFF]/90 backdrop-blur-md rounded-full px-3 py-1.5 text-[10px] tracking-[0.08em] uppercase text-[#0E0E0E]">{t.pieces(o.p)}</span>
                   </div>
                   <p className="font-serif text-[16px] text-[#0E0E0E] px-5 py-4">{o.name}</p>
                 </div>
