@@ -114,7 +114,7 @@ export default function Onboarding() {
           <span>Step {step + 1} of {STEPS.length}</span>
           <span>{STEPS[step]}</span>
         </div>
-        <div className="h-1.5 rounded-full bg-[#FAFAF9] overflow-hidden">
+        <div className="h-1.5 rounded-full bg-[#F8F3EA] overflow-hidden">
           <motion.div className="h-full rounded-full bg-[#6E6457]" animate={{ width: `${pct}%` }} transition={{ duration: 0.4 }} />
         </div>
       </div>

@@ -11,17 +11,18 @@ export const Container = ({ className = '', children }) => (
   <div className={`mx-auto w-full max-w-[1208px] px-5 sm:px-10 lg:px-14 ${className}`}>{children}</div>
 );
 
-export function Section({ id, labelledBy, tone = 'white', className = '', children }) {
-  const bg = tone === 'alt' ? 'bg-[#FAFAF9]' : 'bg-white';
+// Sections sit on white or ivory, ruled by a 1px #EEEEEE line. Desktop padding 80px (88 for the gift).
+export function Section({ id, labelledBy, tone = 'white', pad = 'lg:py-20', className = '', children }) {
+  const bg = tone === 'alt' ? 'bg-[#F8F3EA]' : 'bg-white';
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${bg} border-t border-[#EEEEEE] py-16 lg:py-20 scroll-mt-16 lg:scroll-mt-20 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`${bg} border-t border-[#EEEEEE] py-16 ${pad} scroll-mt-16 lg:scroll-mt-20 ${className}`}>
       {children}
     </section>
   );
 }
 
 export const Eyebrow = ({ children, className = '', light = false }) => (
-  <p className={`text-[12px] leading-none uppercase tracking-[0.3em] ${light ? 'text-[#707070]' : 'text-[#5C5C5C]'} ${className}`}>{children}</p>
+  <p className={`text-[12px] leading-none uppercase tracking-[0.3em] ${light ? 'text-[#8A8A8A]' : 'text-[#5C5C5C]'} ${className}`}>{children}</p>
 );
 
 // Analytics hook: forwards to a dataLayer if one is ever installed; harmless otherwise.
@@ -36,8 +37,8 @@ const VARIANTS = {
   ghostDark: 'bg-transparent text-white border border-white hover:bg-white/10',
 };
 const SIZES = {
-  sm: 'h-10 px-5 text-[13.5px]',
-  lg: 'h-[52px] px-8 text-[15px]',
+  sm: 'h-10 px-7 text-[13.5px]',
+  lg: 'h-[52px] px-12 text-[15px]',
   card: 'h-[46px] px-6 text-[14px] w-full',
 };
 

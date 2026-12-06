@@ -139,12 +139,12 @@ export default function HowItWorks() {
   return (
     <Section id="how-it-works" labelledBy="how-title" tone="alt">
       <Container>
-        <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 lg:items-end">
-          <div className="lg:col-span-8">
-            <Eyebrow light>{t.eyebrow}</Eyebrow>
-            <h2 id="how-title" className="font-serif mt-4 lg:mt-5 text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.15] text-black text-balance">{t.title}</h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <div>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
+            <h2 id="how-title" className="font-serif mt-4 text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.15] text-black text-balance">{t.title}</h2>
           </div>
-          <p className="lg:col-span-4 lg:text-right text-[14px] leading-[1.5] text-[#5C5C5C] lg:pb-1.5">
+          <p className="lg:text-right text-[14px] leading-[1.7] text-[#5C5C5C]">
             {t.sub1}<br className="hidden lg:block" /> {t.sub2}
           </p>
         </div>
@@ -156,17 +156,17 @@ export default function HowItWorks() {
           onKeyDown={onKey}
           role="region"
           aria-label={`${t.videoName}, ${fmt(TOTAL)}`}
-          className={`mt-8 lg:mt-9 overflow-hidden bg-black ${fs ? 'flex flex-col h-full rounded-none' : 'rounded-[18px] lg:rounded-[24px]'}`}
+          className={`mt-8 lg:mt-9 overflow-hidden bg-black ${fs ? 'flex flex-col h-full rounded-none' : 'rounded-[18px] lg:rounded-[24px] border border-[#E6E6E6]'}`}
         >
-          <div className={`relative bg-[#F3EFE9] flex items-center justify-center ${fs ? 'flex-1 p-0 bg-black' : 'px-3 py-12 sm:px-10 sm:py-14 lg:py-[52px]'}`}>
+          <div className={`relative bg-[#F3EFE9] flex items-center justify-center ${fs ? 'flex-1 p-0 bg-black' : 'px-3 py-12 sm:px-10 sm:py-14 lg:py-0 lg:h-[520px]'}`}>
             {/* label pill */}
             {!fs && (
-              <span className="absolute top-3 left-3 sm:top-5 sm:left-5 z-10 inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white text-[12.5px] text-black shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
-                <TefiLogo variant="mark" title="" className="w-[15px] h-auto" />{label}
+              <span className="absolute top-3 left-3 sm:top-[22px] sm:left-6 z-10 inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white text-[12.5px] text-black">
+                <TefiLogo variant="mark" title="" className="w-[18px] h-auto" />{label}
               </span>
             )}
 
-            <div className={`relative w-full overflow-hidden ${fs ? 'h-full' : 'max-w-[864px] aspect-[864/496] rounded-[10px] sm:rounded-[14px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]'}`}>
+            <div className={`relative w-full overflow-hidden ${fs ? 'h-full' : 'max-w-[864px] aspect-[864/496] lg:w-auto lg:h-[440px] rounded-[10px] sm:rounded-[14px]'}`}>
               <video
                 ref={videoRef}
                 src={armed ? CHAPTERS[idx].src : undefined}
@@ -191,9 +191,8 @@ export default function HowItWorks() {
               {/* big play */}
               {!playing && !error && (
                 <button type="button" onClick={toggle} aria-label={t.play}
-                  className="group absolute inset-0 m-auto w-[72px] h-[72px] sm:w-[100px] sm:h-[100px] rounded-full bg-black/90 text-white flex items-center justify-center transition-transform duration-300 ease-out hover:scale-105">
-                  <span className="absolute inset-[5px] sm:inset-[7px] rounded-full border border-white/45" aria-hidden="true" />
-                  <Play className="w-6 h-6 sm:w-8 sm:h-8 translate-x-[2px]" fill="currentColor" strokeWidth={0} />
+                  className="absolute inset-0 m-auto w-[72px] h-[72px] sm:w-[100px] sm:h-[100px] rounded-full bg-black border-[3px] border-white text-white flex items-center justify-center transition-transform duration-300 ease-out hover:scale-105">
+                  <Play className="w-6 h-6 sm:w-[34px] sm:h-[34px] translate-x-[2px]" fill="currentColor" strokeWidth={0} />
                 </button>
               )}
 
@@ -217,11 +216,11 @@ export default function HowItWorks() {
           </div>
 
           {/* Control bar */}
-          <div className="on-dark h-14 bg-black text-white flex items-center gap-3 sm:gap-5 px-3 sm:px-6">
+          <div className="on-dark h-14 bg-black text-white flex items-center gap-3 sm:gap-[18px] px-3 sm:px-6">
             <button type="button" onClick={toggle} aria-label={playing ? t.pause : t.play} className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full hover:bg-white/10">
               {playing ? <Pause size={17} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" strokeWidth={0} className="translate-x-[1px]" />}
             </button>
-            <span className="text-[12.5px] tabular-nums whitespace-nowrap shrink-0">{fmt(time)} <span className="text-white/55">/ {fmt(TOTAL)}</span></span>
+            <span className="text-[12.5px] tabular-nums whitespace-nowrap shrink-0">{fmt(time)} / {fmt(TOTAL)}</span>
 
             <div
               ref={barRef}
@@ -246,7 +245,7 @@ export default function HowItWorks() {
                   <span key={s} className="absolute top-1/2 -translate-y-1/2 w-[2px] h-[6px] bg-black" style={{ left: `${(s / TOTAL) * 100}%` }} aria-hidden="true" />
                 ))}
                 <div className="absolute inset-y-0 left-0 bg-white rounded-full" style={{ width: `${pct}%` }} />
-                <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[14px] h-[14px] rounded-full bg-white shadow transition-transform duration-150 group-hover:scale-110" style={{ left: `${pct}%` }} aria-hidden="true" />
+                <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[14px] h-[14px] rounded-full bg-white transition-transform duration-150 group-hover:scale-110" style={{ left: `${pct}%` }} aria-hidden="true" />
               </div>
               {hoverT != null && (
                 <span className="hidden sm:block absolute -top-8 -translate-x-1/2 px-2 py-1 rounded-[6px] bg-white text-black text-[11px] tabular-nums pointer-events-none" style={{ left: `${(Math.min(Math.max(hoverT, 0), TOTAL) / TOTAL) * 100}%` }}>
@@ -256,7 +255,7 @@ export default function HowItWorks() {
             </div>
 
             <button type="button" onClick={() => setCc((c) => !c)} aria-pressed={cc} aria-label={t.cc}
-              className={`shrink-0 h-[22px] px-1.5 rounded-[4px] border text-[10px] font-medium tracking-wide transition-colors ${cc ? 'bg-white text-black border-white' : 'border-white/80 text-white hover:bg-white/10'}`}>CC</button>
+              className={`shrink-0 h-[22px] px-1.5 rounded-[4px] border-[1.5px] text-[10px] font-medium transition-colors ${cc ? 'bg-white text-black border-white' : 'border-white text-white hover:bg-white/10'}`}>CC</button>
             <button type="button" onClick={toggleFs} aria-label={fs ? t.exitFullscreen : t.fullscreen} className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full hover:bg-white/10">
               {fs ? <Minimize2 size={16} strokeWidth={1.7} /> : <Maximize2 size={16} strokeWidth={1.7} />}
             </button>
@@ -264,22 +263,22 @@ export default function HowItWorks() {
         </div>
 
         {/* Chapters */}
-        <ol data-chapters className="mt-4 flex lg:grid lg:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-5 sm:scroll-pl-10 lg:scroll-pl-0 -mx-5 px-5 sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0 pb-1 lg:overflow-visible">
+        <ol data-chapters className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {t.chapters.map((c, i) => {
             const active = i === idx;
             return (
-              <li key={c.title} className="snap-start shrink-0 w-[78%] sm:w-[46%] lg:w-auto">
+              <li key={c.title}>
                 <button
                   type="button"
                   onClick={() => { track('chapter_click', { index: i + 1 }); userPaused.current = false; seek(STARTS[i], { andPlay: true }); }}
                   aria-current={active ? 'true' : undefined}
-                  className={`relative w-full h-[122px] text-left flex gap-3.5 p-3 rounded-[16px] bg-white overflow-hidden transition-[border-color,box-shadow] duration-200 ${active ? 'border-[1.5px] border-black' : 'border border-[#EEEEEE] hover:border-black/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]'}`}
+                  className={`relative w-full h-full text-left flex items-start gap-3.5 p-3 rounded-[16px] bg-white overflow-hidden transition-[border-color] duration-200 ${active ? 'border-[1.5px] border-black' : 'border border-[#EEEEEE] hover:border-black/40'}`}
                 >
-                  <img src={CHAPTERS[i].thumb} alt="" loading="lazy" className="w-[78px] h-[96px] shrink-0 object-cover rounded-[6px] border border-[#E3E3E3]" />
-                  <span className="min-w-0 flex flex-col pt-0.5">
-                    <span className="text-[11px] text-[#707070] tabular-nums">{fmt(STARTS[i])} · {t.chapter} {i + 1}</span>
-                    <span className="mt-1.5 text-[15px] font-medium leading-[1.3] text-black">{c.title}</span>
-                    <span className="mt-1 text-[12px] leading-[1.33] text-[#5C5C5C] line-clamp-2">{c.desc}</span>
+                  <img src={CHAPTERS[i].thumb} alt="" loading="lazy" width="66" height="96" className="w-[66px] h-[96px] shrink-0 object-cover object-top rounded-[6px] border border-[#E3E3E3]" />
+                  <span className="min-w-0 flex flex-col gap-[3px] pt-0.5">
+                    <span className="text-[11px] text-[#8A8A8A] tabular-nums">{fmt(STARTS[i])} · {t.chapter} {i + 1}</span>
+                    <span className="text-[15px] font-medium leading-[1.3] text-black">{c.title}</span>
+                    <span className="text-[12px] leading-[1.33] text-[#5C5C5C]">{c.desc}</span>
                   </span>
                   {active && started && (
                     <span className="absolute left-0 bottom-0 h-[2px] bg-black transition-[width] duration-300 ease-linear" style={{ width: `${Math.min(Math.max(chapterProgress, 0), 1) * 100}%` }} aria-hidden="true" />

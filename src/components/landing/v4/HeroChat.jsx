@@ -28,24 +28,23 @@ function replyFor(chat, text, chipIndex) {
   return chat.replies.default;
 }
 
+// Tefi speaks with the bow mark beside the bubble, sitting on its baseline.
 const Avatar = () => (
-  <span aria-hidden="true" className="shrink-0 w-[26px] h-[26px] rounded-full bg-white border border-[#E3E3E3] inline-flex items-center justify-center text-black">
-    <TefiLogo variant="mark" title="" className="w-[15px] h-auto" />
-  </span>
+  <TefiLogo variant="mark" title="" className="shrink-0 w-[26px] h-auto mb-1 text-black" />
 );
 
 function Bubble({ m }) {
   if (m.role === 'user') {
     return (
       <div className="flex justify-end">
-        <p className={`max-w-[85%] sm:max-w-[440px] bg-black text-white text-[14px] leading-[1.5] px-4 py-3 rounded-[12px] rounded-br-[4px] ${m.sending ? 'opacity-60' : ''}`}>{m.content}</p>
+        <p className={`max-w-[85%] sm:max-w-[440px] bg-black text-white text-[14px] leading-[1.5] px-4 py-3 rounded-[10px] ${m.sending ? 'opacity-60' : ''}`}>{m.content}</p>
       </div>
     );
   }
   return (
     <div className="flex items-end gap-2.5">
       <Avatar />
-      <div className="max-w-[85%] sm:max-w-[440px] bg-[#F3EFE9] text-black text-[14px] leading-[1.5] px-4 py-3 rounded-[16px] rounded-bl-[4px]">
+      <div className="max-w-[85%] sm:max-w-[420px] bg-[#F3EFE9] text-black text-[14px] leading-[1.5] px-4 py-3 rounded-[16px]">
         {m.typing ? (
           <span className="flex items-center gap-1 h-[21px]" aria-label="Tefi is typing">
             <span className="tefi-dot w-1.5 h-1.5 rounded-full bg-black/60" />
@@ -152,7 +151,7 @@ export default function HeroChat() {
   const disabled = pending || limitReached;
 
   return (
-    <div className="w-full max-w-[680px] mx-auto text-left bg-[#FAFAF9] border border-[#E6E6E6] rounded-[24px] sm:rounded-[28px] p-4 sm:p-7 shadow-[0_30px_80px_-48px_rgba(0,0,0,0.35)]">
+    <div className="w-full max-w-[624px] mx-auto text-left bg-[#F8F3EA] border border-[#E6E6E6] rounded-[24px] sm:rounded-[28px] p-4 sm:p-7">
       <div
         ref={logRef}
         role="log"
@@ -165,14 +164,14 @@ export default function HeroChat() {
 
       {/* Suggestion chips — under the latest reply */}
       {!limitReached && chips.length > 0 && (
-        <div className="mt-4 pl-[36px] flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap -mr-4 pr-4 sm:mr-0 sm:pr-0">
+        <div className="mt-3.5 pl-[36px] flex flex-wrap gap-2">
           {chips.map(({ c, i }) => (
             <button
               key={c}
               type="button"
               disabled={disabled}
               onClick={() => send(c, { chipIndex: i, source: 'chip' })}
-              className="shrink-0 h-8 px-3.5 rounded-full bg-white border border-[#D6D6D6] text-[12.5px] text-black transition-colors duration-200 hover:border-black active:bg-[#F3EFE9] disabled:opacity-50 disabled:hover:border-[#D6D6D6]"
+              className="shrink-0 h-8 px-3.5 rounded-full bg-white border border-[#E3E3E3] text-[12.5px] text-black transition-colors duration-200 hover:border-black active:bg-[#F3EFE9] disabled:opacity-50 disabled:hover:border-[#E3E3E3]"
             >
               {c}
             </button>
@@ -181,7 +180,7 @@ export default function HeroChat() {
       )}
 
       {limitReached && !pending && (
-        <div className="mt-5 rounded-[16px] bg-white border border-[#E3E3E3] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div className="mt-3.5 rounded-[16px] bg-white border border-[#E3E3E3] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
           <p className="text-[14px] leading-[1.5] text-black flex-1">{chat.limit}</p>
           <Pill href={signupHref('hero-chat')} size="sm" onClick={() => track('cta_click', { location: 'hero-chat', label: 'signup' })}>{chat.limitCta}</Pill>
         </div>
@@ -189,10 +188,10 @@ export default function HeroChat() {
 
       {/* Input — pill, 1.5px black border, mic (or send) inside on the right */}
       <form
-        className="mt-5"
+        className="mt-[22px]"
         onSubmit={(e) => { e.preventDefault(); send(input); }}
       >
-        <div className={`relative flex items-center h-[54px] rounded-full bg-white border-[1.5px] border-black transition-shadow duration-200 focus-within:shadow-[0_0_0_3px_rgba(0,0,0,0.12)] ${limitReached ? 'opacity-50' : ''}`}>
+        <div className={`relative flex items-center h-[54px] rounded-full bg-white border-[1.5px] border-black focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black ${limitReached ? 'opacity-50' : ''}`}>
           <label htmlFor="tefi-chat-input" className="sr-only">{chat.label}</label>
           <input
             id="tefi-chat-input"
@@ -204,7 +203,7 @@ export default function HeroChat() {
             maxLength={MAX_LEN}
             autoComplete="off"
             enterKeyHint="send"
-            className="flex-1 min-w-0 h-full bg-transparent pl-6 pr-2 text-[14px] text-black placeholder:text-[#707070] outline-none focus-visible:outline-none rounded-full"
+            className="flex-1 min-w-0 h-full bg-transparent pl-6 pr-2 text-[14px] text-black placeholder:text-[#8A8A8A] outline-none focus-visible:outline-none rounded-full"
           />
           {input.length > MAX_LEN - 50 && (
             <span className="text-[11px] text-[#707070] tabular-nums pr-2" aria-live="polite">{MAX_LEN - input.length}</span>
@@ -214,7 +213,7 @@ export default function HeroChat() {
               type="submit"
               disabled={!input.trim() || disabled}
               aria-label={chat.send}
-              className="mr-[6px] w-10 h-10 shrink-0 rounded-full bg-black text-white inline-flex items-center justify-center transition-[background-color,opacity] duration-200 hover:bg-[#262626] disabled:opacity-30"
+              className="mr-[7px] w-10 h-10 shrink-0 rounded-full bg-black text-white inline-flex items-center justify-center transition-[background-color,opacity] duration-200 hover:bg-[#262626] disabled:opacity-30"
             >
               <ArrowUp size={18} strokeWidth={1.8} />
             </button>
@@ -227,12 +226,11 @@ export default function HeroChat() {
               aria-pressed={recording}
               className={`mr-[6px] w-10 h-10 shrink-0 rounded-full bg-[#63252F] text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-[#511E27] disabled:opacity-40 ${recording ? 'tefi-pulse' : ''}`}
             >
-              {recording ? <Square size={13} fill="currentColor" strokeWidth={0} /> : <Mic size={18} strokeWidth={1.7} />}
+              {recording ? <Square size={13} fill="currentColor" strokeWidth={0} /> : <Mic size={16} strokeWidth={1.8} />}
             </button>
           )}
         </div>
       </form>
-      <p className="mt-3 text-center text-[12px] text-[#707070]">{chat.note}</p>
     </div>
   );
 }

@@ -60,7 +60,7 @@ export default function EditSection() {
             const [title, sub] = t.looks[l.key];
             return (
               <figure key={l.key} className="group shrink-0 w-[80%] sm:w-[46%] lg:w-auto snap-start">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#FAFAF9]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#F8F3EA]">
                   <img src={l.img} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
                 </div>
                 <figcaption className="mt-4 flex items-start justify-between gap-4">

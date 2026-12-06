@@ -84,7 +84,7 @@ export default function StyleAvatar() {
       />
 
       {/* Builder */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.builderEyebrow} title={t.builderTitle} sub={t.builderSub} />
 

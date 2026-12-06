@@ -70,7 +70,7 @@ export default function Trends() {
       </section>
 
       {/* The filter */}
-      <section className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <Head n="02" eyebrow="The filter" title="For you, and not for you." sub="Tefi separates signal from noise — championing what works for you, quietly screening out what doesn't." />
           <div className="mt-12 grid md:grid-cols-2 gap-x-14 gap-y-10">

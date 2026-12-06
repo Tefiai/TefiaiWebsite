@@ -75,7 +75,7 @@ export default function Marketplace() {
       </section>
 
       {/* Shop the gaps */}
-      <section className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-24 sm:py-32 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <Head n="03" eyebrow="Smart shopping" title="Shop the gaps, not the hype." sub="Tefi only recommends pieces that unlock new outfits from the clothes you already own." />
           <ol className="mt-12 border-b border-[#0E0E0E]/12">

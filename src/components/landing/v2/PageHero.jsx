@@ -27,7 +27,7 @@ export default function PageHero({
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease }} className="relative">
-          <div className="relative rounded-[2px] overflow-hidden aspect-[4/5] max-w-[470px] mx-auto lg:ml-auto bg-[#FAFAF9]">
+          <div className="relative rounded-[2px] overflow-hidden aspect-[4/5] max-w-[470px] mx-auto lg:ml-auto bg-[#F8F3EA]">
             {video
               ? <video src={video} poster={image} autoPlay muted loop playsInline className="w-full h-full object-cover" />
               : <img src={image} alt="" className="w-full h-full object-cover" />}

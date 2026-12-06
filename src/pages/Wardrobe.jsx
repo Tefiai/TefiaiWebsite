@@ -41,7 +41,7 @@ export default function Wardrobe() {
       </section>
 
       {/* Overview + scan */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto grid lg:grid-cols-[1fr_1fr] gap-5">
           {/* category breakdown */}
           <Reveal>
@@ -54,7 +54,7 @@ export default function Wardrobe() {
                       <span className="text-[#0E0E0E]">{c.name}</span>
                       <span className="text-[#807A71]">{c.pct}%</span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#FAFAF9] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[#F8F3EA] overflow-hidden">
                       <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${c.pct}%` }} />
                     </div>
                   </div>

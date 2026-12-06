@@ -11,7 +11,7 @@ export default function Login() {
   const t = useCopy(lang).login;
   return (
     <MarketingLayout>
-      <section aria-labelledby="login-title" className="bg-[#FAFAF9] pt-32 lg:pt-40 pb-20 lg:pb-28">
+      <section aria-labelledby="login-title" className="bg-[#F8F3EA] pt-32 lg:pt-40 pb-20 lg:pb-28">
         <Container>
           <div className="max-w-[520px] mx-auto bg-white border border-[#E3E3E3] rounded-[28px] px-7 py-10 sm:px-12 sm:py-12 text-center">
             <TefiLogo variant="mark" title="" className="w-[52px] h-auto mx-auto text-black" />

@@ -35,7 +35,7 @@ export default function VirtualTryOn() {
       />
 
       {/* Studio */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow="The Studio" title="Your personal try-on studio." sub="Swap pieces, change the scene, and see realistic results instantly." />
 
@@ -74,7 +74,7 @@ export default function VirtualTryOn() {
                 <p className="text-[11px] tracking-[0.16em] uppercase text-[#6E6457] mb-4">Categories</p>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((c) => (
-                    <button key={c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-[12px] transition-colors ${cat === c ? 'bg-[#0E0E0E] text-white' : 'bg-[#FFFFFF] text-[#5E5A54] hover:bg-[#FAFAF9]'}`}>{c}</button>
+                    <button key={c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-[12px] transition-colors ${cat === c ? 'bg-[#0E0E0E] text-white' : 'bg-[#FFFFFF] text-[#5E5A54] hover:bg-[#F8F3EA]'}`}>{c}</button>
                   ))}
                 </div>
 
@@ -112,7 +112,7 @@ export default function VirtualTryOn() {
       </section>
 
       {/* Two explainer cards */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto grid md:grid-cols-2 gap-5">
           <Reveal>
             <div className="rounded-[6px] bg-white border border-[#1A1918]/6 p-9 h-full">

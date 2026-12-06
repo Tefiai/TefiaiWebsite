@@ -91,7 +91,7 @@ export default function HeroV2() {
   return (
     <section className="relative overflow-hidden lg:min-h-[100vh] flex flex-col lg:justify-center bg-[#FFFFFF]">
       {/* Phone: an HD editorial still, edge to edge, the type below it on bone */}
-      <div className="lg:hidden relative aspect-[4/5] overflow-hidden bg-[#FAFAF9]">
+      <div className="lg:hidden relative aspect-[4/5] overflow-hidden bg-[#F8F3EA]">
         <img src="/ui/hero-mobile.jpg" alt="" fetchpriority="high" className="w-full h-full object-cover object-top animate-drift" />
         <div className="absolute inset-x-0 top-0 h-32 pointer-events-none" style={{ background: `linear-gradient(to bottom, rgba(${BONE},0.6), transparent)` }} />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFFFFF] to-transparent pointer-events-none" />
@@ -156,7 +156,7 @@ export default function HeroV2() {
           A lanczos-upscaled cut (1168×672) so it stays crisp on 3× screens. */}
       {!desktop && (
         <div className="relative pt-10 pb-2">
-          <div className="relative overflow-hidden bg-[#FAFAF9]" style={{ aspectRatio: '1168 / 672' }}>
+          <div className="relative overflow-hidden bg-[#F8F3EA]" style={{ aspectRatio: '1168 / 672' }}>
             <LazyVideo src="/video/hero-film-m.mp4" poster="/video/poster-hero-film-m.jpg" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to top, rgba(14,14,14,0.42), rgba(14,14,14,0) 52%)' }} />
             <p className="absolute left-6 right-6 bottom-4 font-serif italic font-normal text-[1.45rem] leading-tight text-[#FFFFFF]">{t.line}</p>

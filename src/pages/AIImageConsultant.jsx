@@ -177,7 +177,7 @@ export default function AIImageConsultant() {
       </section>
 
       {/* For every occasion — the breadth */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-28 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-28 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.occEyebrow} title={t.occTitle} sub={t.occSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
@@ -233,7 +233,7 @@ export default function AIImageConsultant() {
       </section>
 
       {/* How it works */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-28 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-28 px-6 sm:px-10">
         <div className="max-w-[1320px] mx-auto">
           <SectionHeading eyebrow={t.stepEyebrow} title={t.stepTitle} sub={t.stepSub} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14">

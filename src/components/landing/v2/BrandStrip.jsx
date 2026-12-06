@@ -45,7 +45,7 @@ export default function BrandStrip({ dark = false }) {
   const { lang } = useLang();
   const t = copy[lang] || copy.en;
   return (
-    <section aria-label={t.eyebrow} className={`${dark ? 'bg-[#0E0E0E]' : 'bg-[#FAFAF9]'} py-14 sm:py-16 px-6 sm:px-10`}>
+    <section aria-label={t.eyebrow} className={`${dark ? 'bg-[#0E0E0E]' : 'bg-[#F8F3EA]'} py-14 sm:py-16 px-6 sm:px-10`}>
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-6 mb-10 sm:mb-12">
           <p className={`flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase ${dark ? 'text-[#B5AC9F]' : 'text-[#6E6457]'}`}>

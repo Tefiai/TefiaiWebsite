@@ -103,7 +103,7 @@ export default function ColorAnalysis() {
       </section>
 
       {/* Your best colors */}
-      <section className="bg-[#FAFAF9] py-20 sm:py-24 px-6 sm:px-10">
+      <section className="bg-[#F8F3EA] py-20 sm:py-24 px-6 sm:px-10">
         <div className="max-w-[1100px] mx-auto">
           <SectionHeading eyebrow={t.palEyebrow} title={t.palTitle} sub={t.palSub} />
           <div className="mt-12 space-y-8 bg-white rounded-[6px] border border-[#1A1918]/6 p-8 sm:p-12">

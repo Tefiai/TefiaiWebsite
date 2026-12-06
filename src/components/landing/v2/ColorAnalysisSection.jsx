@@ -25,7 +25,7 @@ export default function ColorAnalysisSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="color" className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
+    <section id="color" className="bg-[#F8F3EA] py-24 sm:py-32 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         {/* film — desktop: left for rhythm. phones: below the text so two films never stack */}
         <Reveal className="order-2 lg:order-1">

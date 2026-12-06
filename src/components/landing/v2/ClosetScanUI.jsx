@@ -61,7 +61,7 @@ export default function ClosetScanUI() {
         </div>
 
         {/* Scan strip */}
-        <div className="relative h-[92px] bg-gradient-to-r from-[#FAFAF9] to-[#E2DCD2] overflow-hidden border-b border-[#1A1918]/6">
+        <div className="relative h-[92px] bg-gradient-to-r from-[#F8F3EA] to-[#E2DCD2] overflow-hidden border-b border-[#1A1918]/6">
           <div className="absolute inset-0 flex items-center gap-2 px-5 opacity-70">
             {['#B8946A', '#EFE7DA', '#1C1A17', '#CBB08A', '#5C5147', '#E7D3CB', '#9A7748', '#3A342D', '#D9C7BE'].map((c, i) => (
               <span key={i} className="h-14 rounded-md flex-shrink-0" style={{ width: 26 + (i % 3) * 8, background: c }} />
@@ -98,7 +98,7 @@ export default function ClosetScanUI() {
             {CATEGORIES.map((c, i) => (
               <div key={c.label} className="flex items-center gap-3">
                 <span className="w-[74px] text-[11px] text-[#2E2D2A] flex-shrink-0">{c.label}</span>
-                <span className="flex-1 h-2 rounded-full bg-[#FAFAF9] overflow-hidden">
+                <span className="flex-1 h-2 rounded-full bg-[#F8F3EA] overflow-hidden">
                   <span
                     className="block h-full rounded-full"
                     style={{

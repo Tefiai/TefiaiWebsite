@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,300..500&family=Tenor+Sans&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -41,7 +40,7 @@
     --t-black: #000000;
     --t-white: #FFFFFF;
     --t-burgundy: #63252F;
-    --t-surface: #FAFAF9;
+    --t-surface: #F8F3EA;
     --t-cream: #F3EFE9;
     --t-text-2: #5C5C5C;
     --t-muted: #707070; /* spec #8A8A8A darkened to pass WCAG AA */
@@ -56,7 +55,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Jost', system-ui, sans-serif;
+    font-family: 'Outfit', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     background-color: #FFFFFF;
     color: #000000;
@@ -157,17 +156,16 @@ html {
   animation: shimmer 2.5s ease-in-out infinite;
 }
 
-/* Editorial serif — Cormorant Garamond, the board's "Style, connected beautifully." face.
-   font-size-adjust lifts its small x-height so headings keep the scale they were set at. */
-/* Display face is now Tenor Sans (one weight, no italic). The deeper pages were set with an
-   italic serif accent; Tenor has no italic, so accents stay upright instead of a fake slant. */
+/* One typeface: Outfit (Dec 2026 mockup v2). .font-serif is kept as the "display" role so the
+   deeper pages inherit the headline setting: weight 500, tight -0.025em tracking. Outfit has no
+   italic, so accents stay upright instead of a synthetic slant. */
 .font-serif {
-  font-family: 'Tenor Sans', 'Jost', system-ui, sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 .font-serif.italic, .font-serif .italic { font-style: normal; }
-.font-serif.display { font-weight: 400; letter-spacing: 0.005em; }
+.font-serif.display { font-weight: 500; letter-spacing: -0.025em; }
 .text-pretty { text-wrap: pretty; }
 
 /* Chat typing dots */
@@ -304,3 +302,8 @@ html {
 .lang-en .en-inline { display: inline; }
 .lang-es .en-inline { display: none; }
 .lang-es .es-inline { display: inline; }
+/* tefi-reduce-all — reduced motion: no smooth scroll, no transitions, no animation */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}

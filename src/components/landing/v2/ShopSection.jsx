@@ -74,7 +74,7 @@ export default function ShopSection() {
   const t = copy[lang] || copy.en;
 
   return (
-    <section id="shopping" className="bg-[#FAFAF9] py-24 sm:py-32 px-6 sm:px-10">
+    <section id="shopping" className="bg-[#F8F3EA] py-24 sm:py-32 px-6 sm:px-10">
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-[620px]">

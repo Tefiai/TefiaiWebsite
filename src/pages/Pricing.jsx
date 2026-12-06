@@ -11,7 +11,7 @@ export default function Pricing() {
   const t = useCopy(lang).pricing;
   return (
     <MarketingLayout>
-      <section aria-labelledby="pricing-title" className="bg-[#FAFAF9] pt-32 lg:pt-40 pb-16 lg:pb-20">
+      <section aria-labelledby="pricing-title" className="bg-[#F8F3EA] pt-32 lg:pt-40 pb-16 lg:pb-20">
         <Container>
           <div className="text-center">
             <Eyebrow light>{t.eyebrow}</Eyebrow>

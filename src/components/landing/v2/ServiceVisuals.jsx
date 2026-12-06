@@ -9,7 +9,7 @@ import { PEOPLE } from '@/lib/v2assets';
  */
 
 const Frame = ({ label, children }) => (
-  <div className="w-full h-full bg-gradient-to-b from-[#FBF9F5] to-[#FAFAF9] px-4 py-4 flex flex-col">
+  <div className="w-full h-full bg-gradient-to-b from-[#FBF9F5] to-[#F8F3EA] px-4 py-4 flex flex-col">
     <div className="flex items-center justify-between mb-2.5">
       <span className="text-[9px] tracking-[0.2em] uppercase text-[#807A71]">{label}</span>
       <span className="w-1.5 h-1.5 rounded-full bg-[#A89784]" />
@@ -55,7 +55,7 @@ export function TrendMini() {
             <div className="flex justify-between text-[10px] text-[#0E0E0E] font-medium"><span>{r.n}</span><span className="text-[#6E6457] tabular-nums">{r.p}%</span></div>
             <div className="flex justify-between items-center mt-0.5">
               <span className="text-[8.5px] tracking-[0.06em] text-[#807A71]">{r.b}</span>
-              <span className="block w-16 h-1 rounded-full bg-[#FAFAF9] overflow-hidden"><span className="block h-full rounded-full bg-[#6E6457]" style={{ width: `${r.p}%` }} /></span>
+              <span className="block w-16 h-1 rounded-full bg-[#F8F3EA] overflow-hidden"><span className="block h-full rounded-full bg-[#6E6457]" style={{ width: `${r.p}%` }} /></span>
             </div>
           </div>
         ))}
@@ -81,7 +81,7 @@ export function StyleAvatarMini() {
         {dna.map((d) => (
           <div key={d.n}>
             <div className="flex justify-between text-[10px] text-[#2E2D2A] mb-0.5"><span>{d.n}</span><span className="text-[#807A71] tabular-nums">{d.p}%</span></div>
-            <span className="block h-1.5 rounded-full bg-[#FAFAF9] overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-[#A89784] to-[#6E6457]" style={{ width: `${d.p}%` }} /></span>
+            <span className="block h-1.5 rounded-full bg-[#F8F3EA] overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-[#A89784] to-[#6E6457]" style={{ width: `${d.p}%` }} /></span>
           </div>
         ))}
       </div>

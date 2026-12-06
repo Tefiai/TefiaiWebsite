@@ -116,7 +116,7 @@ export function TrendCard({ trend, index = 0, detailed = false }) {
         {detailed && trend.how && (
           <p className="text-[12.5px] text-[#807A71] leading-[1.6] mt-3"><b className="text-[#6E6457]">How to wear it:</b> {trend.how}</p>
         )}
-        <div className="mt-4 h-1.5 rounded-full bg-[#FAFAF9] overflow-hidden">
+        <div className="mt-4 h-1.5 rounded-full bg-[#F8F3EA] overflow-hidden">
           <div className="h-full rounded-full bg-[#6E6457]" style={{ width: `${trend.match}%` }} />
         </div>
         <button className="mt-5 text-[11px] tracking-[0.14em] uppercase text-[#6E6457] hover:text-[#0E0E0E] transition-colors self-start inline-flex items-center gap-1.5">

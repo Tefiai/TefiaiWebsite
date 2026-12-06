@@ -14,7 +14,7 @@ export default function CTASection({ title, sub, ctaLabel, to = '/onboarding', i
   const d = DEFAULTS[lang] || DEFAULTS.en;
   return (
     <section id={id} className="bg-[#FFFFFF] px-4 sm:px-8 py-14 sm:py-20">
-      <div className="max-w-[1320px] mx-auto rounded-[2px] overflow-hidden bg-[#FAFAF9] grid md:grid-cols-2">
+      <div className="max-w-[1320px] mx-auto rounded-[2px] overflow-hidden bg-[#F8F3EA] grid md:grid-cols-2">
         <div className="px-8 sm:px-14 lg:px-20 py-14 sm:py-20 flex items-center">
           <Reveal>
             <p className="flex items-center gap-3 text-[10px] tracking-[0.32em] uppercase text-[#6E6457]"><span className="w-6 h-px bg-[#0E0E0E]/30" />{d.eyebrow}</p>

@@ -8,12 +8,14 @@ import { Pill, track } from './kit';
 
 export const SECTION_IDS = ['how-it-works', 'color-analysis', 'pricing'];
 
-// Horizontal lockup: the ribbon mark followed by the wordmark.
-export function Lockup({ className = '', markClass = 'h-[22px]', wordClass = 'h-[12px]' }) {
+// Horizontal lockup (mockup v2): the bow mark, then "tefi" set as real lowercase text in
+// Outfit SemiBold. Header: mark 23px tall, word 30px. Footer: mark 20px, word 25px.
+export function Lockup({ className = '', size = 'header' }) {
+  const footer = size === 'footer';
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <TefiLogo variant="mark" title="" className={`w-auto ${markClass}`} />
-      <TefiLogo variant="wordmark" title="" className={`w-auto ${wordClass}`} />
+    <span className={`inline-flex items-center ${footer ? 'gap-2' : 'gap-2.5'} ${className}`}>
+      <TefiLogo variant="mark" title="" className={`w-auto shrink-0 ${footer ? 'h-[20px]' : 'h-[23px]'}`} />
+      <span className={`normal-case font-semibold leading-none tracking-[-0.03em] ${footer ? 'text-[25px]' : 'text-[26px] lg:text-[30px]'}`}>tefi</span>
     </span>
   );
 }
@@ -72,16 +74,9 @@ export default function SiteHeader() {
   const t = useCopy(lang).nav;
   const location = useLocation();
   const go = useSectionNav();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useActiveSection(location.pathname === '/');
 
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
   useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!open) return;
@@ -102,7 +97,7 @@ export default function SiteHeader() {
         {t.skip}
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EEEEEE] transition-shadow duration-300 ${scrolled || open ? 'shadow-[0_1px_16px_rgba(0,0,0,0.05)]' : ''}`}
+        className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EEEEEE]"
       >
         <div className="mx-auto w-full max-w-[1208px] px-5 sm:px-10 lg:px-14 h-16 lg:h-20 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
           <Link to="/" aria-label={t.home} className="justify-self-start text-black" onClick={() => location.pathname === '/' && window.scrollTo({ top: 0, behavior: reduceMotion() ? 'instant' : 'smooth' })}>

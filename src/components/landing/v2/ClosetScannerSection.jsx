@@ -36,7 +36,7 @@ export default function ClosetScannerSection() {
 
         <Reveal delay={0.1}>
           {/* The scan, live — official product film: AI recognizing every piece in a real closet */}
-          <div className="relative rounded-[2px] overflow-hidden bg-[#FAFAF9]" style={{ aspectRatio: '864 / 496' }}>
+          <div className="relative rounded-[2px] overflow-hidden bg-[#F8F3EA]" style={{ aspectRatio: '864 / 496' }}>
             <LazyVideo src="/video/closet-scan-v4.mp4" poster="/video/poster-closet-scan-v4.jpg" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           <Caption n="Fig. 02">{t.caption}</Caption>
