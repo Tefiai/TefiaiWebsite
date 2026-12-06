@@ -43,9 +43,9 @@ const META = {
     pt: ['Scanner de Closet — Seu Closet, Entendido pela IA — Tefi', 'Escaneie seu guarda-roupa uma vez. A Tefi reconhece cada peça e cria looks reais com o que você já tem.'],
   },
   '/pricing': {
-    en: ['Pricing — Free, Plus and Premium — Tefi', 'Start free with your color analysis. Plus is $4.99 a month with a 7-day free trial; Premium is $9.99.'],
-    es: ['Precios — Free, Plus y Premium — Tefi', 'Empieza gratis con tu análisis de color. Plus cuesta $4.99 al mes con 7 días gratis; Premium, $9.99.'],
-    pt: ['Preços — Free, Plus e Premium — Tefi', 'Comece grátis com sua análise de cor. Plus custa $4.99 por mês com 7 dias grátis; Premium, $9.99.'],
+    en: ['Pricing — Free, Plus and Premium — Tefi', 'Start free with your color analysis. Plus is $6.99 a month with a 7-day free trial; Premium is $12.99.'],
+    es: ['Precios — Free, Plus y Premium — Tefi', 'Empieza gratis con tu análisis de color. Plus cuesta $6.99 al mes con 7 días gratis; Premium, $12.99.'],
+    pt: ['Preços — Free, Plus e Premium — Tefi', 'Comece grátis com sua análise de cor. Plus custa $6.99 por mês com 7 dias grátis; Premium, $12.99.'],
   },
   '/onboarding': {
     en: ['Build Your Image Profile — Tefi', 'Answer a few quick questions and Tefi composes your colours, style identity, fit guidance and first outfit.'],

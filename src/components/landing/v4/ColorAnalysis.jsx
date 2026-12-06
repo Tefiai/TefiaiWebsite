@@ -4,7 +4,7 @@ import { useLang } from '@/lib/LanguageContext';
 import { useCopy, signupHref } from '@/lib/siteCopy';
 import { createWaitlistSignup, buildSignupPayload, getWaitlistCount } from '@/lib/signupUtils';
 import ColorWheel, { DEFAULT_SEASON } from './ColorWheel';
-import { Container, Section, track } from './kit';
+import { Container, Section, Accent, track } from './kit';
 
 /*
  * 3 · Free color analysis (mockup v2, Dec 2026): "Unlock your colors." The black unlock
@@ -185,7 +185,7 @@ export default function ColorAnalysis() {
   const [[w1, w2], caption] = t.seasons[sel];
 
   return (
-    <Section id="color-analysis" labelledBy="color-title" pad="lg:py-[88px]">
+    <Section id="color-analysis" labelledBy="color-title" tone="alt" pad="lg:py-[88px]">
       <Container>
         <div className="flex flex-wrap items-center gap-14">
           {/* Left: the offer */}
@@ -193,12 +193,12 @@ export default function ColorAnalysis() {
             <span className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[#F6ECEE] text-[#63252F] text-[12px] font-semibold uppercase tracking-[0.08em]">
               <LockOpen size={14} />{t.badge}
             </span>
-            <h2 id="color-title" className="font-serif mt-5 text-[36px] min-[760px]:text-[52px] leading-[1.06] tracking-[-0.025em] text-black">{t.title}</h2>
+            <h2 id="color-title" className="font-serif mt-5 text-[42px] min-[760px]:text-[60px] leading-[1.0] text-black"><Accent text={t.title} /></h2>
             <p className="mt-5 max-w-[470px] text-[17px] leading-[1.6] text-[#5C5C5C]">{t.body}</p>
 
             <ul className="mt-7 max-w-[500px] grid grid-cols-1 min-[760px]:grid-cols-2 gap-2.5">
               {t.perks.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 rounded-[14px] bg-[#F8F3EA] border border-[#EEEEEE] px-3.5 py-3 text-[14px] font-medium text-black">
+                <li key={p} className="flex items-center gap-2.5 rounded-[14px] bg-white border border-[#EEEEEE] px-3.5 py-3 text-[14px] font-medium text-black">
                   <span className="shrink-0 w-[22px] h-[22px] rounded-full bg-[#63252F] text-white inline-flex items-center justify-center"><CheckIcon size={12} /></span>
                   {p}
                 </li>

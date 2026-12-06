@@ -28,25 +28,25 @@ export const CHAPTERS = [
 // ── Plans (single source for home + /pricing). Premium → Plus → Free, Plus highlighted.
 export const PLANS = {
   en: [
-    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ month', srPrice: '9 dollars 99 per month', cta: 'Go Premium',
+    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ month', srPrice: '12 dollars 99 per month', cta: 'Go Premium',
       features: ['Everything in Plus', 'Unlimited fitting room', 'Inner Circle voting', 'Personal shopping picks'] },
-    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ month', srPrice: '4 dollars 99 per month', cta: 'Try Plus free for 7 days', badge: 'Most popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ month', srPrice: '6 dollars 99 per month', cta: 'Try Plus free for 7 days', badge: 'Most popular', highlighted: true, trialDays: 7,
       features: ['Everything in Free', 'Unlimited closet + chats', 'Avatar try-on', 'Trip planner'] },
     { id: 'free', name: 'Free', price: '$0', period: 'forever', srPrice: 'free forever', cta: 'Start free',
       features: ['Free color analysis', 'Closet up to 30 pieces', '5 Tefi chats a day', 'Your avatar'] },
   ],
   es: [
-    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ mes', srPrice: '9 dólares con 99 al mes', cta: 'Ir a Premium',
+    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ mes', srPrice: '12 dólares con 99 al mes', cta: 'Ir a Premium',
       features: ['Todo lo de Plus', 'Probador ilimitado', 'Votos del Inner Circle', 'Selección de compras personal'] },
-    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ mes', srPrice: '4 dólares con 99 al mes', cta: 'Prueba Plus gratis 7 días', badge: 'Más popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ mes', srPrice: '6 dólares con 99 al mes', cta: 'Prueba Plus gratis 7 días', badge: 'Más popular', highlighted: true, trialDays: 7,
       features: ['Todo lo de Free', 'Clóset y chats ilimitados', 'Prueba con tu avatar', 'Planificador de viajes'] },
     { id: 'free', name: 'Free', price: '$0', period: 'para siempre', srPrice: 'gratis para siempre', cta: 'Empieza gratis',
       features: ['Análisis de color gratis', 'Clóset de hasta 30 prendas', '5 chats con Tefi al día', 'Tu avatar'] },
   ],
   pt: [
-    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ mês', srPrice: '9 dólares e 99 por mês', cta: 'Assinar Premium',
+    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ mês', srPrice: '12 dólares e 99 por mês', cta: 'Assinar Premium',
       features: ['Tudo do Plus', 'Provador ilimitado', 'Votos do Inner Circle', 'Seleção de compras pessoal'] },
-    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ mês', srPrice: '4 dólares e 99 por mês', cta: 'Teste o Plus grátis por 7 dias', badge: 'Mais popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ mês', srPrice: '6 dólares e 99 por mês', cta: 'Teste o Plus grátis por 7 dias', badge: 'Mais popular', highlighted: true, trialDays: 7,
       features: ['Tudo do Free', 'Closet e chats ilimitados', 'Prova com seu avatar', 'Planejador de viagens'] },
     { id: 'free', name: 'Free', price: '$0', period: 'para sempre', srPrice: 'grátis para sempre', cta: 'Comece grátis',
       features: ['Análise de cor grátis', 'Closet de até 30 peças', '5 chats com a Tefi por dia', 'Seu avatar'] },
@@ -59,10 +59,12 @@ export const COPY = {
     nav: { how: 'How it works', color: 'Free color analysis', pricing: 'Pricing', login: 'Log in', signup: 'Sign up', menu: 'Menu', close: 'Close menu', skip: 'Skip to main content', home: 'Tefi home' },
     hero: {
       eyebrow: 'Your closet, full of possibilities',
-      title: 'Ask Tefi what to wear.',
+      title: 'Ask Tefi *what to wear.*',
       sub: 'Your AI stylist, built from your own closet. Try it now, no account needed.',
       signup: 'Sign up free', login: 'Log in',
       film: 'Style, connected beautifully.',
+      filmLabel: 'The Tefi film', filmName: 'The Tefi film, 15 seconds, no sound', play: 'Play the film', pause: 'Pause the film', fullscreen: 'Full screen',
+      seasonCard: 'Your season', seasonName: 'Warm Autumn',
     },
     chat: {
       label: 'Message Tefi', placeholder: 'Ask Tefi anything…', send: 'Send', mic: 'Speak to Tefi', stop: 'Stop recording', listening: 'Listening…',
@@ -103,7 +105,7 @@ export const COPY = {
       },
     },
     how: {
-      eyebrow: 'See it in action', title: 'Watch Tefi style a real week.',
+      eyebrow: 'See it in action', title: 'Watch Tefi style *a real week.*',
       sub1: 'A one-minute tour of the app.', sub2: 'Pick a chapter or watch it all.',
       label: 'App demo', chapter: 'Chapter', play: 'Play', pause: 'Pause', fullscreen: 'Full screen', exitFullscreen: 'Exit full screen',
       cc: 'Captions', seek: 'Seek', videoName: 'Tefi app demo',
@@ -117,7 +119,7 @@ export const COPY = {
     },
     color: {
       badge: 'Unlocked for you · $0',
-      title: 'Unlock your colors.',
+      title: 'Unlock *your colors.*',
       body: "One selfie, 30 seconds, and Tefi reveals the season you were born with and the colors that make you glow. No card, no catch. It's yours to keep.",
       perks: ['Your season, 1 of 12', 'Your best-colors palette', 'Colors to use with care', 'Saved to your profile'],
       cta: 'Unlock your colors for free',
@@ -137,10 +139,24 @@ export const COPY = {
         [['Light', 'Summer'], 'light, cool and soft'], [['Cool', 'Summer'], 'cool, calm and elegant'], [['Soft', 'Summer'], 'dusty, cool and blended'],
       ],
     },
-    pricing: { eyebrow: 'Pricing', title: 'Pick your plan, or start free.', foot: 'Prices in USD. Cancel anytime.' },
-    brands: { eyebrow: 'Styled across the brands you love', note: 'Brand names and logos are trademarks of their respective owners.' },
+    app: {
+      eyebrow: 'Inside the app', title: 'Everything you will *see in Tefi.*', sub: 'A preview of the app with sample content, styled the way your own closet will be.',
+      preview: 'App preview · sample content',
+      tabs: [
+        { key: 'closet', title: 'Your closet, organized', desc: 'Scan once. Every piece sorted, every outfit ready.' },
+        { key: 'tryon', title: 'Try it on first', desc: 'See each look on a realistic avatar of you.' },
+        { key: 'shop', title: 'Shop what you are missing', desc: 'Picks from the brands you love that fill real gaps.' },
+        { key: 'trends', title: 'Trends that fit you', desc: 'What is new, matched to what you already own.' },
+      ],
+      closet: { label: 'Wardrobe scan', pieces: 'pieces', outfits: 'outfits ready', cats: ['Outerwear', 'Knits', 'Trousers', 'Shoes', 'Bags'], done: 'Scan complete' },
+      tryon: { label: 'Avatar try-on', look: 'Slip dress + camel coat', fit: 'Looks right on you', palette: 'In your season' },
+      shop: { label: 'Picks for your closet', why: ['Your missing outer layer', 'Works with 14 pieces', 'Your season, exactly', 'Completes 9 outfits'], match: 'match' },
+      trends: { label: 'Trending for you', items: [['Ballet flats', 'You own 2 matches'], ['Wide-leg trousers', 'Pairs with 11 pieces'], ['Chocolate brown', 'Made for Warm Autumn']] },
+    },
+    pricing: { eyebrow: 'Pricing', title: 'Pick your plan, *or start free.*', foot: 'Prices in USD. Cancel anytime.' },
+    brands: { eyebrow: 'Brands in the app', title: 'Style the brands *you already love.*', note: 'Brand partnerships coming soon. Logos shown for illustration; trademarks belong to their owners.' },
     cta: {
-      title: 'Start with one selfie.', sub: 'Sign up in under a minute.',
+      title: 'Start with *one selfie.*', sub: 'Sign up in under a minute.',
       signup: 'Sign up free', login: 'Log in', stores: 'Also on the App Store and Google Play',
     },
     footer: {
@@ -164,10 +180,12 @@ export const COPY = {
     nav: { how: 'Cómo funciona', color: 'Análisis de color gratis', pricing: 'Precios', login: 'Entrar', signup: 'Regístrate', menu: 'Menú', close: 'Cerrar menú', skip: 'Saltar al contenido', home: 'Inicio de Tefi' },
     hero: {
       eyebrow: 'Tu clóset, lleno de posibilidades',
-      title: 'Pregúntale a Tefi qué ponerte.',
+      title: 'Pregúntale a Tefi *qué ponerte.*',
       sub: 'Tu estilista con IA, creada a partir de tu propio clóset. Pruébala ya, sin crear cuenta.',
       signup: 'Regístrate gratis', login: 'Entrar',
       film: 'Estilo, conectado con belleza.',
+      filmLabel: 'El film de Tefi', filmName: 'El film de Tefi, 15 segundos, sin sonido', play: 'Reproducir el film', pause: 'Pausar el film', fullscreen: 'Pantalla completa',
+      seasonCard: 'Tu estación', seasonName: 'Otoño Cálido',
     },
     chat: {
       label: 'Escríbele a Tefi', placeholder: 'Pregúntale lo que quieras a Tefi…', send: 'Enviar', mic: 'Háblale a Tefi', stop: 'Detener grabación', listening: 'Escuchando…',
@@ -208,7 +226,7 @@ export const COPY = {
       },
     },
     how: {
-      eyebrow: 'Mírala en acción', title: 'Mira a Tefi vestir una semana real.',
+      eyebrow: 'Mírala en acción', title: 'Mira a Tefi vestir *una semana real.*',
       sub1: 'Un recorrido de un minuto por la app.', sub2: 'Elige un capítulo o míralo completo.',
       label: 'Demo de la app', chapter: 'Capítulo', play: 'Reproducir', pause: 'Pausar', fullscreen: 'Pantalla completa', exitFullscreen: 'Salir de pantalla completa',
       cc: 'Subtítulos', seek: 'Buscar', videoName: 'Demo de la app Tefi',
@@ -222,7 +240,7 @@ export const COPY = {
     },
     color: {
       badge: 'Desbloqueado para ti · $0',
-      title: 'Desbloquea tus colores.',
+      title: 'Desbloquea *tus colores.*',
       body: 'Una selfie, 30 segundos, y Tefi revela la estación con la que naciste y los colores que te hacen brillar. Sin tarjeta, sin trampa. Es tuyo para siempre.',
       perks: ['Tu estación, 1 de 12', 'Tu paleta de mejores colores', 'Colores para usar con cuidado', 'Guardado en tu perfil'],
       cta: 'Desbloquea tus colores gratis',
@@ -242,10 +260,24 @@ export const COPY = {
         [['Verano', 'Claro'], 'claro, frío y suave'], [['Verano', 'Frío'], 'frío, sereno y elegante'], [['Verano', 'Suave'], 'empolvado, frío y difuminado'],
       ],
     },
-    pricing: { eyebrow: 'Precios', title: 'Elige tu plan, o empieza gratis.', foot: 'Precios en USD. Cancela cuando quieras.' },
-    brands: { eyebrow: 'Tu estilo, en las marcas que amas', note: 'Los nombres y logotipos son marcas registradas de sus respectivos dueños.' },
+    app: {
+      eyebrow: 'Dentro de la app', title: 'Todo lo que vas a *ver en Tefi.*', sub: 'Una vista previa de la app con contenido de muestra, como se verá tu propio clóset.',
+      preview: 'Vista previa · contenido de muestra',
+      tabs: [
+        { key: 'closet', title: 'Tu clóset, en orden', desc: 'Escanea una vez. Cada prenda ordenada, cada outfit listo.' },
+        { key: 'tryon', title: 'Pruébatelo primero', desc: 'Mira cada look en un avatar realista de ti.' },
+        { key: 'shop', title: 'Compra lo que te falta', desc: 'Selección de las marcas que amas que llena vacíos reales.' },
+        { key: 'trends', title: 'Tendencias que te quedan', desc: 'Lo nuevo, combinado con lo que ya tienes.' },
+      ],
+      closet: { label: 'Escaneo de clóset', pieces: 'prendas', outfits: 'outfits listos', cats: ['Abrigos', 'Tejidos', 'Pantalones', 'Zapatos', 'Bolsos'], done: 'Escaneo completo' },
+      tryon: { label: 'Prueba en avatar', look: 'Vestido lencero + abrigo camel', fit: 'Te queda perfecto', palette: 'En tu estación' },
+      shop: { label: 'Para tu clóset', why: ['La capa que te faltaba', 'Combina con 14 prendas', 'Tu estación, exacta', 'Completa 9 outfits'], match: 'afinidad' },
+      trends: { label: 'Tendencias para ti', items: [['Bailarinas', 'Tienes 2 que combinan'], ['Pantalón ancho', 'Combina con 11 prendas'], ['Marrón chocolate', 'Hecho para Otoño Cálido']] },
+    },
+    pricing: { eyebrow: 'Precios', title: 'Elige tu plan, *o empieza gratis.*', foot: 'Precios en USD. Cancela cuando quieras.' },
+    brands: { eyebrow: 'Marcas en la app', title: 'Combina las marcas *que ya amas.*', note: 'Alianzas con marcas muy pronto. Logotipos con fines ilustrativos; las marcas pertenecen a sus dueños.' },
     cta: {
-      title: 'Empieza con una selfie.', sub: 'Regístrate en menos de un minuto.',
+      title: 'Empieza con *una selfie.*', sub: 'Regístrate en menos de un minuto.',
       signup: 'Regístrate gratis', login: 'Entrar', stores: 'También en App Store y Google Play',
     },
     footer: {
@@ -269,10 +301,12 @@ export const COPY = {
     nav: { how: 'Como funciona', color: 'Análise de cor grátis', pricing: 'Preços', login: 'Entrar', signup: 'Cadastre-se', menu: 'Menu', close: 'Fechar menu', skip: 'Pular para o conteúdo', home: 'Início da Tefi' },
     hero: {
       eyebrow: 'Seu closet, cheio de possibilidades',
-      title: 'Pergunte à Tefi o que vestir.',
+      title: 'Pergunte à Tefi *o que vestir.*',
       sub: 'Sua stylist com IA, criada a partir do seu próprio closet. Experimente agora, sem criar conta.',
       signup: 'Cadastre-se grátis', login: 'Entrar',
       film: 'Estilo, conectado com beleza.',
+      filmLabel: 'O filme da Tefi', filmName: 'O filme da Tefi, 15 segundos, sem som', play: 'Reproduzir o filme', pause: 'Pausar o filme', fullscreen: 'Tela cheia',
+      seasonCard: 'Sua estação', seasonName: 'Outono Quente',
     },
     chat: {
       label: 'Mensagem para a Tefi', placeholder: 'Pergunte qualquer coisa à Tefi…', send: 'Enviar', mic: 'Fale com a Tefi', stop: 'Parar gravação', listening: 'Ouvindo…',
@@ -313,7 +347,7 @@ export const COPY = {
       },
     },
     how: {
-      eyebrow: 'Veja em ação', title: 'Veja a Tefi vestir uma semana real.',
+      eyebrow: 'Veja em ação', title: 'Veja a Tefi vestir *uma semana real.*',
       sub1: 'Um tour de um minuto pelo app.', sub2: 'Escolha um capítulo ou assista tudo.',
       label: 'Demo do app', chapter: 'Capítulo', play: 'Reproduzir', pause: 'Pausar', fullscreen: 'Tela cheia', exitFullscreen: 'Sair da tela cheia',
       cc: 'Legendas', seek: 'Buscar', videoName: 'Demo do app Tefi',
@@ -327,7 +361,7 @@ export const COPY = {
     },
     color: {
       badge: 'Desbloqueado para você · $0',
-      title: 'Desbloqueie suas cores.',
+      title: 'Desbloqueie *suas cores.*',
       body: 'Uma selfie, 30 segundos, e a Tefi revela a estação com que você nasceu e as cores que fazem você brilhar. Sem cartão, sem pegadinha. É sua para sempre.',
       perks: ['Sua estação, 1 de 12', 'Sua paleta de melhores cores', 'Cores para usar com cuidado', 'Salvo no seu perfil'],
       cta: 'Desbloqueie suas cores grátis',
@@ -347,10 +381,24 @@ export const COPY = {
         [['Verão', 'Claro'], 'claro, frio e suave'], [['Verão', 'Frio'], 'frio, sereno e elegante'], [['Verão', 'Suave'], 'empoeirado, frio e esfumado'],
       ],
     },
-    pricing: { eyebrow: 'Preços', title: 'Escolha seu plano, ou comece grátis.', foot: 'Preços em USD. Cancele quando quiser.' },
-    brands: { eyebrow: 'Seu estilo, nas marcas que você ama', note: 'Nomes e logotipos são marcas registradas de seus respectivos donos.' },
+    app: {
+      eyebrow: 'Dentro do app', title: 'Tudo o que você vai *ver na Tefi.*', sub: 'Uma prévia do app com conteúdo de exemplo, como o seu próprio closet vai aparecer.',
+      preview: 'Prévia do app · conteúdo de exemplo',
+      tabs: [
+        { key: 'closet', title: 'Seu closet, organizado', desc: 'Escaneie uma vez. Cada peça no lugar, cada look pronto.' },
+        { key: 'tryon', title: 'Prove antes', desc: 'Veja cada look em um avatar realista de você.' },
+        { key: 'shop', title: 'Compre o que falta', desc: 'Seleção das marcas que você ama que preenche lacunas reais.' },
+        { key: 'trends', title: 'Tendências que combinam', desc: 'O que é novo, combinado com o que você já tem.' },
+      ],
+      closet: { label: 'Scan do closet', pieces: 'peças', outfits: 'looks prontos', cats: ['Casacos', 'Tricôs', 'Calças', 'Sapatos', 'Bolsas'], done: 'Scan completo' },
+      tryon: { label: 'Prova no avatar', look: 'Vestido slip + casaco camel', fit: 'Fica perfeito em você', palette: 'Na sua estação' },
+      shop: { label: 'Para o seu closet', why: ['A camada que faltava', 'Combina com 14 peças', 'Sua estação, exata', 'Completa 9 looks'], match: 'afinidade' },
+      trends: { label: 'Tendências para você', items: [['Sapatilhas', 'Você tem 2 que combinam'], ['Calça pantalona', 'Combina com 11 peças'], ['Marrom chocolate', 'Feito para Outono Quente']] },
+    },
+    pricing: { eyebrow: 'Preços', title: 'Escolha seu plano, *ou comece grátis.*', foot: 'Preços em USD. Cancele quando quiser.' },
+    brands: { eyebrow: 'Marcas no app', title: 'Combine as marcas *que você já ama.*', note: 'Parcerias com marcas em breve. Logotipos meramente ilustrativos; as marcas pertencem aos seus donos.' },
     cta: {
-      title: 'Comece com uma selfie.', sub: 'Cadastre-se em menos de um minuto.',
+      title: 'Comece com *uma selfie.*', sub: 'Cadastre-se em menos de um minuto.',
       signup: 'Cadastre-se grátis', login: 'Entrar', stores: 'Também na App Store e no Google Play',
     },
     footer: {

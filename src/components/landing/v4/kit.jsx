@@ -21,6 +21,12 @@ export function Section({ id, labelledBy, tone = 'white', pad = 'lg:py-20', clas
   );
 }
 
+// Headlines carry one italic accent, marked in the copy with *asterisks*.
+export function Accent({ text }) {
+  return String(text).split(/(\*[^*]+\*)/).filter(Boolean).map((p, i) =>
+    p.startsWith('*') ? <em key={i} className="italic">{p.slice(1, -1)}</em> : <React.Fragment key={i}>{p}</React.Fragment>);
+}
+
 export const Eyebrow = ({ children, className = '', light = false }) => (
   <p className={`text-[12px] leading-none uppercase tracking-[0.3em] ${light ? 'text-[#8A8A8A]' : 'text-[#5C5C5C]'} ${className}`}>{children}</p>
 );

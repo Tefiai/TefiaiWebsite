@@ -55,7 +55,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Geist', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     background-color: #FFFFFF;
     color: #000000;
@@ -156,16 +156,17 @@ html {
   animation: shimmer 2.5s ease-in-out infinite;
 }
 
-/* One typeface: Outfit (Dec 2026 mockup v2). .font-serif is kept as the "display" role so the
-   deeper pages inherit the headline setting: weight 500, tight -0.025em tracking. Outfit has no
-   italic, so accents stay upright instead of a synthetic slant. */
+/* Display face: Instrument Serif (one weight, true italic for accents). Text face: Geist.
+   The tefi wordmark keeps Outfit 600 (see .font-logo). */
 .font-serif {
-  font-family: 'Outfit', system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
-.font-serif.italic, .font-serif .italic { font-style: normal; }
-.font-serif.display { font-weight: 500; letter-spacing: -0.025em; }
+.font-serif em, .font-serif .italic { font-style: italic; font-weight: 400; }
+.font-serif.display { font-weight: 400; letter-spacing: -0.015em; }
+.font-logo { font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+.tabular { font-variant-numeric: tabular-nums; }
 .text-pretty { text-wrap: pretty; }
 
 /* Chat typing dots */
@@ -307,3 +308,7 @@ html {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { transition: none !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Tab panel crossfade (Inside the app) */
+@keyframes tefiFade { from { opacity: 0; transform: scale(1.012); } to { opacity: 1; transform: none; } }
+.tefi-fade { animation: tefiFade .5s ease both; }

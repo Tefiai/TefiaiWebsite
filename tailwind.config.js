@@ -5,8 +5,8 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			serif: ['Outfit', 'system-ui', 'sans-serif'],
-  			sans: ['Outfit', 'system-ui', 'sans-serif'],
+  			serif: ['Instrument Serif', 'Georgia', 'serif'],
+  			sans: ['Geist', 'system-ui', 'sans-serif'],
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

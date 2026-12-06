@@ -3,7 +3,7 @@ import { Play, Pause, Maximize2, Minimize2 } from 'lucide-react';
 import TefiLogo from '@/components/brand/TefiLogo';
 import { useLang } from '@/lib/LanguageContext';
 import { useCopy, CHAPTERS } from '@/lib/siteCopy';
-import { Container, Section, Eyebrow, track } from './kit';
+import { Container, Section, Eyebrow, Accent, track } from './kit';
 
 /*
  * "How it works" — the four Tefi product films played back to back as one chaptered demo.
@@ -142,7 +142,7 @@ export default function HowItWorks() {
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div>
             <Eyebrow>{t.eyebrow}</Eyebrow>
-            <h2 id="how-title" className="font-serif mt-4 text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.15] text-black text-balance">{t.title}</h2>
+            <h2 id="how-title" className="font-serif mt-4 text-[38px] sm:text-[46px] lg:text-[54px] leading-[1.02] text-black text-balance"><Accent text={t.title} /></h2>
           </div>
           <p className="lg:text-right text-[14px] leading-[1.7] text-[#5C5C5C]">
             {t.sub1}<br className="hidden lg:block" /> {t.sub2}

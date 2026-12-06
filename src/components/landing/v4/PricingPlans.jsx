@@ -27,7 +27,7 @@ export default function PricingPlans({ source = 'pricing' }) {
               {p.badge && <span className="sr-only"> — {p.badge}</span>}
             </h3>
             <p className="flex items-baseline gap-2">
-              <span className="text-[40px] font-medium leading-none tracking-[-0.02em]" aria-hidden="true">{p.price}</span>
+              <span className="font-serif text-[48px] leading-none" aria-hidden="true">{p.price}</span>
               <span className={`text-[13px] ${dark ? 'text-[#BDBDBD]' : 'text-[#5C5C5C]'}`} aria-hidden="true">{p.period}</span>
               <span className="sr-only">{p.srPrice}</span>
             </p>

@@ -15,7 +15,7 @@ export function Lockup({ className = '', size = 'header' }) {
   return (
     <span className={`inline-flex items-center ${footer ? 'gap-2' : 'gap-2.5'} ${className}`}>
       <TefiLogo variant="mark" title="" className={`w-auto shrink-0 ${footer ? 'h-[20px]' : 'h-[23px]'}`} />
-      <span className={`normal-case font-semibold leading-none tracking-[-0.03em] ${footer ? 'text-[25px]' : 'text-[26px] lg:text-[30px]'}`}>tefi</span>
+      <span className={`font-logo normal-case leading-none ${footer ? 'text-[25px]' : 'text-[26px] lg:text-[30px]'}`}>tefi</span>
     </span>
   );
 }
