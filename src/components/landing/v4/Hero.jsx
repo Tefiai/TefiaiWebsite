@@ -25,7 +25,7 @@ const fmt = (s) => { const t = Math.max(0, Math.floor(s || 0)); return `${Math.f
 
 /*
  * The Tefi film, now a player of its own beside the words (Diego, Dec 6: "put it on the
- * side so the video is playable"). The 1168×672 cut is shown in a 4:5 frame at no more
+ * side so the video is playable"). It is a different film from the background one (Diego, Dec 6: "only one of the videos playing" when both showed the same film): the power-dressing cut, 0–8.7s, upscaled to 1168×672, the title cleaned off. Shown in a 4:5 frame at no more
  * than its native height, so it stays crisp. It plays muted while on screen, pauses when
  * scrolled away, and never starts on its own under reduced motion or after a pause.
  */
@@ -36,7 +36,7 @@ function HeroFilm({ t }) {
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [dur, setDur] = useState(15);
+  const [dur, setDur] = useState(8.7);
 
   const play = useCallback(() => { const p = videoRef.current?.play(); if (p && p.catch) p.catch(() => {}); }, []);
   const toggle = () => {
@@ -93,8 +93,8 @@ function HeroFilm({ t }) {
       >
         <video
           ref={videoRef}
-          src="/video/hero-film-m.mp4"
-          poster="/video/poster-hero-film-m.jpg"
+          src="/video/hero-side-film.mp4"
+          poster="/video/poster-hero-side-film.jpg"
           muted
           loop
           playsInline
@@ -103,7 +103,7 @@ function HeroFilm({ t }) {
           onClick={toggle}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 15)}
+          onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 8.7)}
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
           className="absolute inset-0 w-full h-full object-cover cursor-pointer"
         />
