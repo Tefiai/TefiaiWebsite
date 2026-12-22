@@ -1,22 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import TefiLogo from '@/components/brand/TefiLogo';
+import TefiLogoV2 from '@/components/brand/TefiLogoV2';
 import { useLang } from '@/lib/LanguageContext';
 import { useCopy, signupHref, loginHref } from '@/lib/siteCopy';
 import { Pill, track } from './kit';
 
 export const SECTION_IDS = ['how-it-works', 'color-analysis', 'pricing'];
 
-// Horizontal lockup (mockup v2): the bow mark, then "tefi" set as real lowercase text in
-// Outfit SemiBold. Header: mark 23px tall, word 30px. Footer: mark 20px, word 25px.
+// Horizontal lockup (mockup v2): the bow and "tefi" as one drawing. Header 112×30, footer 89×24.
 export function Lockup({ className = '', size = 'header' }) {
-  const footer = size === 'footer';
   return (
-    <span className={`inline-flex items-center ${footer ? 'gap-2' : 'gap-2.5'} ${className}`}>
-      <TefiLogo variant="mark" title="" className={`w-auto shrink-0 ${footer ? 'h-[20px]' : 'h-[23px]'}`} />
-      <span className={`font-logo normal-case leading-none ${footer ? 'text-[25px]' : 'text-[26px] lg:text-[30px]'}`}>tefi</span>
-    </span>
+    <TefiLogoV2 title="" className={`block h-auto ${size === 'footer' ? 'w-[89px]' : 'w-[97px] lg:w-[112px]'} ${className}`} />
   );
 }
 
@@ -99,8 +94,8 @@ export default function SiteHeader() {
       <header
         className="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#EEEEEE]"
       >
-        <div className="mx-auto w-full max-w-[1208px] px-5 sm:px-10 lg:px-14 h-16 lg:h-20 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
-          <Link to="/" aria-label={t.home} className="justify-self-start text-black" onClick={() => location.pathname === '/' && window.scrollTo({ top: 0, behavior: reduceMotion() ? 'instant' : 'smooth' })}>
+        <div className="mx-auto w-full max-w-[1208px] px-5 sm:px-10 lg:px-14 h-16 lg:h-20 flex items-center justify-between gap-6">
+          <Link to="/" aria-label={t.home} className="shrink-0 text-black" onClick={() => location.pathname === '/' && window.scrollTo({ top: 0, behavior: reduceMotion() ? 'instant' : 'smooth' })}>
             <Lockup />
           </Link>
 
@@ -121,7 +116,7 @@ export default function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="justify-self-end flex items-center gap-2.5">
+          <div className="flex items-center lg:items-start gap-2.5">
             <Pill href={loginHref('header')} variant="secondary" size="sm" className="hidden sm:inline-flex" onClick={() => track('cta_click', { location: 'header', label: 'login' })}>{t.login}</Pill>
             <Pill href={signupHref('header')} variant="primary" size="sm" onClick={() => track('cta_click', { location: 'header', label: 'signup' })}>{t.signup}</Pill>
             <button

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, Check, Sparkles, Lock } from 'lucide-react';
 import { createWaitlistSignup, buildSignupPayload } from '@/lib/signupUtils';
-import TefiLogo from '@/components/brand/TefiLogo';
+import TefiLogoV2 from '@/components/brand/TefiLogoV2';
 
 const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
@@ -104,7 +104,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-[#FFFFFF] font-sans text-[#0E0E0E] antialiased flex flex-col">
       <header className="px-6 sm:px-10 h-[76px] flex items-center justify-between border-b border-[#1A1918]/8">
         <button onClick={() => navigate('/')} aria-label="Tefi — home" className="text-[#0E0E0E]">
-          <TefiLogo title="" className="block w-[44px] h-auto" />
+          <TefiLogoV2 title="" className="block w-[97px] h-auto" />
         </button>
         <button onClick={() => navigate('/')} className="text-[10.5px] tracking-[0.2em] uppercase text-[#807A71] hover:text-[#0E0E0E] transition-colors">Save & Exit</button>
       </header>

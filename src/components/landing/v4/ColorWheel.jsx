@@ -81,8 +81,8 @@ export default function ColorWheel({ sel, onPick, names, could, pill, live }) {
 
       {/* Centre: white disc, 36% of the box */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[36%] aspect-square rounded-full bg-white flex flex-col items-center justify-center text-center pointer-events-none">
-        <span className="uppercase text-[#5C5C5C] leading-none" style={{ fontSize: 'clamp(8px, 2.3cqw, 11px)', letterSpacing: '0.28em', marginRight: '-0.28em' }}>{could}</span>
-        <span aria-live={live ? 'polite' : 'off'} className="mt-2 font-serif text-black leading-[1.0]" style={{ fontSize: 'clamp(22px, 7.3cqw, 35px)' }}>
+        <span className="uppercase text-[#5C5C5C] leading-none" style={{ fontSize: 'clamp(8px, 2.3cqw, 11px)', letterSpacing: '0.28em' }}>{could}</span>
+        <span aria-live={live ? 'polite' : 'off'} className="mt-2 font-medium text-black leading-[1.05] tracking-[-0.02em]" style={{ fontSize: 'clamp(19px, 6.25cqw, 30px)' }}>
           {w1}<br />{w2}
         </span>
       </div>

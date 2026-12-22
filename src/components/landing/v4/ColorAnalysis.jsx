@@ -15,6 +15,8 @@ import { Container, Section, Accent, track } from './kit';
 
 const STORE_KEY = 'tefi_waitlist';
 const SHOW_COUNT_FROM = 100; // below this a number is not social proof, so the row hides
+// The mockup's "[1,284]" is a placeholder: it shows on the local dev server only, never on a deployed build.
+const LOCAL_PLACEHOLDER = import.meta.env.DEV ? '[1,284]' : null;
 const ROTATE_MS = 2600;
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,8 +85,8 @@ function Waitlist({ t, lang }) {
 
   return (
     <form onSubmit={submit} noValidate className="mt-6 max-w-[500px]">
-      <label htmlFor="wl-email" className="block mb-2 text-[13px] font-medium text-black">{t.wlLabel}</label>
-      <div className="flex flex-col gap-2.5 min-[760px]:flex-row min-[760px]:gap-0 min-[760px]:items-center min-[760px]:h-14 min-[760px]:rounded-full min-[760px]:border-[1.5px] min-[760px]:border-black min-[760px]:bg-white min-[760px]:pl-[22px] min-[760px]:pr-1.5 min-[760px]:focus-within:outline min-[760px]:focus-within:outline-2 min-[760px]:focus-within:outline-offset-2 min-[760px]:focus-within:outline-black">
+      <label htmlFor="wl-email" className="block mb-2 text-[13px] leading-[1.26] font-medium text-black">{t.wlLabel}</label>
+      <div className="flex flex-col gap-2.5 min-[760px]:flex-row min-[760px]:gap-0 min-[760px]:items-center min-[760px]:h-[58px] min-[760px]:rounded-full min-[760px]:border-[1.5px] min-[760px]:border-black min-[760px]:bg-white min-[760px]:pl-[22px] min-[760px]:pr-1.5 min-[760px]:focus-within:outline min-[760px]:focus-within:outline-2 min-[760px]:focus-within:outline-offset-2 min-[760px]:focus-within:outline-black">
         <input
           id="wl-email"
           type="email"
@@ -125,16 +127,17 @@ function SocialProof({ t }) {
     getWaitlistCount().then((c) => { if (alive && typeof c === 'number') setN(c); });
     return () => { alive = false; };
   }, []);
-  if (n == null || n < SHOW_COUNT_FROM) return null;
-  const [strong, rest] = t.proof(n.toLocaleString('en-US'));
+  const count = n != null && n >= SHOW_COUNT_FROM ? n.toLocaleString('en-US') : LOCAL_PLACEHOLDER;
+  if (!count) return null;
+  const [strong, rest] = t.proof(count);
   return (
     <div className="mt-[18px] flex items-center gap-3">
       <span className="flex" aria-hidden="true">
         {['#D5C4A1', '#C08A2E', '#8B4022', '#5C1B3B'].map((c, i) => (
-          <span key={c} className={`w-7 h-7 rounded-full border-2 border-white ${i ? '-ml-[9px]' : ''}`} style={{ background: c }} />
+          <span key={c} className={`w-8 h-8 rounded-full border-2 border-white ${i ? '-ml-[9px]' : ''}`} style={{ background: c }} />
         ))}
       </span>
-      <p className="text-[13px] text-[#5C5C5C]"><strong className="font-semibold text-black">{strong}</strong>{rest}</p>
+      <p className="text-[13px] leading-[1.26] text-[#5C5C5C]"><strong className="font-semibold text-black">{strong}</strong>{rest}</p>
     </div>
   );
 }
@@ -185,7 +188,7 @@ export default function ColorAnalysis() {
   const [[w1, w2], caption] = t.seasons[sel];
 
   return (
-    <Section id="color-analysis" labelledBy="color-title" tone="alt" pad="lg:py-[88px]">
+    <Section id="color-analysis" labelledBy="color-title" pad="lg:py-[88px]">
       <Container>
         <div className="flex flex-wrap items-center gap-14">
           {/* Left: the offer */}
@@ -193,12 +196,12 @@ export default function ColorAnalysis() {
             <span className="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[#F6ECEE] text-[#63252F] text-[12px] font-semibold uppercase tracking-[0.08em]">
               <LockOpen size={14} />{t.badge}
             </span>
-            <h2 id="color-title" className="font-serif mt-5 text-[42px] min-[760px]:text-[60px] leading-[1.0] text-black"><Accent text={t.title} /></h2>
+            <h2 id="color-title" className="font-serif mt-5 text-[36px] min-[760px]:text-[52px] leading-[1.06] text-black"><Accent text={t.title} /></h2>
             <p className="mt-5 max-w-[470px] text-[17px] leading-[1.6] text-[#5C5C5C]">{t.body}</p>
 
             <ul className="mt-7 max-w-[500px] grid grid-cols-1 min-[760px]:grid-cols-2 gap-2.5">
               {t.perks.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 rounded-[14px] bg-white border border-[#EEEEEE] px-3.5 py-3 text-[14px] font-medium text-black">
+                <li key={p} className="flex items-center gap-2.5 rounded-[14px] bg-[#F8F3EA] border border-[#EEEEEE] px-3.5 py-3 text-[14px] font-medium text-black">
                   <span className="shrink-0 w-[22px] h-[22px] rounded-full bg-[#63252F] text-white inline-flex items-center justify-center"><CheckIcon size={12} /></span>
                   {p}
                 </li>
@@ -215,7 +218,7 @@ export default function ColorAnalysis() {
 
             <Waitlist t={t} lang={lang} />
             <SocialProof t={t} />
-            <p className="mt-3.5 text-[13px] text-[#707070]">{t.reassure.join(' · ')}</p>
+            <p className="mt-3.5 text-[13px] leading-[1.26] text-[#707070]">{t.reassure.join(' · ')}</p>
           </div>
 
           {/* Right: the wheel */}
@@ -228,7 +231,7 @@ export default function ColorAnalysis() {
                 className="shrink-0 w-10 h-10 rounded-full border-[1.5px] border-black bg-white text-black inline-flex items-center justify-center transition-colors hover:bg-black hover:text-white">
                 <Chevron dir="left" />
               </button>
-              <p className="min-w-0 min-[760px]:min-w-[250px] text-center text-[14px] text-[#5C5C5C]">
+              <p className="min-w-0 min-[760px]:min-w-[250px] text-center text-[14px] leading-[1.26] text-[#5C5C5C]">
                 <span className="font-semibold text-black">{w1} {w2}</span> · {caption}
               </p>
               <button type="button" onClick={() => step(1)} onKeyDown={onArrowKey} aria-label={t.next}
@@ -236,7 +239,7 @@ export default function ColorAnalysis() {
                 <Chevron dir="right" />
               </button>
             </div>
-            <p className="text-[12.5px] text-[#707070] text-center">{t.explore}</p>
+            <p className="text-[12.5px] leading-[1.26] text-[#707070] text-center">{t.explore}</p>
           </div>
         </div>
       </Container>

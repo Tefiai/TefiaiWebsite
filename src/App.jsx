@@ -24,6 +24,7 @@ const ClosetScanner = lazy(() => import('./pages/ClosetScanner.jsx'));
 const Marketplace = lazy(() => import('./pages/Marketplace.jsx'));
 const Pricing = lazy(() => import('./pages/Pricing.jsx'));
 const Login = lazy(() => import('./pages/Login.jsx'));
+const ComingSoon = lazy(() => import('./pages/ComingSoon.jsx'));
 const Onboarding = lazy(() => import('./pages/Onboarding.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 
@@ -92,6 +93,8 @@ const AuthenticatedApp = () => {
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/login" element={<Login />} />
               <Route path="/onboarding" element={<Onboarding />} />
+              {/* Footer links from the mockup whose pages are still to be written */}
+              {['/about', '/careers', '/press', '/privacy', '/terms'].map((p) => <Route key={p} path={p} element={<ComingSoon />} />)}
               {/* Teaser product pages — reachable by link, not in the menu */}
               <Route path="/virtual-try-on" element={<VirtualTryOn />} />
               <Route path="/trends" element={<Trends />} />

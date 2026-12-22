@@ -4,18 +4,15 @@ import Reveal from '@/components/landing/v2/Reveal';
 import Hero from '@/components/landing/v4/Hero';
 import HowItWorks from '@/components/landing/v4/HowItWorks';
 import ColorAnalysis from '@/components/landing/v4/ColorAnalysis';
-import AppPreview from '@/components/landing/v4/AppPreview';
-import { BrandsRow, Pricing, CtaBanner } from '@/components/landing/v4/Sections';
+import { Pricing, CtaBanner } from '@/components/landing/v4/Sections';
 
-// Home (Dec 2026): hero (chat + playable Tefi film) → brands in the app → How it works
-// (chaptered demo) → Inside the app (4-tab preview) → Free color analysis → Pricing → CTA.
+// Home, laptop mockup v2 (Dec 2026): 1 hero with the chat → 2 the 90-second app tour →
+// 3 Unlock your colors → 4 Pricing → 5 closing banner.
 export default function HomeV2() {
   return (
     <MarketingLayout>
       <Hero />
-      <BrandsRow />
       <Reveal variant="up"><HowItWorks /></Reveal>
-      <Reveal variant="up"><AppPreview /></Reveal>
       <Reveal variant="up"><ColorAnalysis /></Reveal>
       <Reveal variant="up"><Pricing /></Reveal>
       <Reveal variant="up"><CtaBanner /></Reveal>

@@ -16,37 +16,37 @@ export const signupHref = (source, extra = {}) => withParams(SIGNUP_URL, { sourc
 export const loginHref = (source) => withParams(LOGIN_URL, { source });
 export const isExternal = (href) => /^https?:\/\//.test(href);
 
-// ── Chapters of the "How it works" film — the real Tefi product films, played in order.
-// Durations are the files' own (ffmpeg), so the timeline and chapter stamps are exact.
+// ── Chapters of the 90-second app tour (laptop mockup v2). `screen` is the app screen it opens on.
+export const TOUR_TOTAL = 90;
 export const CHAPTERS = [
-  { src: '/video/consultant-v4.mp4', poster: '/video/poster-consultant-v4.jpg', thumb: '/video/poster-consultant-v4.jpg', duration: 15.04 },
-  { src: '/video/color-analysis-v4.mp4', poster: '/video/poster-color-analysis-v4.jpg', thumb: '/video/poster-color-analysis-v4.jpg', duration: 15.04 },
-  { src: '/video/style-avatar-v4.mp4', poster: '/video/poster-style-avatar-v4.jpg', thumb: '/ui/teaser-avatar.jpg', duration: 8.83 },
-  { src: '/video/closet-scan-v4.mp4', poster: '/video/poster-closet-scan-v4.jpg', thumb: '/ui/closet-scan.jpg', duration: 13.33 },
+  { start: 0, screen: '/ui/app/ask.webp' },
+  { start: 24, screen: '/ui/app/color.webp' },
+  { start: 48, screen: '/ui/app/avatar.webp' },
+  { start: 70, screen: '/ui/app/closet.webp' },
 ];
 
 // ── Plans (single source for home + /pricing). Premium → Plus → Free, Plus highlighted.
 export const PLANS = {
   en: [
-    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ month', srPrice: '12 dollars 99 per month', cta: 'Go Premium',
+    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ month', srPrice: '9 dollars 99 per month', cta: 'Go Premium',
       features: ['Everything in Plus', 'Unlimited fitting room', 'Inner Circle voting', 'Personal shopping picks'] },
-    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ month', srPrice: '6 dollars 99 per month', cta: 'Try Plus free for 7 days', badge: 'Most popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ month', srPrice: '4 dollars 99 per month', cta: 'Try Plus free for 7 days', badge: 'Most popular', highlighted: true, trialDays: 7,
       features: ['Everything in Free', 'Unlimited closet + chats', 'Avatar try-on', 'Trip planner'] },
     { id: 'free', name: 'Free', price: '$0', period: 'forever', srPrice: 'free forever', cta: 'Start free',
       features: ['Free color analysis', 'Closet up to 30 pieces', '5 Tefi chats a day', 'Your avatar'] },
   ],
   es: [
-    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ mes', srPrice: '12 dólares con 99 al mes', cta: 'Ir a Premium',
+    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ mes', srPrice: '9 dólares con 99 al mes', cta: 'Ir a Premium',
       features: ['Todo lo de Plus', 'Probador ilimitado', 'Votos del Inner Circle', 'Selección de compras personal'] },
-    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ mes', srPrice: '6 dólares con 99 al mes', cta: 'Prueba Plus gratis 7 días', badge: 'Más popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ mes', srPrice: '4 dólares con 99 al mes', cta: 'Prueba Plus gratis 7 días', badge: 'Más popular', highlighted: true, trialDays: 7,
       features: ['Todo lo de Free', 'Clóset y chats ilimitados', 'Prueba con tu avatar', 'Planificador de viajes'] },
     { id: 'free', name: 'Free', price: '$0', period: 'para siempre', srPrice: 'gratis para siempre', cta: 'Empieza gratis',
       features: ['Análisis de color gratis', 'Clóset de hasta 30 prendas', '5 chats con Tefi al día', 'Tu avatar'] },
   ],
   pt: [
-    { id: 'premium', name: 'Premium', price: '$12.99', period: '/ mês', srPrice: '12 dólares e 99 por mês', cta: 'Assinar Premium',
+    { id: 'premium', name: 'Premium', price: '$9.99', period: '/ mês', srPrice: '9 dólares e 99 por mês', cta: 'Assinar Premium',
       features: ['Tudo do Plus', 'Provador ilimitado', 'Votos do Inner Circle', 'Seleção de compras pessoal'] },
-    { id: 'plus', name: 'Plus', price: '$6.99', period: '/ mês', srPrice: '6 dólares e 99 por mês', cta: 'Teste o Plus grátis por 7 dias', badge: 'Mais popular', highlighted: true, trialDays: 7,
+    { id: 'plus', name: 'Plus', price: '$4.99', period: '/ mês', srPrice: '4 dólares e 99 por mês', cta: 'Teste o Plus grátis por 7 dias', badge: 'Mais popular', highlighted: true, trialDays: 7,
       features: ['Tudo do Free', 'Closet e chats ilimitados', 'Prova com seu avatar', 'Planejador de viagens'] },
     { id: 'free', name: 'Free', price: '$0', period: 'para sempre', srPrice: 'grátis para sempre', cta: 'Comece grátis',
       features: ['Análise de cor grátis', 'Closet de até 30 peças', '5 chats com a Tefi por dia', 'Seu avatar'] },
@@ -106,9 +106,14 @@ export const COPY = {
     },
     how: {
       eyebrow: 'See it in action', title: 'Watch Tefi style *a real week.*',
-      sub1: 'A one-minute tour of the app.', sub2: 'Pick a chapter or watch it all.',
+      sub1: 'A 90-second tour of the app.', sub2: 'Pick a chapter or watch it all.',
       label: 'App demo', chapter: 'Chapter', play: 'Play', pause: 'Pause', fullscreen: 'Full screen', exitFullscreen: 'Exit full screen',
-      cc: 'Captions', seek: 'Seek', videoName: 'Tefi app demo',
+      cc: 'Captions', seek: 'Seek', videoName: 'Tefi app demo', noSound: 'This tour has no sound yet',
+      tour: {
+        ask: ["What's trending for a dinner tonight?", 'Quiet tailoring. Your khaki wide-leg trousers with the ivory top fit right in.'],
+        season: 'Your color season', care: 'Use with care', match: '97% match', looks: '31 looks this week',
+        swatches: ['Camel', 'Terracotta', 'Wine', 'Olive', 'Ivory', 'Mustard', 'Espresso', 'Teal'],
+      },
       error: "Video couldn't load.", retry: 'Retry',
       chapters: [
         { title: 'Ask Tefi', desc: 'Chat or talk, get a look in seconds.', caption: 'Ask Tefi anything. A full look, styled from your closet, in seconds.' },
@@ -162,9 +167,9 @@ export const COPY = {
     footer: {
       tagline: 'Your closet, full of possibilities',
       cols: [
-        { title: 'Product', links: [['Stylist', '/ai-image-consultant'], ['Closet', '/closet-scanner'], ['Colorimetry', '/color-analysis'], ['Avatar', '/style-avatar'], ['Shop', '/marketplace'], ['Trends', '/trends']] },
-        { title: 'Company', links: [['How it works', '/#how-it-works'], ['Pricing', '/#pricing'], ['Free color analysis', '/#color-analysis']] },
-        { title: 'Help', links: [['Log in', 'LOGIN'], ['Sign up', 'SIGNUP'], ['Contact', 'mailto:hello@tefiai.com']] },
+        { title: 'Product', links: [['Stylist', '/ai-image-consultant'], ['Closet', '/closet-scanner'], ['Colorimetry', '/color-analysis']] },
+        { title: 'Company', links: [['About', '/about'], ['Careers', '/careers'], ['Press', '/press']] },
+        { title: 'Help', links: [['Support', 'mailto:hello@tefiai.com'], ['Privacy', '/privacy'], ['Terms', '/terms']] },
       ],
       rights: 'All rights reserved.', language: 'Language',
     },
@@ -227,9 +232,14 @@ export const COPY = {
     },
     how: {
       eyebrow: 'Mírala en acción', title: 'Mira a Tefi vestir *una semana real.*',
-      sub1: 'Un recorrido de un minuto por la app.', sub2: 'Elige un capítulo o míralo completo.',
+      sub1: 'Un recorrido de 90 segundos por la app.', sub2: 'Elige un capítulo o míralo completo.',
       label: 'Demo de la app', chapter: 'Capítulo', play: 'Reproducir', pause: 'Pausar', fullscreen: 'Pantalla completa', exitFullscreen: 'Salir de pantalla completa',
-      cc: 'Subtítulos', seek: 'Buscar', videoName: 'Demo de la app Tefi',
+      cc: 'Subtítulos', seek: 'Buscar', videoName: 'Demo de la app Tefi', noSound: 'Este recorrido aún no tiene sonido',
+      tour: {
+        ask: ['¿Qué es tendencia para una cena esta noche?', 'Sastrería discreta. Tu pantalón ancho caqui con el top marfil queda perfecto.'],
+        season: 'Tu estación de color', care: 'Usar con cuidado', match: '97% afín', looks: '31 looks esta semana',
+        swatches: ['Camel', 'Terracota', 'Vino', 'Oliva', 'Marfil', 'Mostaza', 'Espresso', 'Petróleo'],
+      },
       error: 'No se pudo cargar el video.', retry: 'Reintentar',
       chapters: [
         { title: 'Pregúntale a Tefi', desc: 'Escribe o habla, recibe un look en segundos.', caption: 'Pregúntale lo que quieras. Un look completo, desde tu clóset, en segundos.' },
@@ -283,9 +293,9 @@ export const COPY = {
     footer: {
       tagline: 'Tu clóset, lleno de posibilidades',
       cols: [
-        { title: 'Producto', links: [['Estilista', '/ai-image-consultant'], ['Clóset', '/closet-scanner'], ['Colorimetría', '/color-analysis'], ['Avatar', '/style-avatar'], ['Tienda', '/marketplace'], ['Tendencias', '/trends']] },
-        { title: 'Compañía', links: [['Cómo funciona', '/#how-it-works'], ['Precios', '/#pricing'], ['Análisis de color gratis', '/#color-analysis']] },
-        { title: 'Ayuda', links: [['Entrar', 'LOGIN'], ['Regístrate', 'SIGNUP'], ['Contacto', 'mailto:hello@tefiai.com']] },
+        { title: 'Producto', links: [['Estilista', '/ai-image-consultant'], ['Clóset', '/closet-scanner'], ['Colorimetría', '/color-analysis']] },
+        { title: 'Compañía', links: [['Nosotros', '/about'], ['Empleo', '/careers'], ['Prensa', '/press']] },
+        { title: 'Ayuda', links: [['Soporte', 'mailto:hello@tefiai.com'], ['Privacidad', '/privacy'], ['Términos', '/terms']] },
       ],
       rights: 'Todos los derechos reservados.', language: 'Idioma',
     },
@@ -348,9 +358,14 @@ export const COPY = {
     },
     how: {
       eyebrow: 'Veja em ação', title: 'Veja a Tefi vestir *uma semana real.*',
-      sub1: 'Um tour de um minuto pelo app.', sub2: 'Escolha um capítulo ou assista tudo.',
+      sub1: 'Um tour de 90 segundos pelo app.', sub2: 'Escolha um capítulo ou assista tudo.',
       label: 'Demo do app', chapter: 'Capítulo', play: 'Reproduzir', pause: 'Pausar', fullscreen: 'Tela cheia', exitFullscreen: 'Sair da tela cheia',
-      cc: 'Legendas', seek: 'Buscar', videoName: 'Demo do app Tefi',
+      cc: 'Legendas', seek: 'Buscar', videoName: 'Demo do app Tefi', noSound: 'Este tour ainda não tem som',
+      tour: {
+        ask: ['O que está em alta para um jantar hoje à noite?', 'Alfaiataria discreta. Sua calça pantalona cáqui com o top marfim fica perfeita.'],
+        season: 'Sua estação de cor', care: 'Usar com cuidado', match: '97% compatível', looks: '31 looks esta semana',
+        swatches: ['Camel', 'Terracota', 'Vinho', 'Oliva', 'Marfim', 'Mostarda', 'Espresso', 'Petróleo'],
+      },
       error: 'Não foi possível carregar o vídeo.', retry: 'Tentar de novo',
       chapters: [
         { title: 'Pergunte à Tefi', desc: 'Escreva ou fale, receba um look em segundos.', caption: 'Pergunte qualquer coisa. Um look completo, do seu closet, em segundos.' },
@@ -404,9 +419,9 @@ export const COPY = {
     footer: {
       tagline: 'Seu closet, cheio de possibilidades',
       cols: [
-        { title: 'Produto', links: [['Stylist', '/ai-image-consultant'], ['Closet', '/closet-scanner'], ['Colorimetria', '/color-analysis'], ['Avatar', '/style-avatar'], ['Loja', '/marketplace'], ['Tendências', '/trends']] },
-        { title: 'Empresa', links: [['Como funciona', '/#how-it-works'], ['Preços', '/#pricing'], ['Análise de cor grátis', '/#color-analysis']] },
-        { title: 'Ajuda', links: [['Entrar', 'LOGIN'], ['Cadastre-se', 'SIGNUP'], ['Contato', 'mailto:hello@tefiai.com']] },
+        { title: 'Produto', links: [['Stylist', '/ai-image-consultant'], ['Closet', '/closet-scanner'], ['Colorimetria', '/color-analysis']] },
+        { title: 'Empresa', links: [['Sobre', '/about'], ['Carreiras', '/careers'], ['Imprensa', '/press']] },
+        { title: 'Ajuda', links: [['Suporte', 'mailto:hello@tefiai.com'], ['Privacidade', '/privacy'], ['Termos', '/terms']] },
       ],
       rights: 'Todos os direitos reservados.', language: 'Idioma',
     },
