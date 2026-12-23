@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Mic, Square } from 'lucide-react';
-import TefiLogo from '@/components/brand/TefiLogo';
+import { ArrowUp, Square } from 'lucide-react';
+import TefiLogoV2 from '@/components/brand/TefiLogoV2';
 import { useLang } from '@/lib/LanguageContext';
 import { useCopy, signupHref } from '@/lib/siteCopy';
 import { Pill, track } from './kit';
@@ -30,21 +30,28 @@ function replyFor(chat, text, chipIndex) {
 
 // Tefi speaks with the bow mark beside the bubble, sitting on its baseline.
 const Avatar = () => (
-  <TefiLogo variant="mark" title="" className="shrink-0 w-[26px] h-auto mb-1 text-black" />
+  <TefiLogoV2 variant="mark" title="" className="shrink-0 w-[26px] h-auto mb-1 text-black" />
+);
+
+const MicIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </svg>
 );
 
 function Bubble({ m }) {
   if (m.role === 'user') {
     return (
       <div className="flex justify-end">
-        <p className={`max-w-[85%] sm:max-w-[440px] bg-black text-white text-[14px] leading-[1.5] px-4 py-3 rounded-[10px] ${m.sending ? 'opacity-60' : ''}`}>{m.content}</p>
+        <p className={`max-w-[85%] sm:max-w-[472px] bg-black text-white text-[14px] leading-[1.26] px-4 py-3 rounded-[10px] ${m.sending ? 'opacity-60' : ''}`}>{m.content}</p>
       </div>
     );
   }
   return (
     <div className="flex items-end gap-2.5">
       <Avatar />
-      <div className="max-w-[85%] sm:max-w-[420px] bg-[#F3EFE9] text-black text-[14px] leading-[1.5] px-4 py-3 rounded-[16px]">
+      <div className="max-w-[85%] sm:max-w-[452px] bg-[#F3EFE9] text-black text-[14px] leading-[1.5] px-4 py-3 rounded-[16px]">
         {m.typing ? (
           <span className="flex items-center gap-1 h-[21px]" aria-label="Tefi is typing">
             <span className="tefi-dot w-1.5 h-1.5 rounded-full bg-black/60" />
@@ -67,7 +74,7 @@ export default function HeroChat() {
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(0);
-  const [canSpeak, setCanSpeak] = useState(false);
+  const [canSpeak] = useState(() => typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition));
   const [recording, setRecording] = useState(false);
   const logRef = useRef(null);
   const inputRef = useRef(null);
@@ -82,7 +89,6 @@ export default function HeroChat() {
   }, [lang]);
 
   useEffect(() => {
-    setCanSpeak(typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition));
     return () => { timers.current.forEach(clearTimeout); try { recRef.current?.abort(); } catch { /* ignore */ } };
   }, []);
 
@@ -151,7 +157,7 @@ export default function HeroChat() {
   const disabled = pending || limitReached;
 
   return (
-    <div className="w-full max-w-[624px] mx-auto text-left bg-[#F8F3EA] border border-[#E6E6E6] rounded-[24px] sm:rounded-[28px] p-4 sm:p-7">
+    <div className="w-full max-w-[682px] mx-auto text-left bg-[#F8F3EA] border border-[#E6E6E6] rounded-[24px] sm:rounded-[28px] p-4 sm:p-7">
       <div
         ref={logRef}
         role="log"
@@ -191,7 +197,7 @@ export default function HeroChat() {
         className="mt-[22px]"
         onSubmit={(e) => { e.preventDefault(); send(input); }}
       >
-        <div className={`relative flex items-center h-[54px] rounded-full bg-white border-[1.5px] border-black focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black ${limitReached ? 'opacity-50' : ''}`}>
+        <div className={`relative flex items-center h-14 rounded-full bg-white border-[1.5px] border-black focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black ${limitReached ? 'opacity-50' : ''}`}>
           <label htmlFor="tefi-chat-input" className="sr-only">{chat.label}</label>
           <input
             id="tefi-chat-input"
@@ -203,7 +209,7 @@ export default function HeroChat() {
             maxLength={MAX_LEN}
             autoComplete="off"
             enterKeyHint="send"
-            className="flex-1 min-w-0 h-full bg-transparent pl-6 pr-2 text-[14px] text-black placeholder:text-[#8A8A8A] outline-none focus-visible:outline-none rounded-full"
+            className="flex-1 min-w-0 h-full bg-transparent pl-[26px] pr-2 text-[14px] text-black placeholder:text-[#8A8A8A] outline-none focus-visible:outline-none rounded-full"
           />
           {input.length > MAX_LEN - 50 && (
             <span className="text-[11px] text-[#707070] tabular-nums pr-2" aria-live="polite">{MAX_LEN - input.length}</span>
@@ -224,9 +230,9 @@ export default function HeroChat() {
               disabled={disabled}
               aria-label={recording ? chat.stop : chat.mic}
               aria-pressed={recording}
-              className={`mr-[6px] w-10 h-10 shrink-0 rounded-full bg-[#63252F] text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-[#511E27] disabled:opacity-40 ${recording ? 'tefi-pulse' : ''}`}
+              className={`mr-[7px] w-10 h-10 shrink-0 rounded-full bg-[#63252F] text-white inline-flex items-center justify-center transition-colors duration-200 hover:bg-[#511E27] disabled:opacity-40 ${recording ? 'tefi-pulse' : ''}`}
             >
-              {recording ? <Square size={13} fill="currentColor" strokeWidth={0} /> : <Mic size={16} strokeWidth={1.8} />}
+              {recording ? <Square size={13} fill="currentColor" strokeWidth={0} /> : <MicIcon />}
             </button>
           )}
         </div>

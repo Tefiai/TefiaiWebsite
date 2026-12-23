@@ -1,5 +1,5 @@
 import React from 'react';
-import TefiLogo from '@/components/brand/TefiLogo';
+import TefiLogoV2 from '@/components/brand/TefiLogoV2';
 import { Link, useLocation } from 'react-router-dom';
 import { useLang } from '@/lib/LanguageContext';
 import { WAITLIST_LINK } from '@/components/ScrollToTop';
@@ -19,7 +19,7 @@ export default function PageNotFound() {
     <div className="min-h-screen bg-[#FFFFFF] text-[#0E0E0E] flex items-center justify-center px-6 py-24 relative overflow-hidden">
       <div className="relative max-w-[560px] text-center">
         <Link to="/" aria-label="Tefi — home" className="inline-block mb-12 text-[#0E0E0E]">
-          <TefiLogo title="" className="block w-[72px] h-auto" />
+          <TefiLogoV2 title="" className="block w-[112px] h-auto" />
         </Link>
         <span className="block text-[11px] tracking-[0.3em] uppercase text-[#6E6457]">{t.eyebrow} · 404</span>
         <h1 className="font-serif text-[2.6rem] sm:text-[3.6rem] leading-[1.04] mt-5">{t.title}</h1>

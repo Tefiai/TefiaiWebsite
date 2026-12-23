@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { isExternal } from '@/lib/siteCopy';
 
 /*
- * Tefi web v4 kit — the primitives from the tefi.app laptop mockup (Dec 2026):
+ * Tefi web kit — the primitives from the laptop mockup v2 (Dec 2026):
  * 1096px container, pill buttons, uppercase eyebrows, sections ruled by a 1px #EEEEEE line.
  */
 
@@ -21,14 +21,14 @@ export function Section({ id, labelledBy, tone = 'white', pad = 'lg:py-20', clas
   );
 }
 
-// Headlines carry one italic accent, marked in the copy with *asterisks*.
+// Headlines mark one phrase in the copy with *asterisks*. Outfit has no italic, so it stays upright.
 export function Accent({ text }) {
   return String(text).split(/(\*[^*]+\*)/).filter(Boolean).map((p, i) =>
     p.startsWith('*') ? <em key={i} className="italic">{p.slice(1, -1)}</em> : <React.Fragment key={i}>{p}</React.Fragment>);
 }
 
 export const Eyebrow = ({ children, className = '', light = false }) => (
-  <p className={`text-[12px] leading-none uppercase tracking-[0.3em] ${light ? 'text-[#8A8A8A]' : 'text-[#5C5C5C]'} ${className}`}>{children}</p>
+  <p className={`text-[12px] leading-[1.26] uppercase tracking-[0.3em] ${light ? 'text-[#8A8A8A]' : 'text-[#5C5C5C]'} ${className}`}>{children}</p>
 );
 
 // Analytics hook: forwards to a dataLayer if one is ever installed; harmless otherwise.
@@ -37,20 +37,21 @@ export function track(event, props = {}) {
 }
 
 const VARIANTS = {
-  primary: 'bg-black text-white hover:bg-[#262626] border border-black',
+  primary: 'bg-black text-white hover:bg-[#262626] hover:text-white',
   secondary: 'bg-white text-black border-[1.5px] border-black hover:bg-black hover:text-white',
-  inverted: 'bg-white text-black border border-white hover:bg-[#F3EFE9] hover:border-[#F3EFE9]',
-  ghostDark: 'bg-transparent text-white border border-white hover:bg-white/10',
+  inverted: 'bg-white text-black hover:bg-[#F3EFE9]',
+  ghostDark: 'bg-transparent text-white border-[1.5px] border-white hover:bg-white/10 hover:text-white',
 };
+// [filled, outlined]: in the mockup the outline sits outside the pill, so outlined ones are 2px taller.
 const SIZES = {
-  sm: 'h-10 px-7 text-[13.5px]',
-  lg: 'h-[52px] px-12 text-[15px]',
-  card: 'h-[46px] px-6 text-[14px] w-full',
+  sm: ['h-10 px-7 text-[13.5px]', 'h-[42px] px-7 text-[13.5px]'],
+  lg: ['h-[52px] px-12 text-[15px]', 'h-[54px] px-12 text-[15px]'],
+  card: ['h-[46px] px-6 text-[14px] w-full', 'h-12 px-6 text-[14px] w-full'],
 };
 
 // A pill that is a link (every CTA on this page navigates). Internal paths use the router.
 export function Pill({ href, variant = 'primary', size = 'lg', className = '', onClick, children, ...rest }) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.98] ${VARIANTS[variant]} ${SIZES[size][variant === 'secondary' || variant === 'ghostDark' ? 1 : 0]} ${className}`;
   if (isExternal(href) || href.startsWith('mailto:')) {
     return <a href={href} className={cls} onClick={onClick} {...rest}>{children}</a>;
   }

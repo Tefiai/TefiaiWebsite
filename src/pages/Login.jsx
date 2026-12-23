@@ -1,6 +1,6 @@
 import React from 'react';
 import MarketingLayout from '@/components/landing/v2/MarketingLayout';
-import TefiLogo from '@/components/brand/TefiLogo';
+import TefiLogoV2 from '@/components/brand/TefiLogoV2';
 import { Container, Eyebrow, Pill } from '@/components/landing/v4/kit';
 import { useLang } from '@/lib/LanguageContext';
 import { useCopy, signupHref } from '@/lib/siteCopy';
@@ -14,7 +14,7 @@ export default function Login() {
       <section aria-labelledby="login-title" className="bg-[#F8F3EA] pt-32 lg:pt-40 pb-20 lg:pb-28">
         <Container>
           <div className="max-w-[520px] mx-auto bg-white border border-[#E3E3E3] rounded-[28px] px-7 py-10 sm:px-12 sm:py-12 text-center">
-            <TefiLogo variant="mark" title="" className="w-[52px] h-auto mx-auto text-black" />
+            <TefiLogoV2 variant="mark" title="" className="w-16 h-auto mx-auto text-black" />
             <Eyebrow light className="mt-7">{t.eyebrow}</Eyebrow>
             <h1 id="login-title" className="font-serif mt-4 text-[36px] leading-[1.1] text-black">{t.title}</h1>
             <p className="mt-4 text-[15px] leading-[1.6] text-[#5C5C5C]">{t.sub}</p>
